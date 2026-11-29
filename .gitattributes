@@ -5,3 +5,6 @@ releases/v1.28/*.js text eol=lf
 releases/v1.29/**/*.json text eol=lf
 releases/v1.29/*.js text eol=lf
 texts/finnish-study-v006/*.json text eol=lf
+
+# Preserve hash-pinned RK2012 package bytes on every platform.
+texts/rk2012-v001/** -text

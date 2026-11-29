@@ -1,0 +1,21 @@
+name: RK2012 import integrity
+on:
+  push:
+    branches: [main]
+    paths: ['texts/rk2012-v001/**', 'tools/verify_rk2012.py', 'tools/test-rk2012-import.cjs', '.github/workflows/rk2012-data.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tools/verify_rk2012.py
+      - run: node tools/test-rk2012-import.cjs

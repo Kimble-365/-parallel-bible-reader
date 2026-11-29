@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "reader": "Parallel Bible Reader",
+  "books": 66,
+  "verses": 31102,
+  "spans": {
+    "verified": 10,
+    "source-matched": 6375
+  },
+  "headings": 15,
+  "checks": [
+    "All file hashes",
+    "All gzip round trips",
+    "All span quotes and bounds",
+    "All heading anchors",
+    "Exact equality of all rendered verses",
+    "Gen 2:4 continuation and mid-verse heading",
+    "Herra/JUMALA distinction",
+    "Psalm 110:1 HERRA/Herralleni distinction"
+  ],
+  "gui_tested": false,
+  "complete_pdf_collation": false
+}

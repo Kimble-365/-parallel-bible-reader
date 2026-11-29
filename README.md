@@ -1,5 +1,10 @@
 # Parallel Bible Reader
 
+## Raamattu Kansalle 2012 import package
+
+[RK2012 v001](texts/rk2012-v001/) provides the complete Finnish verse text as importable JSON and UTF-8 TXT, with source-pinned small-cap annotations and separate heading data. Publication permission was explicitly confirmed by the rights-holder representative. Typography review remains partial; see package metadata and README. Import using Settings → Import a text.
+
+
 ## Finnish project edition data
 
 [Suomenkielinen tutkimusraamattu v005](texts/finnish-study-v005/) contains the complete Finnish verse text as importable Bible JSON, with footnotes and cross-references in separate, verse-keyed files. This data package does not change the installed edition catalog or annotation UI.

@@ -18,7 +18,7 @@ def select(paths,old,new,dispatch=False):
    pass
   elif path.startswith(('apps/native-20/','releases/v2.0/')) or path in ('tools/package_reader_20.py','tools/local/prepare_native_20.py'):
    for j in JOBS:result[j]=True
-  elif path in ('tools/local/prepare_native_notices_20.py','tools/local/test_prepare_native_notices_20.py'):
+  elif path in ('.gitattributes','tools/local/prepare_native_notices_20.py','tools/local/test_prepare_native_notices_20.py','tools/local/test_native_rights_checkout_20.py'):
    for j in JOBS:result[j]=True
   elif path in ('tools/local/inspect_native_package_20.py','tools/local/test_inspect_native_package_20.py'):
    for j in ('desktop','android','ios'):result[j]=True

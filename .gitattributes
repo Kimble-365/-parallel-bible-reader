@@ -1,1 +1,5 @@
 tests/fixtures/study121/concise-phm.md -whitespace
+
+# Cryptographically pinned native rights inputs must survive Windows checkout verbatim.
+apps/native-20/src-tauri/Cargo.lock -text
+editor-notes/research/native-notice-evidence/** -text

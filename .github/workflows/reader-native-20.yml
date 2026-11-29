@@ -2,7 +2,7 @@ name: Reader 2.0 native review builds
 on:
   push:
     branches: ['project/parallel-reader']
-    paths: ['apps/native-20/**', 'releases/v2.0/**', 'tools/*20*', 'tools/local/*', 'tests/*20*', 'tests/hebrew_reading*', '.github/workflows/reader-native-20.yml']
+    paths: ['.gitattributes', 'apps/native-20/**', 'releases/v2.0/**', 'tools/*20*', 'tools/local/*', 'tests/*20*', 'tests/hebrew_reading*', '.github/workflows/reader-native-20.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,6 +45,7 @@ jobs:
       - run: python tests/browser_engines_20.py
       - run: python tests/native_20.py
       - run: python tools/local/test_prepare_native_notices_20.py
+      - run: python tools/local/test_native_rights_checkout_20.py
       - run: python tests/native_notices_20.py
       - run: sudo ln -sf /usr/bin/google-chrome /usr/bin/chromium
       - run: node tests/native_20.cjs
@@ -104,6 +105,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run tauri -- icon ../../releases/v2.0/icons/icon-512.png
       - run: python ../../tools/local/prepare_native_20.py
+      - run: python ../../tools/local/test_native_rights_checkout_20.py
       - run: cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
       - name: Inspect all development tools with PowerShell 7
         shell: pwsh

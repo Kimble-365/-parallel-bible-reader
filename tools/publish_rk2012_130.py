@@ -43,6 +43,10 @@ def main():
         if position not in positions:
             positions.append(position)
     assert len(grouped) == 66 and len(source) == 31102
+    reader = NEW / 'reader.js'
+    reader.write_text(reader.read_text(encoding='utf-8').replace(
+        "const POPULAR=['fin-kr1938',", "const POPULAR=['fin-rk2012','fin-kr1938',"),
+        encoding='utf-8', newline='\n')
     manifest = {}
     for code, rows in grouped.items():
         file = NEW / f'study-data/{code}.json'

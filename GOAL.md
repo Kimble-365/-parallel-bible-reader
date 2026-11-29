@@ -331,3 +331,24 @@ The user supplied the missing European/English reference package as 17 ZIP attac
 ## Approved Scripture Quiz and 2.0 release-readiness review
 
 The user requests a Kahoot-style Bible quiz, explicitly including players on their own phones with a game code, with difficulty levels 1–10, familiar key verses at level 1 and randomized harder questions at level 10. Implement an English-interface, independently designed learning feature with source-backed answers, shuffled rounds/options, optional timer and host-controlled group play. Research online formats without copying protected third-party banks. The first implementation uses 60 project-authored questions from the existing public-domain WEB, offline solo and an explicitly started same-trusted-LAN companion host; Internet hosting is a separate operational/deployment decision. Preserve all Scripture datasets, reader features and user stores. Release readiness must be assessed separately from adding the quiz; successful compilation or a simulator package does not establish a signed, device-tested public release.
+
+
+## Approved four-text display and RK source replacement (2026-11-29)
+
+The user requests all four selected texts side by side on computers and tablets,
+including independent source-reference mode. Retain phone stacking and source numbering.
+The user explicitly authorized releasing the interrupted native-notices guard.
+
+The user states they hold Raamattu Kansalle ry permission for non-commercial inclusion
+in this program and identifies their association/translation/revision/editor roles.
+The association's own page names Kimmo Leino as magazine editor. The permission record
+relies on the user's statement; no separate registry verification is claimed.
+
+The user subsequently explicitly rejected the CrossWire RK text because it contains
+errors and will supply a better source. Do not acquire or integrate CrossWire FinRK
+again. Remove that candidate from the active catalog, runtime packs, original-source
+snapshot, importer and current package inputs. Keep the display correction and await
+the user's replacement text, then pin and validate its actual bytes and edition identity
+before conversion. Retain the project-specific non-commercial permission; do not infer
+permission for adaptations, commercial use or general sublicensing. Until replacement
+integration, the installed catalog remains the unchanged 200 editions (84+116).

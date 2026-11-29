@@ -19,13 +19,11 @@
  function append(target,part){
   for(const run of part.runs||[{text:part.text}]){if(!run.style){target.append(document.createTextNode(run.text));continue}
    const span=document.createElement('span');span.textContent=run.text;span.dataset.sourceTypography=run.style;span.title='Source '+run.style+' letter';
-   if(run.style==='small-caps')span.style.fontVariant='small-caps';if(run.style==='italic')span.style.fontStyle='italic';
    if(run.style==='large')span.style.fontSize='1.35em';if(run.style==='small')span.style.fontSize='.75em';if(run.style==='suspended'){span.style.verticalAlign='super';span.style.fontSize='.8em'}target.append(span);
   }
  }
  function segments(id,row,text){
   const fallback=String(row[0])+':'+String(row[1])+(row[4]&&row[4]>row[1]?'–'+row[4]:'');
-  if(id==='fin-rk2012')return [{reference:fallback,text:clean(id,text),runs:row[7]?.runs}];
   if(id!=='fin-kr1938')return [{reference:fallback,text:clean(id,text),runs:runs(id,text)}];
   const input=clean(id,text),matches=[...input.matchAll(/\{(\d+):(\d+[a-z]?)\}/gi)];
   if(!matches.length)return [{reference:fallback,text:input}];

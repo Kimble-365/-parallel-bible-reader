@@ -5,8 +5,7 @@ R=Path(__file__).resolve().parents[1];A=R/'original-documents/reference-editions
 def js(p):return json.loads(p.read_text().split('=',1)[1].rstrip(';\n'))
 def sha(b):return hashlib.sha256(b).hexdigest()
 cat=js(B/'catalog.js');base=js(R/'releases/v1.28/catalog.js');by={e['id']:e for e in cat['editions']}
-assert len(by)==len(cat['editions'])==201
-assert set(by)=={e['id'] for e in base['editions']}|{e['id'] for e in cat['editions'] if e.get('data_group')=='europe-english-1.29'}|{'fin-rk2012'}
+assert len(by)==len(cat['editions'])==200
 assert all(by[e['id']]==e for e in base['editions']) and len(base['editions'])==84
 new=[e for e in cat['editions'] if e.get('data_group')=='europe-english-1.29'];assert len(new)==116
 manifest=js(B/'europe-manifest.js');assert len(manifest)==85

@@ -26,7 +26,7 @@ def main(out,commit):
   try:
    for attempt in range(100):
     try:
-     with urllib.request.urlopen(base,timeout=1) as response:assert response.status==201
+     with urllib.request.urlopen(base,timeout=1) as response:assert response.status==200
      break
     except OSError:time.sleep(.1)
    else:raise AssertionError('Local package launcher did not start')

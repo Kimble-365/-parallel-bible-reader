@@ -33,7 +33,7 @@
  dialog.addEventListener('close',()=>{active=null;if(origin?.isConnected)origin.focus({preventScroll:true});});
  function bind(node,r){if(records.has(node))return;records.set(node,r);node.tabIndex=0;node.setAttribute('role','button');node.setAttribute('aria-haspopup','dialog');node.setAttribute('aria-label','Verse actions: '+window.ReaderVerseBridge.reference(r)+' — Text '+r.slot+'. '+node.textContent);paint(node,r);
   node.addEventListener('pointerdown',e=>{pointer={x:e.clientX,y:e.clientY,node};});
-  node.addEventListener('click',e=>{if(e.target.closest('a,button,input,select')||getSelection()?.toString().trim())return;if(pointer?.node===node&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>10)return;open(node,r);});
+  node.addEventListener('click',e=>{if(e.target.closest('a,button,input,select,details,summary')||getSelection()?.toString().trim())return;if(pointer?.node===node&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>10)return;open(node,r);});
   node.addEventListener('keydown',e=>{if(e.target===node&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(node,r);}});
  }
  new MutationObserver(()=>{if(dialog.open&&!origin?.isConnected)dialog.close();}).observe(document.getElementById('verses'),{childList:true,subtree:true});

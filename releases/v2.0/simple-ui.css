@@ -81,3 +81,9 @@ html{scroll-padding-top:0}.verse,.source-verse,#reading{scroll-margin-top:145px}
 #verse-comparison[hidden]{display:none}
 #verse-comparison section{padding:10px 0;border-top:1px solid var(--line)}
 #verse-comparison p{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Keep every selected independent source beside its peers on desktop/tablet. */
+#verses.source-panels{grid-template-columns:repeat(var(--text-columns,1),minmax(0,1fr));gap:clamp(10px,1.7vw,24px)}
+@media(max-width:650px){#verses.source-panels{grid-template-columns:minmax(0,1fr)}}
+
+.rk-source-title{font-weight:600;font-family:system-ui,sans-serif;font-size:.85em}.rk-source-notes{font:14px/1.7 system-ui,sans-serif}.rk-source-notes p{white-space:pre-wrap;overflow-wrap:anywhere}

@@ -15,7 +15,7 @@ try:
   for width in [390,1280]:
    ctx=browser.new_context(viewport={'width':width,'height':844},permissions=['clipboard-read','clipboard-write']);page=ctx.new_page();page.set_default_timeout(120000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    page.add_init_script('window.DecompressionStream=undefined');base=f'http://127.0.0.1:{s.server_port}/releases/v2.0/'
-   page.goto(base+'?edition=&compare1=&compare2=fin&compare3=#JHN.3.16');page.wait_for_selector('#v16 [data-slot="3"][role=button]');assert page.locator('#primary').input_value()=='';assert page.locator('#compare2').input_value()=='fin';assert page.evaluate('BibleCatalog.editions.length')==200
+   page.goto(base+'?edition=&compare1=&compare2=fin&compare3=#JHN.3.16');page.wait_for_selector('#v16 [data-slot="3"][role=button]');assert page.locator('#primary').input_value()=='';assert page.locator('#compare2').input_value()=='fin';assert page.evaluate('BibleCatalog.editions.length')==201
    text=page.locator('#v16 [data-slot="3"]').inner_text();assert len(text)>30
    page.locator('#v16 [data-slot="3"]').click();page.get_by_role('button',name='Copy',exact=True).click();assert 'Biblica' in page.evaluate('navigator.clipboard.readText()')
    page.get_by_role('button',name='Copy to Notes',exact=True).click();assert 'Biblica' in page.locator('#notes-quotes').inner_text();page.click('#notes-close')

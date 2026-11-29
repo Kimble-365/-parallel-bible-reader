@@ -2098,3 +2098,7 @@ Updated Brenton English Septuagint.  Source: eBible.org, reviewed 2026-02-18. CC
 **Source:** https://ebible.org/Scriptures/details.php?id=englxxup
 
 Full source notice: `../v1.29/sources/englxxup-source.zip` (`RIGHTS.txt` and `DETAILS.html`). SHA-256 of downloaded USFM archive: `5b9e502c7a4a81dc4638659d3c9871fc1baf219ce50bd35eea5eff6d9f723fcf`.
+
+## Raamattu Kansalle (2012)
+
+© 2012 Raamattu Kansalle ry. Included under project-specific non-commercial permission confirmed by the project owner on 2026-11-29; not public domain. See [permission and limits](sources/rk2012/PERMISSION.md), [original module notice](sources/rk2012/finrk.conf.txt), and [source identities](sources/rk2012/PROVENANCE.json). No commercial redistribution or general relicensing is granted.

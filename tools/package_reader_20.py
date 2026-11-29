@@ -78,7 +78,7 @@ Run only trusted launchers; this one uses Python's standard loopback HTTP server
 
 Retain this exact extracted folder structure. Do not move index.html or individual
 release folders: shared text datasets deliberately retain their original paths.
-All application shell assets, all 200 catalog editions (84 retained plus 116 incoming 1.29 editions) and all their
+All application shell assets, all 201 catalog editions (84 retained plus 116 incoming 1.29 editions plus RK 2012) and all their
 local text delivery families are retained. Font choices, verse actions, Notes,
 highlights, PNG export, Compare and the 14 editorial faith/prayer resources remain.
 The application and source dataset versions are separate; dataset IDs are unchanged.
@@ -103,7 +103,7 @@ the unavailable 1.29 package and private user data are excluded.
 Bible.is/audio/video, publisher links, raw source-archive links, and source-hosted
 study/apparatus resources may require Internet. Some historical source links are
 not mirrored in this reader-only ZIP. Save supported study sources while online
-before expecting them offline. The 200-edition count is not a claim of 200 complete
+before expecting them offline. The 201-edition count is not a claim of 201 complete
 66-book Bibles; original coverage/canons/source numbering remain per edition.
 
 PACKAGE-MANIFEST.json records SHA-256/size for every other file, distinguishing
@@ -117,7 +117,7 @@ def build(root,out,commit):
  files=inventory(root)
  raw=(root/'releases/v2.0/catalog.js').read_text();catalog=json.loads(raw.split('=',1)[1].strip().removesuffix(';'))
  editions=catalog['editions']
- if len(editions)!=200:raise ValueError('Expected 84 retained plus 116 incoming editions')
+ if len(editions)!=201:raise ValueError('Expected 84 retained plus 116 incoming editions plus RK 2012')
  generated={'index.html':LAUNCHER.encode(),'START-READER.py':STARTER.encode(),'README-2.0.txt':README.encode(),'releases/index.html':b'<!doctype html><html lang="en"><meta charset="utf-8"><title>Packaged reader</title><h1>Parallel Bible Reader 2.0</h1><p><a href="v2.0/">Open packaged reader</a></p><p>Other historical app shells are not included. Keep the shared data folders.</p></html>','.nojekyll':b''}
  items=[{'path':n,'bytes':p.stat().st_size,'sha256':digest(p),'kind':'verbatim-repository'} for n,p in files.items()]
  items +=[{'path':n,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'kind':'generated-package'} for n,b in generated.items()]

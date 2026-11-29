@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "status": "running",
-  "owner": "reader-native-local-notices-20261128",
+  "status": "idle",
+  "owner": null,
   "branch": "project/parallel-reader",
   "next_milestone": "2.0-native-local-notice-and-source-access-integration",
   "last_run": {
@@ -34,7 +34,7 @@
   },
   "expected_head": "34cf04a5a8df8974cabd9fa63d94b2040cf813c8",
   "recovered_run": {
-    "owner": "reader-native-rights-20261110-manual",
-    "reason": "User explicitly authorized closing interrupted run and integrating supplied 1.29 package on 2026-11-27; no prior completion inferred."
+    "owner": "reader-native-local-notices-20261128",
+    "reason": "User explicitly authorized releasing interrupted guard on 2026-11-29. Prepared native notice work remains unmerged; no completion inferred."
   }
 }

@@ -1,17 +1,15 @@
 {
   "version": 1,
-  "status": "running",
-  "owner": "reader-four-columns-rk-20261129",
+  "status": "idle",
+  "owner": null,
   "branch": "project/parallel-reader",
   "next_milestone": "2.0-native-local-notice-and-source-access-integration",
   "last_run": {
-    "owner": "reader-native-artifact-inspection-20261128",
-    "milestone": "2.0-native-shipped-file-inspection",
-    "code_commit": "b99dec8328314bc4845a573043fac982cb4056bc",
-    "verification_run": 46135550472,
-    "project_run": 46135550531,
-    "verification_status": "All five native builds and actual package static inspections passed; binary/bundle identities, per-file APK/tar hashes and Windows payload listing recorded. Browser/project rerun passes unchanged after one PNG/SW timeout (root cause not established). Native GUI/device and notice/source integration remain open.",
-    "report": "change-logs/reports/native-20-package-inspection-20261128.json",
+    "owner": "reader-four-columns-rk-20261129",
+    "milestone": "four-visible-parallel-texts-and-rk-intake",
+    "code_commit": "a783788220b4188b29102f048fc5e27e81f0c589",
+    "verification_status": "Four-text display and complete 2.0 browser/source regression pass locally. CrossWire RK rejected by user and removed; await replacement. New native/project CI pending.",
+    "report": "change-logs/reports/four-columns-and-rk-source-pending-20261129.json",
     "release_ready": false
   },
   "rule": "Acquire by expected-head fast-forward lease; never overwrite an active owner or treat elapsed time as completion. Only the owner releases.",
@@ -23,18 +21,17 @@
     "status": "folder prepared; package not yet received or verified"
   },
   "last_successful_run": {
-    "owner": "reader-native-artifact-inspection-20261128",
-    "milestone": "2.0-native-shipped-file-inspection",
-    "code_commit": "b99dec8328314bc4845a573043fac982cb4056bc",
-    "verification_run": 46135550472,
-    "project_run": 46135550531,
-    "verification_status": "All five native builds and actual package static inspections passed; binary/bundle identities, per-file APK/tar hashes and Windows payload listing recorded. Browser/project rerun passes unchanged after one PNG/SW timeout (root cause not established). Native GUI/device and notice/source integration remain open.",
-    "report": "change-logs/reports/native-20-package-inspection-20261128.json",
+    "owner": "reader-four-columns-rk-20261129",
+    "milestone": "four-visible-parallel-texts-and-rk-intake",
+    "code_commit": "a783788220b4188b29102f048fc5e27e81f0c589",
+    "verification_status": "Four-text display and complete 2.0 browser/source regression pass locally. CrossWire RK rejected by user and removed; await replacement. New native/project CI pending.",
+    "report": "change-logs/reports/four-columns-and-rk-source-pending-20261129.json",
     "release_ready": false
   },
   "expected_head": "c214aaaf3cd162ce548acb203e209354532430dc",
   "recovered_run": {
     "owner": "reader-native-local-notices-20261128",
     "reason": "User explicitly released interrupted guard on 2026-11-29"
-  }
+  },
+  "rk_source_status": "Await user replacement text; do not use CrossWire FinRK"
 }

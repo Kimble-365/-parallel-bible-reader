@@ -1,0 +1,534 @@
+{
+  "date": "2026-11-29",
+  "code_commit": "a783788220b4188b29102f048fc5e27e81f0c589",
+  "baseline_commit": "128947af526c9411d1b1f5b964c87bd9317d126f",
+  "display_result": "All four selected texts remain in one row in aligned and independent-source layouts above 650 CSS px. Phone stacking retained.",
+  "root_cause": "Independent source panels used auto-fit with 290px minimum tracks in a 1200px body, fitting only 3 columns even on desktop and wrapping Text 4 below the full chapter. At 1440px Text 4 top was 6858.625px versus 298.03125px for the first three.",
+  "measurements": [
+    {
+      "width": 1440,
+      "height": 900,
+      "layout": "auto",
+      "columns": [
+        {
+          "x": 164,
+          "y": 3684.578125,
+          "right": 427,
+          "width": 263
+        },
+        {
+          "x": 447,
+          "y": 3684.578125,
+          "right": 710,
+          "width": 263
+        },
+        {
+          "x": 730,
+          "y": 3684.578125,
+          "right": 993,
+          "width": 263
+        },
+        {
+          "x": 1013,
+          "y": 3684.578125,
+          "right": 1276,
+          "width": 263
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "layout": "source",
+      "columns": [
+        {
+          "x": 164,
+          "y": 275.234375,
+          "right": 424,
+          "width": 260
+        },
+        {
+          "x": 448,
+          "y": 275.234375,
+          "right": 708,
+          "width": 260
+        },
+        {
+          "x": 732,
+          "y": 275.234375,
+          "right": 992,
+          "width": 260
+        },
+        {
+          "x": 1016,
+          "y": 275.234375,
+          "right": 1276,
+          "width": 260
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "layout": "auto",
+      "columns": [
+        {
+          "x": 84,
+          "y": 3707.375,
+          "right": 347,
+          "width": 263
+        },
+        {
+          "x": 367,
+          "y": 3707.375,
+          "right": 630,
+          "width": 263
+        },
+        {
+          "x": 650,
+          "y": 3707.375,
+          "right": 913,
+          "width": 263
+        },
+        {
+          "x": 933,
+          "y": 3707.375,
+          "right": 1196,
+          "width": 263
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "layout": "source",
+      "columns": [
+        {
+          "x": 84,
+          "y": 275.234375,
+          "right": 345.6875,
+          "width": 261.6875
+        },
+        {
+          "x": 367.4375,
+          "y": 275.234375,
+          "right": 629.125,
+          "width": 261.6875
+        },
+        {
+          "x": 650.875,
+          "y": 275.234375,
+          "right": 912.5625,
+          "width": 261.6875
+        },
+        {
+          "x": 934.3125,
+          "y": 275.234375,
+          "right": 1196,
+          "width": 261.6875
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "layout": "auto",
+      "columns": [
+        {
+          "x": 44,
+          "y": 4213.734375,
+          "right": 263,
+          "width": 219
+        },
+        {
+          "x": 283,
+          "y": 4213.734375,
+          "right": 502,
+          "width": 219
+        },
+        {
+          "x": 522,
+          "y": 4213.734375,
+          "right": 741,
+          "width": 219
+        },
+        {
+          "x": 761,
+          "y": 4213.734375,
+          "right": 980,
+          "width": 219
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "layout": "source",
+      "columns": [
+        {
+          "x": 44,
+          "y": 302.234375,
+          "right": 264.9375,
+          "width": 220.9375
+        },
+        {
+          "x": 282.34375,
+          "y": 302.234375,
+          "right": 503.296875,
+          "width": 220.953125
+        },
+        {
+          "x": 520.703125,
+          "y": 302.234375,
+          "right": 741.640625,
+          "width": 220.9375
+        },
+        {
+          "x": 759.046875,
+          "y": 302.234375,
+          "right": 980,
+          "width": 220.953125
+        }
+      ]
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "layout": "auto",
+      "columns": [
+        {
+          "x": 44,
+          "y": 5673.015625,
+          "right": 212,
+          "width": 168
+        },
+        {
+          "x": 232,
+          "y": 5673.015625,
+          "right": 400,
+          "width": 168
+        },
+        {
+          "x": 420,
+          "y": 5673.015625,
+          "right": 588,
+          "width": 168
+        },
+        {
+          "x": 608,
+          "y": 5673.015625,
+          "right": 776,
+          "width": 168
+        }
+      ]
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "layout": "source",
+      "columns": [
+        {
+          "x": 44,
+          "y": 340.234375,
+          "right": 216.546875,
+          "width": 172.546875
+        },
+        {
+          "x": 230.484375,
+          "y": 340.234375,
+          "right": 403.03125,
+          "width": 172.546875
+        },
+        {
+          "x": 416.96875,
+          "y": 340.234375,
+          "right": 589.515625,
+          "width": 172.546875
+        },
+        {
+          "x": 603.453125,
+          "y": 340.234375,
+          "right": 776,
+          "width": 172.546875
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "layout": "auto",
+      "columns": [
+        {
+          "x": 44,
+          "y": 6239.96875,
+          "right": 199,
+          "width": 155
+        },
+        {
+          "x": 219,
+          "y": 6239.96875,
+          "right": 374,
+          "width": 155
+        },
+        {
+          "x": 394,
+          "y": 6239.96875,
+          "right": 549,
+          "width": 155
+        },
+        {
+          "x": 569,
+          "y": 6239.96875,
+          "right": 724,
+          "width": 155
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "layout": "source",
+      "columns": [
+        {
+          "x": 44,
+          "y": -4981.96875,
+          "right": 204.203125,
+          "width": 160.203125
+        },
+        {
+          "x": 217.25,
+          "y": -4981.96875,
+          "right": 377.46875,
+          "width": 160.21875
+        },
+        {
+          "x": 390.515625,
+          "y": -4981.96875,
+          "right": 550.734375,
+          "width": 160.21875
+        },
+        {
+          "x": 563.78125,
+          "y": -4981.96875,
+          "right": 724,
+          "width": 160.21875
+        }
+      ]
+    },
+    {
+      "width": 744,
+      "height": 1133,
+      "layout": "auto",
+      "columns": [
+        {
+          "x": 44,
+          "y": 6368.359375,
+          "right": 193,
+          "width": 149
+        },
+        {
+          "x": 213,
+          "y": 6368.359375,
+          "right": 362,
+          "width": 149
+        },
+        {
+          "x": 382,
+          "y": 6368.359375,
+          "right": 531,
+          "width": 149
+        },
+        {
+          "x": 551,
+          "y": 6368.359375,
+          "right": 700,
+          "width": 149
+        }
+      ]
+    },
+    {
+      "width": 744,
+      "height": 1133,
+      "layout": "source",
+      "columns": [
+        {
+          "x": 44,
+          "y": 340.234375,
+          "right": 198.515625,
+          "width": 154.515625
+        },
+        {
+          "x": 211.15625,
+          "y": 340.234375,
+          "right": 365.671875,
+          "width": 154.515625
+        },
+        {
+          "x": 378.3125,
+          "y": 340.234375,
+          "right": 532.828125,
+          "width": 154.515625
+        },
+        {
+          "x": 545.46875,
+          "y": 340.234375,
+          "right": 700,
+          "width": 154.53125
+        }
+      ]
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "layout": "auto",
+      "columns": [
+        {
+          "x": 44,
+          "y": 7582.359375,
+          "right": 173.75,
+          "width": 129.75
+        },
+        {
+          "x": 193.75,
+          "y": 7582.359375,
+          "right": 323.5,
+          "width": 129.75
+        },
+        {
+          "x": 343.5,
+          "y": 7582.359375,
+          "right": 473.25,
+          "width": 129.75
+        },
+        {
+          "x": 493.25,
+          "y": 7582.359375,
+          "right": 623,
+          "width": 129.75
+        }
+      ]
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "layout": "source",
+      "columns": [
+        {
+          "x": 44,
+          "y": 382.53125,
+          "right": 180.25,
+          "width": 136.25
+        },
+        {
+          "x": 191.578125,
+          "y": 382.53125,
+          "right": 327.828125,
+          "width": 136.25
+        },
+        {
+          "x": 339.15625,
+          "y": 382.53125,
+          "right": 475.40625,
+          "width": 136.25
+        },
+        {
+          "x": 486.734375,
+          "y": 382.53125,
+          "right": 623,
+          "width": 136.265625
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "layout": "auto",
+      "columns": [
+        {
+          "x": 26,
+          "y": 10341.578125,
+          "right": 364,
+          "width": 338
+        },
+        {
+          "x": 26,
+          "y": 10542.5625,
+          "right": 364,
+          "width": 338
+        },
+        {
+          "x": 26,
+          "y": 10743.546875,
+          "right": 364,
+          "width": 338
+        },
+        {
+          "x": 26,
+          "y": 10982.328125,
+          "right": 364,
+          "width": 338
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "layout": "source",
+      "columns": [
+        {
+          "x": 26,
+          "y": 436.53125,
+          "right": 364,
+          "width": 338
+        },
+        {
+          "x": 26,
+          "y": 6729.34375,
+          "right": 364,
+          "width": 338
+        },
+        {
+          "x": 26,
+          "y": 13540.515625,
+          "right": 364,
+          "width": 338
+        },
+        {
+          "x": 26,
+          "y": 20097.90625,
+          "right": 364,
+          "width": 338
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "geometry": "PASS: 16 viewport/layout combinations (1440,1280,1024,820,768,744,667,390 CSS px; auto/source)",
+    "reader_regression": "PASS: 2.0 reader_119 full source/alignment/gzip/ruby/copy/Notes/tracker/offline checks",
+    "source_baseline": "PASS: 84 unchanged catalog records; 116 incoming editions; 85 exact source gzip hashes; 2431331 rows and 232 intact source/display archives",
+    "rejected_rk_removal": "PASS: catalog, directory metadata, loader, index, quote/verse actions, package test/builder and licences restored to baseline; no RK candidate data, manifest, source ZIP/export or importer in current snapshot",
+    "syntax_and_whitespace": "PASS: node --check reader.js and git diff --check"
+  },
+  "rk": {
+    "installed": false,
+    "source_status": "Await user replacement; user explicitly rejected CrossWire FinRK because it contains errors. Do not integrate that source again.",
+    "permission_record": "editor-notes/research/raamattu-kansalle-permission.md",
+    "edition_count": 200,
+    "source_candidate_commit_superseded": "25cbf88a98e6794a1edc52fe6d13f98c351080d6",
+    "history_note": "Candidate removed by ordinary fast-forward commit; earlier Git commits and their CI review artifacts are historical/superseded, not current deliverables."
+  },
+  "runtime_files": {
+    "releases/v2.0/reader.js": "fc4c776cd1fedc1d86a215c4f2c854503daa3aa2f69cbee8d7c1b2bbea395dcc",
+    "releases/v2.0/simple-ui.css": "87357edc4cc879340541f55f15d57ea131fc2e25b586b8a766ae30b03e824f8c",
+    "releases/v2.0/sw.js": "0292a698332f78b43e16c4066600a2d8e6fd21bb9d354654467404cfaabbe7d8",
+    "releases/v2.0/catalog.js": "c6212f895ce6cc827ed36e51b6bc9babb2d53a7ee9e5840d37aa600ee354effb"
+  },
+  "ci_status": "New code CI pending; no native compiler/package/device success claimed for this revision. Earlier RK candidate builds are superseded.",
+  "release_ready": false,
+  "remaining": [
+    "User replacement RK bytes and source identity/rights validation",
+    "Native local notice/source integration remains open",
+    "Native GUI/device/phone and public-release gates remain open"
+  ],
+  "no_deploy_merge_or_force": true
+}

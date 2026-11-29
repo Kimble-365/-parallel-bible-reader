@@ -245,3 +245,44 @@ Android exposes five loose FastDoubleParser/AndroidX/bigint licence/notice paths
 Project run **46135550531** first failed in unchanged `tests/verse_media_128.py:30` waiting 30 seconds for a service-worker controller during offline PNG testing (job 140950002344). The exact same source was rerun once; job **140957842641** passes the complete suite, including PNG/offline, 84 baseline+116 incoming edition/source/85-pack/232-archive checks, five quiz tests and independent host/two phone-size clients/PIN/reconnect, fonts/actions/highlights/Notes/Compare/prayers. Actual failed and successful logs were inspected. The initial timeout's root cause is not established or claimed fixed; retain the observation for stability investigation. No runtime/test source was changed to hide it.
 
 Next concrete milestone: integrate locally accessible native notice/source material with applicable component/SDK/provenance and durability review. Public 2.0 remains unready. No corpus/edition/rights/runtime/store/canonical-feed change, merge/deploy/Release/signing/access/formal approval. This final progress commit releases only `reader-native-artifact-inspection-20261128`; automation remains enabled.
+
+
+## 2026-11-29 — four visible parallel texts; user RK replacement pending
+
+Code **a783788220b4188b29102f048fc5e27e81f0c589** retains the four-column correction
+and removes the explicitly rejected CrossWire RK candidate from the active snapshot.
+Independent source mode formerly auto-fitted 290px tracks in a 1200px body: even at
+1440px the first three panels started at y=298.03 while the fourth began at y=6858.63.
+It now uses the selected-slot count; source numbering remains independent. Shared verse
+alignment remains unchanged. Phone stacking at <=650 CSS px is retained.
+
+Fresh Chromium geometry tests pass all 16 viewport/layout cases at 1440/1280/1024/820/
+768/744/667/390 CSS px. The complete 2.0 reader_119 browser regression passes (alignment,
+source modes, Finnish quotes, gzip fallback, Japanese ruby/copy, Notes/tracker and offline).
+Source verification passes: 84 unchanged baseline records + 116 incoming identities,
+85 exact original packs, 2,431,331 rows and 232 intact original source/display archives.
+Catalog/directory/loader/verse text/actions/index/licence/package inputs are byte-restored
+to the pre-RK baseline. Current installed count remains **200**. No source bytes or user
+stores in that baseline were replaced or migrated.
+
+User explicitly released interrupted guard reader-native-local-notices-20261128; the
+release and new guard writes succeeded, as did ordinary Git fast-forward pushes. The
+user confirms project-specific non-commercial Raamattu Kansalle permission and identifies
+their association/editor/translation roles. The association page names Kimmo Leino as
+editor; no registry/other-role verification is claimed. Permission is recorded in
+editor-notes/research/raamattu-kansalle-permission.md.
+
+The user then explicitly rejected CrossWire RK because of errors and will supply a
+better text. **Do not use/re-add CrossWire FinRK. Await the replacement file.** The
+candidate introduced in 25cbf88 and test-only correction 5a015d3 are superseded by
+this removal: runtime packs, original candidate archive/export, importer and catalog
+entry are absent in the current snapshot. Earlier commits/review artifacts remain
+historical, not accepted deliverables; no forced rewrite was performed. The earlier
+candidate package exercise is not validation of the final source choice.
+
+Measured report: change-logs/reports/four-columns-and-rk-source-pending-20261129.json.
+New revision CI is pending; this record does not claim new native/compiler/device or
+release verification. Public 2.0 remains unready; native local-notice/source integration
+and device gates remain open. Preserve the earlier prepared notice patch for later review.
+This final progress commit releases only reader-four-columns-rk-20261129. No merge,
+deployment, signed/public Release, access change, canonical feed edit or formal approval.

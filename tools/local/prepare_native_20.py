@@ -1,11 +1,17 @@
-"""Prepare exact, reader-only static assets for the Rust app; no user data or network."""
+"""Prepare exact reader and local notice/source assets; Cargo fetches locked sources, never user data."""
 from pathlib import Path
 import sys,shutil,json,hashlib
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from package_reader_20 import inventory,digest
+from prepare_native_notices_20 import main as prepare_notices, verify_assets
 def main():
+ prepare_notices()
+ notices=ROOT/'apps/native-20/native-notices'
+ verify_assets(notices,digest(ROOT/'apps/native-20/src-tauri/Cargo.lock'))
  out=ROOT/'apps/native-20/dist';files=inventory(ROOT)
+ for p in notices.rglob('*'):
+  if p.is_file():files['native-notices/'+p.relative_to(notices).as_posix()]=p
  if out.exists():shutil.rmtree(out) # Generated build output only, never application/profile data.
  out.mkdir(parents=True)
  for name,source in files.items():

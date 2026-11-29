@@ -18,6 +18,7 @@ try:
    ctx=browser.new_context(viewport={'width':390,'height':844});page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:print('Browser:',m.text) if m.type=='error' else None)
    page.add_init_script('''Object.defineProperty(navigator,'platform',{value:'MacIntel'});Object.defineProperty(navigator,'userAgentData',{value:{platform:'macOS'}});Object.defineProperty(navigator,'maxTouchPoints',{value:5});window.calls=[];'''+('''window.__TAURI__={core:{invoke:async(cmd,args)=>{calls.push({cmd,args});if(cmd==='runtime_info')return {os:'windows',arch:'x86_64',native:true,version:'2.0.0'};if(cmd==='save_export')return 'C:/App/exports/reader.txt';}}};''' if native else ''))
    page.goto(f'http://127.0.0.1:{s.server_port}/releases/v2.0/apps.html');page.wait_for_function('()=>!document.querySelector("#runtime-summary").textContent.includes("Detecting")')
+   assert page.locator('#native-notices-link').is_visible()==native
    assert page.locator('[data-recommended=true]').get_attribute('data-platform')==('windows' if native else 'ios')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    assert '1.29 remains reserved' in page.locator('body').inner_text();assert page.locator('a[download]').count()==0

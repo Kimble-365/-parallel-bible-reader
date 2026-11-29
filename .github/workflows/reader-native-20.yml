@@ -44,6 +44,8 @@ jobs:
       - run: python tests/toolchain_20.py
       - run: python tests/browser_engines_20.py
       - run: python tests/native_20.py
+      - run: python tools/local/test_prepare_native_notices_20.py
+      - run: python tests/native_notices_20.py
       - run: sudo ln -sf /usr/bin/google-chrome /usr/bin/chromium
       - run: node tests/native_20.cjs
       - run: node tests/hebrew_reading.cjs

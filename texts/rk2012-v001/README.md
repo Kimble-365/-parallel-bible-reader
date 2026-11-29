@@ -1,8 +1,8 @@
 # Raamattu Kansalle 2012 — tuontiteksti v001
 
-Koko RK2012: 66 kirjaa ja 31 102 jaetta. Lähteen jaenumerointi säilyy; muiden käännösten kanssa yhtenevää jaejakoa ei oleteta.
+Koko RK2012: 66 kirjaa ja 31 102 jaetta. [Avaa RK2012 suoraan julkisessa lukijassa](https://kimble-365.github.io/-parallel-bible-reader/releases/v1.30/?edition=fin-rk2012&compare1=&compare2=&compare3=#GEN.2.4). Lähteen jaenumerointi säilyy; muiden käännösten kanssa yhtenevää jaejakoa ei oleteta.
 
-Lataa **[bible.json](bible.json)** tai **[RK2012.import.txt](RK2012.import.txt)**. Avaa lukijassa **Settings → Import a text**, valitse yksi tiedosto, nimeksi *Raamattu Kansalle 2012* ja kielikoodiksi `fi`. Kumpikin sisältää saman jaetekstin. Paketti on tuontiaineisto; se ei lisää uutta painosta lukijan valmiiseen tekstivalikoimaan. JSON on myös saatavilla pakattuna: [bible.json.gz](bible.json.gz).
+RK2012 on version 1.30 julkisessa tekstivalikoimassa. Erillistä tiedoston tuontia ei tarvita. Voit myös ladata **[bible.json](bible.json)**- tai **[RK2012.import.txt](RK2012.import.txt)**-tiedoston muuhun tuontikäyttöön. Kumpikin sisältää saman jaetekstin. JSON on myös saatavilla pakattuna: [bible.json.gz](bible.json.gz).
 
 Kapitealit näkyvät isoina kirjaimina. Gen 2:4:n puuttunut jatko on palautettu käyttäjän painetusta kirjasta tarkistaman tekstin ja kustantajan PDF:n perusteella.
 

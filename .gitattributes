@@ -8,3 +8,10 @@ texts/finnish-study-v006/*.json text eol=lf
 
 # Preserve hash-pinned RK2012 package bytes on every platform.
 texts/rk2012-v001/** -text
+
+releases/v1.30/**/*.json text eol=lf
+releases/v1.30/*.js text eol=lf
+
+# Preserve inherited source notices and unchanged UI bytes.
+releases/v1.30/sources/** -whitespace
+releases/v1.30/simple-ui.js -whitespace

@@ -172,7 +172,7 @@ jobs:
 
   published-reader:
     env:
-      READER_VERSION: '1.29'
+      READER_VERSION: '1.30'
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15

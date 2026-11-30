@@ -1,0 +1,17 @@
+{
+  "format": "rk-revision-demo/1",
+  "case": "RK-DEMO-001",
+  "synthetic": true,
+  "books": {
+    "JHN": {
+      "rk-revision-demo": [
+        [
+          3,
+          16,
+          "RK-DEMO-001 · Synteettinen kysymys Jumalan rakkaudesta maailmaan. Viite Joh. 3:16.",
+          "RK-DEMO-001 · Synteettinen kysymys Jumalan rakkaudesta maailmaan. Viite Joh. 3:16."
+        ]
+      ]
+    }
+  }
+}

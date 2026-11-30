@@ -4,6 +4,9 @@ const C=window.BibleCatalog,G=window.ReaderGuides,$=id=>document.getElementById(
 const byId=new Map(C.editions.map(e=>[e.id,e])),bookNames=new Map(C.books);
 const primary=$('primary'),book=$('book'),chapter=$('chapter'),status=$('status');
 const SLOT_IDS=['primary','compare1','compare2','compare3'],SLOT_PARAMS=['edition','compare1','compare2','compare3'];
+const rkDemo = window.RkRevisionDemo;
+let rkEnabled = false;
+let priorText4 = '';
 const DATA_PATH=document.documentElement.dataset.dataPath||'data/';
 const KEYS={reading:'bible-reader-reading-v2',bookmarks:'bible-reader-bookmarks-v1',path:'bible-reader-path-v1'};
 let generation=0,searchGeneration=0,audioOpened=false,ready=false,quiet=false,observer=null,saveTimer=null;
@@ -38,7 +41,7 @@ const query=new URLSearchParams(location.search);
 SLOT_IDS.forEach((id,i)=>choose($(id),query.has(SLOT_PARAMS[i])?query.get(SLOT_PARAMS[i]):migratedSlots[i],''));
 choose($('text-display'),query.get('text')||(readLocal('bible-reader-simple-ui-115',false)?saved.view:'original')||'original','original');
 let fontScale=Number.isInteger(saved.fontScale)&&saved.fontScale>=80&&saved.fontScale<=180?saved.fontScale:100;
-function saveReading(){if(!ready)return;clearTimeout(saveTimer);writeLocal(KEYS.reading,{version:'1.30',slots:slotValues(),forms:formValues,view:$('text-display').value,sourceOverrides,alignmentMode:$('alignment-mode').value,fontScale,audio:audioSelect.value,...current});}
+function saveReading(){if(!ready)return;clearTimeout(saveTimer);writeLocal(KEYS.reading,{version:'1.30',slots:slotValues().map(id=>id===rkDemo.id?priorText4:id),forms:formValues,view:$('text-display').value,sourceOverrides,alignmentMode:$('alignment-mode').value,fontScale,audio:audioSelect.value,...current});}
 const formValues=SLOT_IDS.map((_,i)=>{const value=query.has('form'+(i+1))?query.get('form'+(i+1)):Array.isArray(saved.forms)?saved.forms[i]:'auto';return ['auto','deva','arab','ga','ja-reading'].includes(value)?value:'auto'});
 function refreshForms(){SLOT_IDS.forEach((key,i)=>{const control=$('form-'+i),id=$(key).value,supported=window.ScriptAdapters.supported(id)||id==='jpn-bungo';control.replaceChildren();option(control,'auto','Source / normal display');if(id==='urd'||id==='urdoucv'){option(control,'deva','Devanagari — written, experimental');option(control,'arab','Perso-Arabic — written, experimental')}if(id==='jpn-bungo')option(control,'ja-reading','Japanese dictionary reading — experimental');if(id==='engwebp')option(control,'ga','Pronunciation — US phonemes, experimental');if(![...control.options].some(o=>o.value===formValues[i]))formValues[i]='auto';control.value=formValues[i];control.disabled=!supported})}
 function formMeta(id,slot,code=current.book){const e=byId.get(id),form=formValues[slot-1];if(id==='jpn-bungo'&&form==='ja-reading')return {...e,latin_label:ReaderJapaneseReading.has(code)?'Japanese dictionary reading — unreviewed':'Kana-only romanization — automatic reading unavailable',transliteration_note:ReaderJapaneseReading.has(code)?'Experimental Japanese dictionary reading: historical/contextual readings may be wrong. This is not recorded speech or a verified pronunciation guide. Unresolved source characters stay in brackets.':'Automatic Japanese reading is unavailable for this book; any displayed Latin is the original kana-only conversion, with kanji retained.'};if(!window.ScriptAdapters.supported(id)||form==='auto')return e;if(form==='ga')return {...e,script:'Latin',language:'en-US-fonipa',latin_language:'en-US-fonipa',direction:'ltr'};return {...e,script:form==='deva'?'Devanagari':'Arabic',language:form==='deva'?'ur-Deva':'ur-Arab',direction:form==='deva'?'ltr':'rtl'}}
@@ -61,7 +64,10 @@ function queueSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveReading,18
 function reference(code,c,v,end){return bookNames.get(code)+' '+c+(v!==undefined&&v!==null?':'+v+(end&&end>v?'–'+end:''):'');}
 let pronunciationPromise=null;
 function loadPronunciation(){if(window.EnglishPronunciations)return Promise.resolve();if(pronunciationPromise)return pronunciationPromise;pronunciationPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='../v1.8/pronunciation/english-ga.js';script.onload=resolve;script.onerror=()=>{pronunciationPromise=null;reject(Error('Could not load the English pronunciation dictionary. Choose Source to continue.'))};document.head.append(script)});return pronunciationPromise}
-async function loadBook(code){const data=await window.ReaderOffline.loadBook(code,selected(),{partial:true});if(ReaderJapaneseReading.selected()){try{await ReaderJapaneseReading.load(code)}catch{}}rubyNotice='';if(ReaderJapaneseRuby.selected()){try{await ReaderJapaneseRuby.load(code)}catch{rubyNotice='Kana reading aid unavailable; original text remains visible. '}}if(formValues.some((form,i)=>form==='ga'&&$(SLOT_IDS[i]).value==='engwebp'))await loadPronunciation();return data}
+async function loadBook(code){const active = selected();
+ const data=await window.ReaderOffline.loadBook(code,active.filter(id=>id!==rkDemo.id),{partial:true});
+ const notes = rkEnabled && active.includes(rkDemo.id) && rkDemo.rows(code);
+ if(notes) data.editions = {...data.editions,[rkDemo.id]:notes};if(ReaderJapaneseReading.selected()){try{await ReaderJapaneseReading.load(code)}catch{}}rubyNotice='';if(ReaderJapaneseRuby.selected()){try{await ReaderJapaneseRuby.load(code)}catch{rubyNotice='Kana reading aid unavailable; original text remains visible. '}}if(formValues.some((form,i)=>form==='ga'&&$(SLOT_IDS[i]).value==='engwebp'))await loadPronunciation();return data}
 function setBooks(code){const available=availableBooks();book.replaceChildren();for(const id of available)option(book,id,bookNames.get(id));if(available.includes(code))book.value=code;book.disabled=!available.length;}
 function textView(e,row){const view=$('text-display').value,format=text=>ReaderVerseText.plain(e.id,row,text);if(view==='original')return format(row[2]||row[3]);if(view==='latin')return format(row[3]||row[2]);return row[3]&&row[2]!==row[3]?format(row[3])+'\n'+format(row[2]):format(row[2]||row[3]);}
 function cell(id,row,slot){const e=formMeta(id,slot),col=element('div',undefined,'translation');col.dataset.slot=slot;col.dataset.edition=id;if(readingUnavailable.has(id)){col.append(element('p',readingUnavailable.get(id),'missing'));return col}if(!row){col.append(element('p',e.positions.some(p=>p[0]===current.book&&p[1]===current.chapter)?'No verse under this number in this source.':'This book or chapter is not included in this edition.','missing'));return col;}
@@ -91,7 +97,7 @@ function drawBookmarks(){const list=$('bookmarks-list');list.replaceChildren();$
 }
 function toggleBookmark(mark){const exists=isBookmarked(mark);if(exists)bookmarks=bookmarks.filter(b=>bookmarkKey(b)!==bookmarkKey(mark));else{if(bookmarks.length>=500){$('reading-feedback').textContent='You have 500 bookmarks. Remove one to make room for another.';return;}bookmarks.unshift(mark);}const saved=writeLocal(KEYS.bookmarks,bookmarks);drawBookmarks();refreshStars();$('reading-feedback').textContent=exists?'Bookmark removed.':saved?'Bookmark saved in this browser.':'Bookmark added for this visit; your browser could not save it.';}
 function activateEdition(id){if(!selected().includes(id)){const target=SLOT_IDS.find(key=>!$(key).value)||SLOT_IDS[0];if(![...$(target).options].some(o=>o.value===id))option($(target),id,label(byId.get(id)));$(target).value=id;}}
-function shareUrl(id,code,c,v){const url=new URL(location.protocol==='file:'?'https://kimble-365.github.io/-parallel-bible-reader/releases/v1.30/':location.href);url.search='';SLOT_PARAMS.forEach((key,i)=>url.searchParams.set(key,$(SLOT_IDS[i]).value));formValues.forEach((value,i)=>url.searchParams.set('form'+(i+1),value));if(sourcePanels())selectedSlots().forEach(s=>url.searchParams.set('source'+s.number,code+'.'+sourceChapter(s.id,s.number,code)));url.searchParams.set('layout',$('alignment-mode').value);url.searchParams.set('text',$('text-display').value);if($('ruby-readings').checked)url.searchParams.set('ruby','1');url.hash=code+'.'+c+'.'+v;return url.href;}
+function shareUrl(id,code,c,v){const url=new URL(location.protocol==='file:'?'https://kimble-365.github.io/-parallel-bible-reader/releases/v1.30/':location.href);url.search='';SLOT_PARAMS.forEach((key,i)=>url.searchParams.set(key,$(SLOT_IDS[i]).value===rkDemo.id?priorText4:$(SLOT_IDS[i]).value));formValues.forEach((value,i)=>url.searchParams.set('form'+(i+1),value));if(sourcePanels())selectedSlots().forEach(s=>url.searchParams.set('source'+s.number,code+'.'+sourceChapter(s.id,s.number,code)));url.searchParams.set('layout',$('alignment-mode').value);url.searchParams.set('text',$('text-display').value);if($('ruby-readings').checked)url.searchParams.set('ruby','1');url.hash=code+'.'+c+'.'+v;return url.href;}
 function openShare(id,code,c,row){const e=byId.get(id),ref=reference(code,c,row[1],row[4]);$('share-title').textContent=ref;$('share-edition').textContent=e.label;$('share-text').value=(bookNames.get(code)||code)+' '+textView(e,row)+(e.required_attribution?'\n\n'+e.required_attribution:'');$('share-link').value=shareUrl(id,code,c,row[1]);$('share-status').textContent='';$('system-share').hidden=typeof navigator.share!=='function';const dialog=$('share-dialog');if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
 async function copyField(id){const field=$(id);try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(field.value);$('share-status').textContent=id==='share-link'?'Link copied.':'Verse copied.';}catch{field.focus();field.select();$('share-status').textContent='Select and copy the highlighted text using your browser’s Copy command.';}}
 $('copy-verse').onclick=()=>copyField('share-text');$('copy-link').onclick=()=>copyField('share-link');$('share-close').onclick=()=>{const d=$('share-dialog');if(typeof d.close==='function')d.close();else d.removeAttribute('open');};
@@ -124,6 +130,31 @@ async function openChapter(code,c=1,v=1,{scroll=false,focusSlot=0,sourceEdition=
   if(scroll)await new Promise(resolve=>requestAnimationFrame(()=>{if(token===generation){if(sourcePanels())$('s'+(focusSlot||selectedSlots()[0]?.number)+'-v'+targetVerse)?.scrollIntoView({block:'start'});else highlightVerse(targetVerse,true);}resolve()}));
   if(token===generation)trackVerses();
  }catch(e){if(token===generation){status.textContent=e.message;status.classList.add('error');ready=true;saveReading();}}
+}
+if(rkDemo.allowed){
+ const control=$('rk-revision-enabled'), file=$('rk-revision-file'), notice=$('rk-revision-status');
+ $('rk-revision-demo').hidden=false;
+ file.onchange=async()=>{
+  try{
+   await rkDemo.importFixture(file.files[0]);
+   control.disabled=false;
+   notice.textContent='Synthetic fixture loaded for this visit.';
+  }catch(error){notice.textContent=error.message;}
+ };
+ control.onchange=()=>{
+  const text4=$('compare3');
+  rkEnabled=control.checked;
+  if(rkEnabled){
+   priorText4=text4.value;
+   byId.set(rkDemo.id,rkDemo.meta);
+   option(text4,rkDemo.id,rkDemo.meta.label);
+  }else{
+   if(text4.value===rkDemo.id)text4.value=priorText4;
+   [...text4.options].find(o=>o.value===rkDemo.id)?.remove();
+   byId.delete(rkDemo.id);
+   render();
+  }
+ };
 }
 function render(){cancelSearch();compactSelects();return openChapter(current.book,current.chapter,current.verse);}
 async function step(delta){resetSourceOverrides();const positions=availablePositions(),i=positions.findIndex(p=>p[0]===current.book&&p[1]===current.chapter);if(positions[i+delta])await openChapter(...positions[i+delta],1,{scroll:true});}

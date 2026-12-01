@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-01",
+  "code_commit": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
+  "native_run": 46767415965,
+  "android_job": 143071975080,
+  "result": "success",
+  "actual_build_log": {
+    "rust_dev_durations": [
+      "5m 14s",
+      "2m 55s"
+    ],
+    "apk_count": 1,
+    "wall_seconds": 623.189,
+    "user_seconds": 497.998,
+    "system_seconds": 61.274,
+    "diagnostic_fixture_tests": 4
+  },
+  "apk": {
+    "package": "app-universal-debug.apk",
+    "kind": "android",
+    "bytes": 490311531,
+    "sha256": "e0418e908c379103daff9d766d7b477115da697df3cfd68fbc0698933253ae58",
+    "classification": "Android debug review APK; no signing/physical-device verification",
+    "members": 933,
+    "binary_headers": [
+      {
+        "path": "lib/arm64-v8a/libparallel_bible_reader_lib.so",
+        "bytes": 482972160,
+        "sha256": "39c3046397a05e5a2154904e29e0432819f266408af592800f0654b9b9e39be2",
+        "binary": {
+          "format": "ELF",
+          "class": 2,
+          "machine": 183
+        }
+      }
+    ],
+    "bundle_identities": [],
+    "loose_notice_candidates": [
+      "META-INF/FastDoubleParser-LICENSE",
+      "META-INF/FastDoubleParser-NOTICE",
+      "META-INF/androidx/annotation/annotation/LICENSE.txt",
+      "META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt",
+      "META-INF/bigint-LICENSE"
+    ]
+  },
+  "staging": {
+    "native_notice_files": 503,
+    "source_archives": 482,
+    "source_bytes": 71287316,
+    "largest_source_bytes": 9360572,
+    "notice_sha256": "735d1f69532a448bae9c5a2d81aedbcbfffb730f6267b71b2c766e5a0aca71be",
+    "asset_manifest_sha256": "aa89f7e26cf2a2cfc11a444eb08822d5f19ef0c9238a881bcda6b3310fff1942",
+    "public_release_approved": false
+  },
+  "artifacts": [
+    {
+      "id": 15552405305,
+      "name": "reader-2.0-android-arm64-debug-review",
+      "size_in_bytes": 490626027,
+      "digest": "sha256:7ea0c539f613130d3ec4a0a37d240ede2d08257d56606fa2e334a3572eda157f"
+    },
+    {
+      "id": 15551805819,
+      "name": "reader-2.0-android-build-diagnostics",
+      "size_in_bytes": 11326,
+      "digest": "sha256:a0bb89691076f68105013d3a5ff7d796d2cd8837504a548705e216ff41e6bcf6"
+    }
+  ],
+  "project_validation": {
+    "run": 46767580706,
+    "job": 143072425173,
+    "commit": "6a0644890162645f12206873f17ee1d274e9794d",
+    "result": "success",
+    "note": "Supersedes code-commit project run 46767415950 cancelled by documentation/guard concurrency. Actual complete browser/source logs read.",
+    "scope": [
+      "four columns desktop/tablet and phone stacking",
+      "quiz host plus two phone-size clients",
+      "200 edition identities, 84 baseline plus 116 incoming",
+      "85 exact gzip packs, 2431331 rows, 232 source/display archives",
+      "Notes/offline/actions/highlights/PNG/Compare/prayer library"
+    ]
+  },
+  "fresh_local_checks": {
+    "diagnostic_fixtures": 4,
+    "package_inspector_fixtures": 7,
+    "bash_syntax": "pass"
+  },
+  "limits": {
+    "android_physical_device_tested": false,
+    "native_gui_tested": false,
+    "embedded_frontend_assets_decoded": false,
+    "signing_or_public_release_verified": false,
+    "earlier_runner_loss_underlying_cause": "not established; successful diagnostic run does not prove a cause or a source-code fix",
+    "other_native_jobs_in_this_run": "skipped by Android-only scope; previous four-platform evidence remains at 1a55f0b8838fb3e378552eeef3d089b6922c9fd3",
+    "diagnostic_artifact_downloaded_and_resource_snapshots_analyzed": false
+  },
+  "release_ready": false,
+  "next": "Actual native shipped/generated component and SDK notice applicability; GUI/device export/share/clipboard and durable source availability remain open."
+}

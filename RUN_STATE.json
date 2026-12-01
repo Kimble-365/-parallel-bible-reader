@@ -1,19 +1,18 @@
 {
   "version": 1,
-  "status": "running",
-  "owner": "reader-android-apk-verification-20261201",
+  "status": "idle",
+  "owner": null,
   "branch": "project/parallel-reader",
-  "next_milestone": "2.0-native-android-diagnostic-run-result-and-apk-verification",
+  "next_milestone": "2.0-native-shipped-component-and-sdk-notice-applicability",
   "last_run": {
-    "owner": "reader-android-diagnostics-20261201",
+    "owner": "reader-android-apk-verification-20261201",
+    "milestone": "2.0-native-android-diagnostic-run-result-and-apk-verification",
     "code_commit": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
-    "report": "change-logs/reports/android-build-diagnostics-20261201.json",
-    "verification": "Four real-shell diagnostic fixtures, seven package inspector fixtures, Bash syntax and actual Android-only CI scope pass. New native/project CI pending; no APK or root-cause fix claim.",
-    "pending_workflow": {
-      "run": 46767415965,
-      "source_commit": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
-      "instruction": "Inspect existing Android diagnostic run; do not duplicate it."
-    },
+    "native_run": 46767415965,
+    "android_job": 143071975080,
+    "project_run": 46767580706,
+    "verification": "Actual compiler logs and APK/static ARM64 inspection pass. Four shell fixtures and seven inspector fixtures pass; full project browser/source logs pass. No GUI/physical device/public release claim.",
+    "report": "change-logs/reports/android-apk-verified-20261201.json",
     "release_ready": false
   },
   "rule": "Acquire by expected-head fast-forward lease; never overwrite an active owner or treat elapsed time as completion. Only the owner releases.",
@@ -25,14 +24,17 @@
     "status": "Historical: supplied 1.29 integrated at 4dc0883a0958b0f2cb513278552493f8b2ad97d7; do not repeat."
   },
   "last_successful_run": {
-    "owner": "reader-four-columns-rk-20261129",
-    "milestone": "four-visible-parallel-texts-and-rk-intake",
-    "code_commit": "a783788220b4188b29102f048fc5e27e81f0c589",
-    "verification_status": "Four-text display and complete 2.0 browser/source regression pass locally. CrossWire RK rejected by user and removed; await replacement. New native/project CI pending.",
-    "report": "change-logs/reports/four-columns-and-rk-source-pending-20261129.json",
+    "owner": "reader-android-apk-verification-20261201",
+    "milestone": "2.0-native-android-diagnostic-run-result-and-apk-verification",
+    "code_commit": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
+    "native_run": 46767415965,
+    "android_job": 143071975080,
+    "project_run": 46767580706,
+    "verification": "Actual compiler logs and APK/static ARM64 inspection pass. Four shell fixtures and seven inspector fixtures pass; full project browser/source logs pass. No GUI/physical device/public release claim.",
+    "report": "change-logs/reports/android-apk-verified-20261201.json",
     "release_ready": false
   },
-  "expected_head": "6a0644890162645f12206873f17ee1d274e9794d",
+  "expected_head": "b8683574fc9ed155d415fe1fb21ec07c907bb477",
   "recovered_run": {
     "owner": "reader-native-local-notices-20261128",
     "reason": "User explicitly released interrupted guard on 2026-11-29"

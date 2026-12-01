@@ -435,3 +435,39 @@ App/Rust/lock/Scripture/user stores and other platform job definitions are uncha
 No new native GUI/device/browser success or public release readiness is claimed.
 Evidence: change-logs/reports/android-build-diagnostics-20261201.json. This final
 progress commit releases only reader-android-diagnostics-20261201.
+
+
+## 2026-12-01 — Android diagnostic build and actual APK verified
+
+Source 1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9, native run 46767415965 /
+Android job 143071975080 succeeds. Actual logs show both Rust dev compilations
+finishing (5m14s and 2m55s), one APK and 623.189 seconds build wall time. The four
+real-shell diagnostic fixtures pass on the builder. Other native jobs are skipped
+by Android-only scope; earlier four-platform evidence stays attributed to its source.
+The earlier lost-runner failures' underlying cause remains unknown; a successful
+run is not proof of a compiler fix, memory diagnosis or network diagnosis.
+
+Actual APK app-universal-debug.apk is 490,311,531 bytes / 933 members, SHA-256
+e0418e908c379103daff9d766d7b477115da697df3cfd68fbc0698933253ae58.
+The actual ARM64 Rust library is ELF64 machine 183, 482,972,160 bytes, SHA-256
+39c3046397a05e5a2154904e29e0432819f266408af592800f0654b9b9e39be2.
+Outer APK review artifact 15552405305 and diagnostics artifact 15551805819 have
+separate sizes/digests in change-logs/reports/android-apk-verified-20261201.json.
+Static inspection finds five loose Android/native notice paths. Embedded Tauri
+frontend resources are not decoded and the native app is not launched. The diagnostic
+artifact is retained with its immutable digest; resource snapshots were not downloaded
+or interpreted here. Original 482 archives/71,287,316 bytes and 503 notice assets verify.
+
+Full project run 46767580706/job 143072425173 on documentation descendant 6a064489
+passes; actual logs confirm four-text desktop/tablet/mobile, quiz host/two phone-size
+clients, 84+116 editions/85 exact packs/2,431,331 rows/232 original source-display
+archives, Notes/offline/fonts/actions/PNG/Compare/prayer library. Initial project run
+46767415950 was cancelled by subsequent documentation concurrency, not claimed passing.
+Fresh local four diagnostic and seven package inspector fixtures plus Bash syntax pass.
+
+This closes the current Android compiler/APK verification blocker. Next existing gate:
+actual shipped/generated-component and native/system SDK notice applicability, plus
+native GUI/physical-device export/clipboard/share and durable source availability.
+All outputs remain review builds; signing/public/physical iPad release and overall
+2.0 readiness are not established. No corpus/lock/app/store/canonical-feed change,
+merge/deploy/access/formal approval. Release only reader-android-apk-verification-20261201.

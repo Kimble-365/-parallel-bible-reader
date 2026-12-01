@@ -172,7 +172,20 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run tauri -- icon ../../releases/v2.0/icons/icon-512.png
       - run: npm run tauri -- android init --ci
-      - run: npm run tauri -- android build --debug --apk --target aarch64 --ci
+      - run: python ../../tools/local/test_run_android_build_20.py
+      - name: Build Android with bounded diagnostic capture
+        timeout-minutes: 40
+        env:
+          READER_ANDROID_DIAGNOSTICS_DIR: ${{ runner.temp }}/reader-android-diagnostics
+        run: bash ../../tools/local/run_android_build_20.sh
+      - name: Preserve Android build diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reader-2.0-android-build-diagnostics
+          path: ${{ runner.temp }}/reader-android-diagnostics/
+          retention-days: 14
+          if-no-files-found: warn
       - name: Inspect actual APK entries and ARM64 binary headers
         run: python ../../tools/local/inspect_native_package_20.py --kind android --path "src-tauri/gen/android/**/outputs/apk/**/*.apk" --source-commit "${{ github.sha }}" --out "package-inspection/android.json"
       - uses: actions/upload-artifact@v4

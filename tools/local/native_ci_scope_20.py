@@ -22,6 +22,7 @@ def select(paths,old,new,dispatch=False):
    for j in JOBS:result[j]=True
   elif path in ('tools/local/inspect_native_package_20.py','tools/local/test_inspect_native_package_20.py'):
    for j in ('desktop','android','ios'):result[j]=True
+  elif path in ('tools/local/run_android_build_20.sh','tools/local/test_run_android_build_20.py'):result['android']=True
   elif path=='tools/local/reader_native_20.ps1':result['desktop']=True
   elif path.startswith('tests/') or path=='tools/local/export_reading_volumes.py':result['reader']=True
  return result
@@ -31,6 +32,8 @@ def self_test():
  r=select([WORKFLOW],old,new);assert r['android'] and not any(v for k,v in r.items() if k!='android')
  assert all(select(['apps/native-20/src-tauri/Cargo.lock'],old,old).values())
  assert select(['tools/local/reader_native_20.ps1'],old,old)['desktop']
+ for p in ('tools/local/run_android_build_20.sh','tools/local/test_run_android_build_20.py'):
+  android=select([p],old,old);assert android['android'] and sum(android.values())==1
  assert select(['tests/browser_engines_20.py'],old,old)['reader']
  inspection=select(['tools/local/inspect_native_package_20.py'],old,old)
  assert all(inspection[j] for j in ('desktop','android','ios')) and not inspection['reader'] and not inspection['dependency-audit']

@@ -1,14 +1,20 @@
 {
   "version": 1,
-  "status": "running",
-  "owner": "reader-android-recovery-20261201",
+  "status": "idle",
+  "owner": null,
   "branch": "project/parallel-reader",
-  "next_milestone": "2.0-native-android-build-log-recovery-and-component-sdk-notice-validation",
+  "next_milestone": "2.0-native-android-retry-result-and-apk-verification",
   "last_run": {
-    "owner": "reader-native-local-notices-20261129",
-    "code_commit": "1a55f0b8838fb3e378552eeef3d089b6922c9fd3",
-    "report": "change-logs/reports/native-local-notices-integration-20261201.json",
-    "verification_status": "Previously inspected local/source/browser/project checks and four native review builds pass. Android failed; compiler log unavailable. This commit saves the pending progress and releases this chat's own guard on explicit user request to fix storage.",
+    "owner": "reader-android-recovery-20261201",
+    "report": "change-logs/reports/android-runner-recovery-20261201.json",
+    "finding": "Official runner communication loss; exact underlying cause unknown",
+    "pending_workflow": {
+      "run": 46287779525,
+      "attempt": 2,
+      "job": 142973907490,
+      "source_commit": "1a55f0b8838fb3e378552eeef3d089b6922c9fd3",
+      "instruction": "Inspect this already-running Android job; do not duplicate retry."
+    },
     "release_ready": false
   },
   "rule": "Acquire by expected-head fast-forward lease; never overwrite an active owner or treat elapsed time as completion. Only the owner releases.",

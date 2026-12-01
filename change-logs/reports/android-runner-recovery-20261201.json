@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-01",
+  "source_commit": "1a55f0b8838fb3e378552eeef3d089b6922c9fd3",
+  "failed_run": 46287779525,
+  "failed_job": 141424383534,
+  "official_annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Kimble-365/-parallel-bible-reader/blob/1a55f0b8838fb3e378552eeef3d089b6922c9fd3/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The hosted runner lost communication with the server. Anything in your workflow that terminates the runner process, starves it for CPU/Memory, or blocks its network access can cause this error.",
+      "raw_details": ""
+    }
+  ],
+  "log_fetch": "404 BlobNotFound, reproduced 2026-12-01",
+  "finding": "Hosted runner lost communication with GitHub. No compiler diagnostic recovered; CPU/memory/network/runner-process cause is not established.",
+  "retry": {
+    "same_run": 46287779525,
+    "attempt": 2,
+    "job": 142973907490,
+    "source_commit": "1a55f0b8838fb3e378552eeef3d089b6922c9fd3",
+    "status": "in_progress at final status check; Android build step",
+    "automatic_second_retry_authorized_or_started": false
+  },
+  "verification": {
+    "ci_scope": "passed using GITHUB_OUTPUT temp path; documentation-only changes select no native jobs",
+    "package_inspector_fixtures": 7,
+    "package_inspector_failures": 0,
+    "git_diff_check": "passed before commit"
+  },
+  "app_workflow_or_source_changes": false,
+  "current_apk_verified": false,
+  "release_ready": false,
+  "next": "Inspect job 142973907490 actual completed logs and APK identity. Do not start duplicate retry; do not infer completion from elapsed time."
+}

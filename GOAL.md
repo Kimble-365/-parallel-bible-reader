@@ -382,3 +382,26 @@ The 200-edition development catalog, source bytes, Rust app/lock and user stores
 unchanged. Next: recover Android compiler evidence/current APK, then existing native
 GUI/device and component/SDK notice gates. Measured report:
 change-logs/reports/native-local-notices-integration-20261201.json.
+
+
+## 2026-12-01 — Android failure recovered as runner communication loss
+
+Official GitHub check annotation for job 141424383534 states: “The hosted runner
+lost communication with the server.” It lists process termination, CPU/memory
+starvation and blocked networking as possible causes, not a determined diagnosis.
+The old job log still returns 404 BlobNotFound. No Rust/compiler defect, OOM or
+network root cause is inferred. Evidence is retained in
+change-logs/reports/android-runner-recovery-20261201.json.
+
+Requested one Android-only rerun via the job API on the identical source
+1a55f0b8838fb3e378552eeef3d089b6922c9fd3. Run 46287779525 attempt 2, Android
+job 142973907490, is building at the final check; no current APK success asserted.
+Next run must inspect this existing job's completed logs and original package
+identity before considering another attempt. No duplicate rerun was started.
+
+Fresh local CI scope assertions pass with its required GITHUB_OUTPUT environment;
+all seven package inspector fixtures pass. Documentation-only changes select no
+native jobs. App/workflow/Cargo/source/user-store bytes are unchanged. No new
+browser/native-device success is claimed for this diagnostic-only work. Existing
+rights/device/release gates remain open. This progress commit releases only
+reader-android-recovery-20261201; public 2.0 readiness remains false.

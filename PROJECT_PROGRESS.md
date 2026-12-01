@@ -339,3 +339,33 @@ native jobs. App/workflow/Cargo/source/user-store bytes are unchanged. No new
 browser/native-device success is claimed for this diagnostic-only work. Existing
 rights/device/release gates remain open. This progress commit releases only
 reader-android-recovery-20261201; public 2.0 readiness remains false.
+
+
+## 2026-12-01 — bounded Android diagnostics after repeated unavailable logs
+
+Attempt 2 Android job 142973907490 failed on source 1a55f0b8838fb3e378552eeef3d089b6922c9fd3;
+its log also returns 404 BlobNotFound. The first attempt's official annotation records
+runner communication loss. No compiler defect, CPU/memory starvation or precise
+underlying cause is inferred from timing or missing output. No further identical
+unmodified retry was started.
+
+Diagnostic code 1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9 preserves the original Android command and its
+nonzero status through tee, captures source identity, build log, result exit codes
+and 30-second memory/load/disk/process-name snapshots. A 35-minute TERM/30-second
+KILL budget inside a 40-minute step leaves time for an always-run diagnostic upload.
+This budget gathers evidence; it is not a claimed application/performance fix. A lost
+runner can still prevent upload. No environment/credential values are collected.
+
+Four real-shell fixtures verify success/output/source identity, compiler failure
+status, bounded timeout with partial log and invalid limits. Seven existing package
+inspector fixtures, Bash syntax, diff checks and actual workflow Android-only scope
+pass locally. Fixtures exposed a missing host /usr/bin/time and inherited monitor
+output pipe; Bash time and redirected monitor streams pass the same checks.
+
+Native run 46767415965 and project run 46767415950 are pending on that source.
+Next inspect this existing native run's Android diagnostics/compiler logs and any
+actual APK/hash/ARM64 inspection. Do not duplicate the run or mark the APK passing.
+App/Rust/lock/Scripture/user stores and other platform job definitions are unchanged.
+No new native GUI/device/browser success or public release readiness is claimed.
+Evidence: change-logs/reports/android-build-diagnostics-20261201.json. This final
+progress commit releases only reader-android-diagnostics-20261201.

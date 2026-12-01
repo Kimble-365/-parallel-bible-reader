@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-01",
+  "code_commit": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
+  "previous_android_retry": {
+    "run": 46287779525,
+    "attempt": 2,
+    "job": 142973907490,
+    "result": "failure",
+    "log": "404 BlobNotFound",
+    "apk_verified": false,
+    "underlying_cause": "unknown; earlier attempt's official annotation says hosted runner lost communication"
+  },
+  "change": "Android-only bounded diagnostic capture; no application/compiler fix claimed",
+  "diagnostics": {
+    "command": "npm run tauri -- android build --debug --apk --target aarch64 --ci",
+    "timeout_seconds": 2100,
+    "term_then_kill_seconds": 30,
+    "step_timeout_minutes": 40,
+    "resource_snapshot_seconds": 30,
+    "files": [
+      "build.log",
+      "resources.log",
+      "source-commit.txt",
+      "command.txt",
+      "result.json"
+    ],
+    "upload": "always(), including failed builds if runner remains connected",
+    "limitation": "Runner destruction can still prevent upload; timeout is an evidence-gathering budget, not a performance or application fix"
+  },
+  "verification": {
+    "real_shell_fixture_tests": 4,
+    "package_inspector_fixtures": 7,
+    "failures": 0,
+    "bash_syntax": "pass",
+    "actual_workflow_diff_scope": "Android only",
+    "git_diff_check": "pass",
+    "first_fixture_findings": "Host lacked /usr/bin/time; use Bash time. Timeout fixture exposed inherited monitor stdout pipe; redirect monitor stdin/stdout/stderr so child cannot keep capture pipe open."
+  },
+  "new_ci": [
+    {
+      "id": 46767415965,
+      "name": "Reader 2.0 native review builds",
+      "status": "in_progress",
+      "conclusion": null,
+      "head_sha": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9"
+    },
+    {
+      "id": 46767415950,
+      "name": "Parallel Reader project checks",
+      "status": "in_progress",
+      "conclusion": null,
+      "head_sha": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9"
+    }
+  ],
+  "scope": {
+    "app_corpus_lock_user_stores_changed": false,
+    "main_or_deploy_changed": false,
+    "current_apk_or_native_gui_verified": false,
+    "release_ready": false
+  },
+  "next": "Inspect native run 46767415965 actual Android compiler/diagnostic logs and package identities; do not duplicate it."
+}

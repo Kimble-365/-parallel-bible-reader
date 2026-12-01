@@ -1,19 +1,18 @@
 {
   "version": 1,
-  "status": "running",
-  "owner": "reader-android-diagnostics-20261201",
+  "status": "idle",
+  "owner": null,
   "branch": "project/parallel-reader",
-  "next_milestone": "2.0-native-android-retry-result-and-apk-verification",
+  "next_milestone": "2.0-native-android-diagnostic-run-result-and-apk-verification",
   "last_run": {
-    "owner": "reader-android-recovery-20261201",
-    "report": "change-logs/reports/android-runner-recovery-20261201.json",
-    "finding": "Official runner communication loss; exact underlying cause unknown",
+    "owner": "reader-android-diagnostics-20261201",
+    "code_commit": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
+    "report": "change-logs/reports/android-build-diagnostics-20261201.json",
+    "verification": "Four real-shell diagnostic fixtures, seven package inspector fixtures, Bash syntax and actual Android-only CI scope pass. New native/project CI pending; no APK or root-cause fix claim.",
     "pending_workflow": {
-      "run": 46287779525,
-      "attempt": 2,
-      "job": 142973907490,
-      "source_commit": "1a55f0b8838fb3e378552eeef3d089b6922c9fd3",
-      "instruction": "Inspect this already-running Android job; do not duplicate retry."
+      "run": 46767415965,
+      "source_commit": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
+      "instruction": "Inspect existing Android diagnostic run; do not duplicate it."
     },
     "release_ready": false
   },
@@ -33,7 +32,7 @@
     "report": "change-logs/reports/four-columns-and-rk-source-pending-20261129.json",
     "release_ready": false
   },
-  "expected_head": "ca09686146972e13b0ab076e4e1cd74619141942",
+  "expected_head": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
   "recovered_run": {
     "owner": "reader-native-local-notices-20261128",
     "reason": "User explicitly released interrupted guard on 2026-11-29"

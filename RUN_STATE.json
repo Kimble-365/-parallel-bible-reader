@@ -1,15 +1,14 @@
 {
   "version": 1,
-  "status": "running",
-  "owner": "reader-native-local-notices-20261129",
+  "status": "idle",
+  "owner": null,
   "branch": "project/parallel-reader",
-  "next_milestone": "2.0-native-local-notice-and-source-access-integration",
+  "next_milestone": "2.0-native-android-build-log-recovery-and-component-sdk-notice-validation",
   "last_run": {
-    "owner": "reader-four-columns-rk-20261129",
-    "milestone": "four-visible-parallel-texts-and-rk-intake",
-    "code_commit": "a783788220b4188b29102f048fc5e27e81f0c589",
-    "verification_status": "Four-text display and complete 2.0 browser/source regression pass locally. CrossWire RK rejected by user and removed; await replacement. New native/project CI pending.",
-    "report": "change-logs/reports/four-columns-and-rk-source-pending-20261129.json",
+    "owner": "reader-native-local-notices-20261129",
+    "code_commit": "1a55f0b8838fb3e378552eeef3d089b6922c9fd3",
+    "report": "change-logs/reports/native-local-notices-integration-20261201.json",
+    "verification_status": "Previously inspected local/source/browser/project checks and four native review builds pass. Android failed; compiler log unavailable. This commit saves the pending progress and releases this chat's own guard on explicit user request to fix storage.",
     "release_ready": false
   },
   "rule": "Acquire by expected-head fast-forward lease; never overwrite an active owner or treat elapsed time as completion. Only the owner releases.",
@@ -18,7 +17,7 @@
     "owner": "reader-129-intake-20261106",
     "path": "incoming/v1.29/",
     "protected_baseline": "abfef9de48f93cd0a2d05a78a2d8464e666efe03",
-    "status": "folder prepared; package not yet received or verified"
+    "status": "Historical: supplied 1.29 integrated at 4dc0883a0958b0f2cb513278552493f8b2ad97d7; do not repeat."
   },
   "last_successful_run": {
     "owner": "reader-four-columns-rk-20261129",
@@ -28,10 +27,10 @@
     "report": "change-logs/reports/four-columns-and-rk-source-pending-20261129.json",
     "release_ready": false
   },
-  "expected_head": "5ad95f9b42a6c51baf5cfb706e860ca3c142aeed",
+  "expected_head": "1a55f0b8838fb3e378552eeef3d089b6922c9fd3",
   "recovered_run": {
     "owner": "reader-native-local-notices-20261128",
     "reason": "User explicitly released interrupted guard on 2026-11-29"
   },
-  "rk_source_status": "Await user replacement text; do not use CrossWire FinRK"
+  "rk_source_status": "User confirms authorised RK already integrated by another session; verified OneWay/parallel main. Do not duplicate intake or reintroduce CrossWire."
 }

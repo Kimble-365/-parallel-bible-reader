@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-01",
+  "code_commit": "1a55f0b8838fb3e378552eeef3d089b6922c9fd3",
+  "recovery": "Explicit user request: Korjaa tallennusvika. Save this chat's pending progress and release only its own guard.",
+  "source_inventory": {
+    "packages": 482,
+    "archive_bytes": 71287316,
+    "generated_assets": 503,
+    "notice_bytes": 900432,
+    "notice_sha256": "735d1f69532a448bae9c5a2d81aedbcbfffb730f6267b71b2c766e5a0aca71be",
+    "lock_sha256": "a7b91d8424dc32d6abd04e0e744dd4b583fd103d0c8883f8f513e063219ad498",
+    "open_rights_cases": 36
+  },
+  "previous_verification": {
+    "project_run": 46287779640,
+    "native_run": 46287779525,
+    "passed": [
+      "local full reader regression",
+      "notice browser export/tamper checks",
+      "actual cached service worker upgrade preserving Notes",
+      "actual Git autocrlf checkout preserves 13 pinned files",
+      "Windows x64 review",
+      "Apple Silicon Mac review",
+      "Intel Mac review",
+      "iOS simulator review"
+    ],
+    "android": {
+      "job": 141424383534,
+      "result": "failure",
+      "log_error": "404 BlobNotFound",
+      "cause_verified": false,
+      "apk_verified": false
+    },
+    "native_gui_tested": false,
+    "physical_devices_tested": false
+  },
+  "scope": {
+    "scripture_changed": false,
+    "user_store_migration": false,
+    "main_or_deployment_changed": false,
+    "public_release_ready": false
+  },
+  "remaining": [
+    "Android compiler log and verified current APK",
+    "Native GUI/device export/clipboard/share",
+    "Actual shipped/generated components and system SDK notice applicability",
+    "36 rights cases and durable source availability",
+    "Separate public release/signing decision"
+  ]
+}

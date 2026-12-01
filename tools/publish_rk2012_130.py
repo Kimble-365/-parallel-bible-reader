@@ -5,6 +5,8 @@ import json
 import shutil
 from pathlib import Path
 
+from rk2012_canon import AFFECTED, SOURCE_TO_READER, verify_manifest
+
 ROOT = Path(__file__).resolve().parents[1]
 OLD = ROOT / 'releases/v1.29'
 NEW = ROOT / 'releases/v1.30'
@@ -26,6 +28,12 @@ def dump(path, value, prefix=''):
 
 def main():
     assert not NEW.exists(), 'Release directory already exists; do not overwrite a reviewed release.'
+    package = ROOT / 'texts/rk2012-v001'
+    verify_manifest(data(package / 'rich/index.json'))
+    source = data(package / 'bible.json')['verses']
+    for code, (chapters, count) in AFFECTED.items():
+        assert sum(r['book'] == code for r in source) == count
+        assert {r['chapter'] for r in source if r['book'] == code} == set(range(1, chapters + 1))
     shutil.copytree(OLD, NEW)
     for name in ['index.html', 'boot.js', 'reader.js', 'sw.js', 'study-menu.js',
                  'manifest.webmanifest', 'VERSION']:
@@ -33,7 +41,6 @@ def main():
         if path.exists():
             path.write_text(path.read_text(encoding='utf-8').replace('1.29', '1.30'),
                             encoding='utf-8', newline='\n')
-    source = data(ROOT / 'texts/rk2012-v001/bible.json')['verses']
     grouped = {}
     positions = []
     for row in source:
@@ -42,7 +49,7 @@ def main():
         position = [code, row['chapter']]
         if position not in positions:
             positions.append(position)
-    assert len(grouped) == 66 and len(source) == 31102
+    assert list(grouped) == list(SOURCE_TO_READER.values()) and len(source) == 31102
     reader = NEW / 'reader.js'
     reader.write_text(reader.read_text(encoding='utf-8').replace(
         "const POPULAR=['fin-kr1938',", "const POPULAR=['fin-rk2012','fin-kr1938',"),

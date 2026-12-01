@@ -159,3 +159,7 @@ Recordings are streamed from Bible.is and are not bundled in the ZIP. Text and a
 Edition-specific copyright and attribution notices are in LICENSES.md and in the reader. The reader code MIT license does not replace the scripture licenses.
 
 Latest text addition: [four English comparison editions in 1.22](releases/v1.22/related-projects.md), with source rights and measured coverage.
+
+## RK2012-ristiviitteet — 1.31
+
+[Avaa RK2012 rinnakkain viitteiden kanssa](https://kimble-365.github.io/-parallel-bible-reader/releases/v1.31/?edition=fin-rk2012&compare1=fin-rk2012-xrefs&compare2=&compare3=&layout=source#MAT.1.23). Viitteet ovat erillinen, gzip-pakattu, offline-tallennettava aineisto. Korjausehdotukset säilyvät erillisinä. [Tiedot ja tarkistuksen rajat](releases/v1.31/rk2012-xrefs/README.md).

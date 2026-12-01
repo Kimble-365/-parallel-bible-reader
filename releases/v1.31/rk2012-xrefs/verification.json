@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "source_rows_preserved": 12267,
+  "stored_rows": 31102,
+  "unique_navigable_ranges": 24905,
+  "quarantined_technical_records": 66,
+  "all_target_endpoints_resolve": true,
+  "duplicates_removed_with_all_source_ids_preserved": true,
+  "peer_package_identical": true,
+  "semantic_exhaustive_review_complete": false,
+  "reader_release": "1.31",
+  "oneway_build": "passed",
+  "oneway_xrefs_tests": "passed",
+  "browser": {
+    "390": {
+      "click_opens_correct_isaiah_text": true,
+      "three_source_books_correct": true,
+      "psalm_native_to_stored_mapping": true,
+      "pako_fallback": true,
+      "saved_books": 66,
+      "saved_data_read_offline": true,
+      "page_errors": []
+    },
+    "1280": {
+      "click_opens_correct_isaiah_text": true,
+      "three_source_books_correct": true,
+      "psalm_native_to_stored_mapping": true,
+      "pako_fallback": true,
+      "saved_books": 66,
+      "saved_data_read_offline": true,
+      "page_errors": []
+    },
+    "tampered_pack_rejected": true
+  },
+  "parallel_catalog_regression": "passed"
+}

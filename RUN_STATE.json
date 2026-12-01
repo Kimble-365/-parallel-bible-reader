@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "status": "idle",
-  "owner": null,
+  "status": "running",
+  "owner": "reader-android-apk-verification-20261201",
   "branch": "project/parallel-reader",
   "next_milestone": "2.0-native-android-diagnostic-run-result-and-apk-verification",
   "last_run": {
@@ -17,7 +17,7 @@
     "release_ready": false
   },
   "rule": "Acquire by expected-head fast-forward lease; never overwrite an active owner or treat elapsed time as completion. Only the owner releases.",
-  "milestone": "2.0-native-android-bounded-build-diagnostics",
+  "milestone": "2.0-native-android-diagnostic-run-result-and-apk-verification",
   "last_intake_setup": {
     "owner": "reader-129-intake-20261106",
     "path": "incoming/v1.29/",
@@ -32,7 +32,7 @@
     "report": "change-logs/reports/four-columns-and-rk-source-pending-20261129.json",
     "release_ready": false
   },
-  "expected_head": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
+  "expected_head": "6a0644890162645f12206873f17ee1d274e9794d",
   "recovered_run": {
     "owner": "reader-native-local-notices-20261128",
     "reason": "User explicitly released interrupted guard on 2026-11-29"

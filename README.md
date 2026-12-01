@@ -13,6 +13,10 @@
 
 A standalone English-interface Bible reader with original scripts, Latin transliterations, Finnish KR33/38 and World English Bible comparisons. No ChatGPT account is required. This distribution contains only the Bible reader.
 
+## DavarQadosh lexical research reader
+
+A parallel Hebrew/Aramaic lexical reader is developed under [`davarqadosh/`](davarqadosh/). Its reproducible artifact contains 39 independently readable compressed SQLite book packs, source-defined word lookup and source-labelled WEB/Swete/MAM comparisons. Download the `davarqadosh-reader-and-corpus` artifact from the [DavarQadosh workflow](https://github.com/Kimble-365/-parallel-bible-reader/actions/workflows/davarqadosh.yml), extract it, and serve it locally as described in the [build/read guide](davarqadosh/README.md). The source tree does not include generated databases or packs. Imported morphology and historical dictionary glosses do not mean completed lexical research.
+
 ## Latest development reader
 
 Version **1.30** adds **Raamattu Kansalle 2012** to the public text selectors: 66 books and 31,102 source verses. Publication is authorized by the rights-holder representative. [Open RK2012](https://kimble-365.github.io/-parallel-bible-reader/releases/v1.30/?edition=fin-rk2012&compare1=&compare2=&compare3=#GEN.2.4). Typography review remains partial; see [release details](releases/v1.30/).

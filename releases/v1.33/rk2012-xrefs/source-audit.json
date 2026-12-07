@@ -1,0 +1,31 @@
+{
+  "inputs": [
+    {
+      "file": "1-UT12-ristiviitteet.docx",
+      "sha256": "bc460d95d8ca598ceb180a0682500df19f90c45f03d824c4eb7dbd137a4f5266",
+      "bytes": 205112
+    },
+    {
+      "file": "2-VT12-ristiviitteet.docx",
+      "sha256": "12316ea59aea6e7e76a0da9f4273bdd6e41fb53b2e84babfab31a45bcd74b9ba",
+      "bytes": 283521
+    }
+  ],
+  "rows": 12267,
+  "target_ranges": 24927,
+  "books": 66,
+  "yellow_rows": 11,
+  "technical_findings": 214,
+  "finding_types": {
+    "source_order_decrease": 12,
+    "unparsed_paragraph": 14,
+    "unknown_book": 25,
+    "unparsed_verse": 58,
+    "implicit_book_after_semicolon": 15,
+    "chapter_out_of_range": 7,
+    "unparsed": 38,
+    "exact_duplicate_row": 17,
+    "multiple_rows_same_source": 28
+  },
+  "semantic_review": "Not established by technical validation; see editorial decisions."
+}

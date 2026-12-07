@@ -1,0 +1,495 @@
+[
+  {
+    "chapter": 3,
+    "offset": 1,
+    "exact_text_matches": 8,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.3.FINRK",
+    "sha256": "af9caed65b40057aa93159575faae1e67afdbe321f98b0c75241d8a3ac975087"
+  },
+  {
+    "chapter": 4,
+    "offset": 1,
+    "exact_text_matches": 8,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.4.FINRK",
+    "sha256": "eed77d158fa93537bb1f0e4f27fb319213fa426080271a63d5f22af03a55695d"
+  },
+  {
+    "chapter": 5,
+    "offset": 1,
+    "exact_text_matches": 12,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.5.FINRK",
+    "sha256": "47ee0da2f4e52dea608016c41fd84cca38500a0832ee266075151972af43ae0b"
+  },
+  {
+    "chapter": 6,
+    "offset": 1,
+    "exact_text_matches": 10,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.6.FINRK",
+    "sha256": "b3d34e542741b7bff8df817e641791f0616c949bceedfa17c7640ec0b24a1b88"
+  },
+  {
+    "chapter": 7,
+    "offset": 1,
+    "exact_text_matches": 16,
+    "nonidentical_or_missing": [
+      [
+        17,
+        18
+      ]
+    ],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.7.FINRK",
+    "sha256": "c5c364486b00774dffa89fdd06310ca106f3edff53bd04f4010dcb21a90785cd"
+  },
+  {
+    "chapter": 8,
+    "offset": 1,
+    "exact_text_matches": 9,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.8.FINRK",
+    "sha256": "a8ec3b2519c4108300634210ded6cc240864f54c9968be800b04c074d8e2f30d"
+  },
+  {
+    "chapter": 9,
+    "offset": 1,
+    "exact_text_matches": 20,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.9.FINRK",
+    "sha256": "575957045ca36aa36ec4364bf6d7dcc4cd81cabf2795f15f34bcd6e1d7aad65e"
+  },
+  {
+    "chapter": 12,
+    "offset": 1,
+    "exact_text_matches": 8,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.12.FINRK",
+    "sha256": "0a683259588cb0d37942202128befc87d1528edb5277c3cf618680e7c6c2937c"
+  },
+  {
+    "chapter": 18,
+    "offset": 1,
+    "exact_text_matches": 50,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.18.FINRK",
+    "sha256": "8fa68a6945f035ab1bf2513140a962a9e338d2a8c0e88bb861ef1ef2546de737"
+  },
+  {
+    "chapter": 19,
+    "offset": 1,
+    "exact_text_matches": 14,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.19.FINRK",
+    "sha256": "f0ef220e8b7dc1b19085ff5d6cccadbd36bfb589105b15c17ce52de082c0ecb9"
+  },
+  {
+    "chapter": 20,
+    "offset": 1,
+    "exact_text_matches": 9,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.20.FINRK",
+    "sha256": "3345ad01345967e6ac7beb0fd26ac653f2235cbbcb0f6f5b89e9c7a6f544497a"
+  },
+  {
+    "chapter": 21,
+    "offset": 1,
+    "exact_text_matches": 13,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.21.FINRK",
+    "sha256": "d3efb9a1a06a1bf50db179959a29a267aca107ba7161273fcfc5f91fd77e481c"
+  },
+  {
+    "chapter": 22,
+    "offset": 1,
+    "exact_text_matches": 31,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.22.FINRK",
+    "sha256": "317b52100080c540e2f1a7a91ba8073c5cfa94b2adea96a2eb1804c0f2c84cf3"
+  },
+  {
+    "chapter": 30,
+    "offset": 1,
+    "exact_text_matches": 12,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.30.FINRK",
+    "sha256": "dafb286a99104551e02d126327cecfd0281c58c8dd79bb1ef0c32ee2de290c4a"
+  },
+  {
+    "chapter": 31,
+    "offset": 1,
+    "exact_text_matches": 24,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.31.FINRK",
+    "sha256": "54767c7d36e264ade5cb8d9f1b56e4b9927fb10272ea5d2d437706396968613a"
+  },
+  {
+    "chapter": 34,
+    "offset": 1,
+    "exact_text_matches": 22,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.34.FINRK",
+    "sha256": "7308d7da666407cda1265dfe0af3bdc19d374b71ee5f29e06d463fc5916595f2"
+  },
+  {
+    "chapter": 36,
+    "offset": 1,
+    "exact_text_matches": 12,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.36.FINRK",
+    "sha256": "27164b613ad1fe22d13173e4bebf80ab5187bc44719d3a3be9a0bcb3948e8b77"
+  },
+  {
+    "chapter": 38,
+    "offset": 1,
+    "exact_text_matches": 21,
+    "nonidentical_or_missing": [
+      [
+        1,
+        2
+      ]
+    ],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.38.FINRK",
+    "sha256": "3153d82ddc89d6d5a7c600ab6789b99a2bc173d0f02be6140af38156426c724e"
+  },
+  {
+    "chapter": 39,
+    "offset": 1,
+    "exact_text_matches": 13,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.39.FINRK",
+    "sha256": "682b657d96bcee670c6ae1c958cab76b8c6748e4153e4fcf9413a7f2078ad601"
+  },
+  {
+    "chapter": 40,
+    "offset": 1,
+    "exact_text_matches": 17,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.40.FINRK",
+    "sha256": "28da67f6827e58ff01c991c7efec96c71df9bb7f4230a44503815a722db43bcf"
+  },
+  {
+    "chapter": 41,
+    "offset": 1,
+    "exact_text_matches": 13,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.41.FINRK",
+    "sha256": "9d64ca8c717698de9a69aa410d6885d333e32fab028f88cdd03cad1566ec6e77"
+  },
+  {
+    "chapter": 42,
+    "offset": 1,
+    "exact_text_matches": 9,
+    "nonidentical_or_missing": [
+      [
+        2,
+        3
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.42.FINRK",
+    "sha256": "6873f46b8dc2c1f20b900d6b8217ee89e73c1a1f4a767907f44a779370ae271b"
+  },
+  {
+    "chapter": 44,
+    "offset": 1,
+    "exact_text_matches": 26,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.44.FINRK",
+    "sha256": "0e90ca624555b8339e7aa9d5182495fab12075f462560d436c327cf059fc839b"
+  },
+  {
+    "chapter": 45,
+    "offset": 1,
+    "exact_text_matches": 17,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.45.FINRK",
+    "sha256": "520505f7b93c92dc11594219770a277537cc0c6b26fb301526205578c88e9c42"
+  },
+  {
+    "chapter": 46,
+    "offset": 1,
+    "exact_text_matches": 11,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.46.FINRK",
+    "sha256": "653d33a81e4d3cf661daf748e8563563ccf58f033675bb72fbb26ab70d2870dd"
+  },
+  {
+    "chapter": 47,
+    "offset": 1,
+    "exact_text_matches": 9,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.47.FINRK",
+    "sha256": "48c6e51399c4c4fb9672949489cba14fa02b1093dc4c766b9e50675e4ad37fa3"
+  },
+  {
+    "chapter": 48,
+    "offset": 1,
+    "exact_text_matches": 14,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.48.FINRK",
+    "sha256": "8e05dce23aaee57cb4041c4f8c62c8dae73c2c2d802995105aa8cb6928e4a57c"
+  },
+  {
+    "chapter": 49,
+    "offset": 1,
+    "exact_text_matches": 20,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.49.FINRK",
+    "sha256": "4f95cb27256bdee6561d52bdb3c144dab1831eed52a422dc9959d689933abdcc"
+  },
+  {
+    "chapter": 51,
+    "offset": 2,
+    "exact_text_matches": 19,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.51.FINRK",
+    "sha256": "0512ade59504d9e6ce42d3a2bc769879d9bfaf8700724aac4cd392ddcbfa4d02"
+  },
+  {
+    "chapter": 52,
+    "offset": 2,
+    "exact_text_matches": 9,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.52.FINRK",
+    "sha256": "999d2c800408fecc6f73db56607e27015341cfda3e7810d2e9bfae3efdc12e02"
+  },
+  {
+    "chapter": 53,
+    "offset": 1,
+    "exact_text_matches": 6,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.53.FINRK",
+    "sha256": "5a05dad1dfb22f88ee146d54349ea6409fc75c45e11cafee80cf82aef310eefb"
+  },
+  {
+    "chapter": 54,
+    "offset": 2,
+    "exact_text_matches": 6,
+    "nonidentical_or_missing": [
+      [
+        6,
+        8
+      ]
+    ],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.54.FINRK",
+    "sha256": "873c3fe265c6d32378e342dd702112dcdcad1bd0164d630825edaab0e0d60762"
+  },
+  {
+    "chapter": 55,
+    "offset": 1,
+    "exact_text_matches": 23,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.55.FINRK",
+    "sha256": "54ccb54137b58a913dad3703bc674a49434d93694435fb5dc84145fa1c4825e4"
+  },
+  {
+    "chapter": 56,
+    "offset": 1,
+    "exact_text_matches": 13,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.56.FINRK",
+    "sha256": "bd235449abb4a6228ac21a15ace6dd6b990f60abb0d15f5fa353c944ca4046fd"
+  },
+  {
+    "chapter": 57,
+    "offset": 1,
+    "exact_text_matches": 11,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.57.FINRK",
+    "sha256": "7e6f3262510fe53d9f146531266503365d406f163bf045d36c0cadd75d75d350"
+  },
+  {
+    "chapter": 58,
+    "offset": 1,
+    "exact_text_matches": 11,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.58.FINRK",
+    "sha256": "975fc3c0f958072ef3c956a43e659442fb719b340cc819cfc646400669a5818c"
+  },
+  {
+    "chapter": 59,
+    "offset": 1,
+    "exact_text_matches": 17,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.59.FINRK",
+    "sha256": "d146ad36d8f1d040679f9e9e45b11ca184c62ba6f9c1fc372ec3faa315982761"
+  },
+  {
+    "chapter": 60,
+    "offset": 2,
+    "exact_text_matches": 12,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.60.FINRK",
+    "sha256": "20e8f436a9b8cb4c4a64eb0c9ca6c339f3cbe1f16652cff06cfe6b38b8adaef5"
+  },
+  {
+    "chapter": 61,
+    "offset": 1,
+    "exact_text_matches": 8,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.61.FINRK",
+    "sha256": "c4666df9db625598e686bcb461801c06642829571e3a9175152facc18f142db8"
+  },
+  {
+    "chapter": 62,
+    "offset": 1,
+    "exact_text_matches": 12,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.62.FINRK",
+    "sha256": "d3446ce90d5ef301a0c255bc906fb39d58e4d251d7efba85bc2695edf5b121e8"
+  },
+  {
+    "chapter": 63,
+    "offset": 1,
+    "exact_text_matches": 11,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.63.FINRK",
+    "sha256": "d5f6f2e501a4fa29594fb29bc4aac2d99bea55b5ab2407c559080a9676fa6b25"
+  },
+  {
+    "chapter": 64,
+    "offset": 1,
+    "exact_text_matches": 10,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.64.FINRK",
+    "sha256": "a9ac705fbabe218aef900b36a7d66561d4378e3797bbbdfaf88b027483782fbc"
+  },
+  {
+    "chapter": 65,
+    "offset": 1,
+    "exact_text_matches": 13,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.65.FINRK",
+    "sha256": "14b5ff3ff07f0416c92e0383ed9c0f7990ea2f7c7663b9db29ac05d065355fec"
+  },
+  {
+    "chapter": 67,
+    "offset": 1,
+    "exact_text_matches": 7,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.67.FINRK",
+    "sha256": "99edc3e41da91f703ba01a8e99f7c8cfa267105c2bdc3ee0d5430cf00c62c49c"
+  },
+  {
+    "chapter": 68,
+    "offset": 1,
+    "exact_text_matches": 35,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.68.FINRK",
+    "sha256": "f551c67cfb58a0d415a9dd8249825bba8a8ce2993f3ab4059a1423e510ea23a9"
+  },
+  {
+    "chapter": 69,
+    "offset": 1,
+    "exact_text_matches": 36,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.69.FINRK",
+    "sha256": "fdbd11dcc7c9f645f8525d22f7d78a59f09323613919b1936f20986daac72ff9"
+  },
+  {
+    "chapter": 70,
+    "offset": 1,
+    "exact_text_matches": 4,
+    "nonidentical_or_missing": [
+      [
+        4,
+        5
+      ]
+    ],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.70.FINRK",
+    "sha256": "2e2ffb106cb20e0e847ffddaa5ac9a98e7bcbea044e52be54d2f1ba178081efb"
+  },
+  {
+    "chapter": 75,
+    "offset": 1,
+    "exact_text_matches": 10,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.75.FINRK",
+    "sha256": "e69bd21bfcb20a38c4529dd0aecc71f7703f902a5c2f6baeeb8b79ce849e2de0"
+  },
+  {
+    "chapter": 76,
+    "offset": 1,
+    "exact_text_matches": 12,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.76.FINRK",
+    "sha256": "fab40c252635bad6debb9923e1ab5ecd247f865d11bb161db8eb8d682384ef11"
+  },
+  {
+    "chapter": 77,
+    "offset": 1,
+    "exact_text_matches": 20,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.77.FINRK",
+    "sha256": "81d5660cc0c71e2543cf843e0798368bed778aef463513fa1856abc96dbead90"
+  },
+  {
+    "chapter": 80,
+    "offset": 1,
+    "exact_text_matches": 19,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.80.FINRK",
+    "sha256": "ead6d7edc1873204ae463fb73cef94a7b4eac0a0541cecc858087db88adcd351"
+  },
+  {
+    "chapter": 81,
+    "offset": 1,
+    "exact_text_matches": 16,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.81.FINRK",
+    "sha256": "8754896d9ee914d3c2526d10be229250a75121c77dd7ab09be0024bbcdcf540c"
+  },
+  {
+    "chapter": 83,
+    "offset": 1,
+    "exact_text_matches": 18,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.83.FINRK",
+    "sha256": "0ae1ce080d29492a0125123c7860efdfcc921179e4c0640ea53899c9dc5f9e88"
+  },
+  {
+    "chapter": 84,
+    "offset": 1,
+    "exact_text_matches": 12,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.84.FINRK",
+    "sha256": "a900e941bdc11869329d0ff733a22091807ff5825cf88445a8dc5d645e6ba59f"
+  },
+  {
+    "chapter": 85,
+    "offset": 1,
+    "exact_text_matches": 13,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.85.FINRK",
+    "sha256": "10fb46767d370445364c633b3f51226cca638945f0d6b91c8f10481608eeabec"
+  },
+  {
+    "chapter": 88,
+    "offset": 1,
+    "exact_text_matches": 18,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.88.FINRK",
+    "sha256": "b94a91d751d5651678669b76df0701c16388c00be73808099ad54bf9968a555d"
+  },
+  {
+    "chapter": 89,
+    "offset": 1,
+    "exact_text_matches": 52,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.89.FINRK",
+    "sha256": "14610359833fb011304bacd76369294ce67a3fd0f384bae0312d1251e0e52d62"
+  },
+  {
+    "chapter": 92,
+    "offset": 1,
+    "exact_text_matches": 15,
+    "nonidentical_or_missing": [],
+    "url": "https://www.bible.com/fi/bible/1745/PSA.92.FINRK",
+    "sha256": "a2dfe1a0ffb85f536c50d3c0962e56f707f9d1d5227a7a1c05666a6c9f9614e6"
+  }
+]

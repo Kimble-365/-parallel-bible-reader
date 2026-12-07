@@ -1,0 +1,262 @@
+[
+  {
+    "provider_id": "yor",
+    "id": "yor-oycb",
+    "region": "Länsi-Afrikka",
+    "language": "Yoruba",
+    "tag": "yo",
+    "iso6393": "yor",
+    "script": "Latin",
+    "family": "Niger-Congo",
+    "branch": "Yoruboid",
+    "countries": [
+      "Nigeria",
+      "Benin"
+    ],
+    "aliases": [
+      "Yorùbá",
+      "OYCB"
+    ],
+    "title": "Biblica® Open Yoruba Contemporary Bible™",
+    "credit": "Copyright © 2009, 2017 by Biblica, Inc.",
+    "scope": "Full Bible",
+    "counts": [
+      66,
+      31087,
+      0
+    ],
+    "source_date": "2025-06-25",
+    "biblica": true,
+    "license": "CC BY-SA 4.0",
+    "continent": "Africa",
+    "archive_sha256": "afa5abe34101cd7ce7a49f7c45d8d34449721a3eafe8f20dd7a1acee543ed00b"
+  },
+  {
+    "provider_id": "hausa",
+    "id": "hau-sab",
+    "region": "Länsi-Afrikka",
+    "language": "Hausa",
+    "tag": "ha-Latn",
+    "iso6393": "hau",
+    "script": "Latin",
+    "family": "Afro-Asiatic",
+    "branch": "Chadic",
+    "countries": [
+      "Nigeria",
+      "Niger"
+    ],
+    "aliases": [
+      "Hausa",
+      "Sabon Rai Don Kowa",
+      "SRK"
+    ],
+    "title": "Biblica® Buɗaɗɗen Littafi Mai Tsarki, Sabon Rai Don Kowa™",
+    "credit": "Copyright © 2009, 2020 by Biblica, Inc.",
+    "scope": "Full Bible",
+    "counts": [
+      66,
+      31087,
+      0
+    ],
+    "source_date": "2025-05-03",
+    "biblica": true,
+    "license": "CC BY-SA 4.0",
+    "continent": "Africa",
+    "archive_sha256": "b4780ea28fc95ee7ca58ce7b0f75dc35a04201561735cb304cf557459d60d821"
+  },
+  {
+    "provider_id": "swhonmm",
+    "id": "swh-onmm",
+    "region": "Itä-Afrikka",
+    "language": "Swahili",
+    "tag": "sw",
+    "iso6393": "swh",
+    "script": "Latin",
+    "family": "Niger-Congo",
+    "branch": "Bantu",
+    "countries": [
+      "Kenya",
+      "Tanzania",
+      "Uganda"
+    ],
+    "aliases": [
+      "Kiswahili",
+      "ONMM",
+      "Maandiko Matakatifu"
+    ],
+    "title": "Biblica® Toleo Wazi Neno: Maandiko Matakatifu™ (ONMM)",
+    "credit": "Copyright © 2018, 2024 by Biblica, Inc.",
+    "scope": "Full Bible",
+    "counts": [
+      66,
+      31103,
+      0
+    ],
+    "source_date": "2025-05-21",
+    "biblica": true,
+    "license": "CC BY-SA 4.0",
+    "continent": "Africa",
+    "archive_sha256": "ef07330225a29572d6f168a0632696fb7430dad2ad760ac9ddabce1a389574d3"
+  },
+  {
+    "provider_id": "copbhc",
+    "id": "cop-bohairic-nt",
+    "region": "Pohjois-Afrikka",
+    "language": "Coptic",
+    "tag": "cop-Copt",
+    "iso6393": "cop",
+    "script": "Coptic",
+    "family": "Afro-Asiatic",
+    "branch": "Egyptian",
+    "countries": [
+      "Egypt"
+    ],
+    "aliases": [
+      "Bohairic",
+      "ⲘⲉⲧⲢⲉⲙ̀ⲛⲭⲏⲙⲓ",
+      "Horner"
+    ],
+    "title": "Bohairic New Testament (Horner)",
+    "credit": "Horner; digital source contributed by J. Warren Wells",
+    "scope": "New Testament",
+    "counts": [
+      27,
+      7956,
+      0
+    ],
+    "source_date": "2014-09-16",
+    "biblica": false,
+    "license": "Public Domain",
+    "continent": "Africa",
+    "archive_sha256": "a61f0d5cf36e32e575543b7a9fa147a03f83cfd7c29b03f11026dedcb611a784"
+  },
+  {
+    "provider_id": "nya",
+    "id": "nya-och",
+    "region": "Etelä-Afrikka",
+    "language": "Chichewa",
+    "tag": "ny",
+    "iso6393": "nya",
+    "script": "Latin",
+    "family": "Niger-Congo",
+    "branch": "Bantu",
+    "countries": [
+      "Malawi",
+      "Zambia",
+      "Mozambique"
+    ],
+    "aliases": [
+      "Chichewa",
+      "Chinyanja",
+      "Nyanja"
+    ],
+    "title": "Biblica® Tsekulani Mawu a Mulungu mu Chichewa Chalero™",
+    "credit": "Copyright © 2002, 2016 by Biblica, Inc.",
+    "scope": "Full Bible",
+    "counts": [
+      66,
+      31104,
+      0
+    ],
+    "source_date": "2025-05-20",
+    "biblica": true,
+    "license": "CC BY-SA 4.0",
+    "continent": "Africa",
+    "archive_sha256": "c20eb0c8c70cd33c882599a9052f30e09152adf317903c2da3510441448e84fe"
+  },
+  {
+    "provider_id": "tsnsa",
+    "id": "tsn-sa-mark",
+    "region": "Etelä-Afrikka",
+    "language": "Tswana",
+    "tag": "tn-ZA",
+    "iso6393": "tsn",
+    "script": "Latin",
+    "family": "Niger-Congo",
+    "branch": "Bantu",
+    "countries": [
+      "South Africa"
+    ],
+    "aliases": [
+      "Setswana",
+      "Baebele ya Setswana sa Aforika Borwa"
+    ],
+    "title": "South African Tswana Bible (draft)",
+    "credit": "eBible.org source tsnsa, 2026-11-24",
+    "scope": "Gospel of Mark (draft)",
+    "counts": [
+      1,
+      678,
+      0
+    ],
+    "source_date": "2026-11-24",
+    "biblica": false,
+    "license": "Public Domain",
+    "continent": "Africa",
+    "archive_sha256": "e50b19705315eb8a9e36ff5ab638604eee4f67000a0eeb3f1a838780faceddc7"
+  },
+  {
+    "provider_id": "thafb",
+    "id": "tha-freedom",
+    "region": "Kaakkois-Aasia",
+    "language": "Thai",
+    "tag": "th",
+    "iso6393": "tha",
+    "script": "Thai",
+    "family": "Kra–Dai",
+    "branch": "Tai",
+    "countries": [
+      "Thailand"
+    ],
+    "aliases": [
+      "ไทย",
+      "พระคัมภีร์แห่งเสรีภาพ",
+      "Thai Freedom Bible"
+    ],
+    "title": "Thai Freedom Bible (draft)",
+    "credit": "eBible.org source thafb, 2026-10-13",
+    "scope": "Full Bible (draft)",
+    "counts": [
+      66,
+      31098,
+      5
+    ],
+    "source_date": "2026-10-13",
+    "biblica": false,
+    "license": "Public Domain",
+    "continent": "Asia",
+    "archive_sha256": "c5b68af1e8909640435d4ed66e02bc75ef00061ef755a20b8b3fb44cb8f5b769"
+  },
+  {
+    "provider_id": "ind",
+    "id": "ind-tsi",
+    "region": "Kaakkois-Aasia",
+    "language": "Indonesian",
+    "tag": "id",
+    "iso6393": "ind",
+    "script": "Latin",
+    "family": "Austronesian",
+    "branch": "Malayo-Polynesian",
+    "countries": [
+      "Indonesia"
+    ],
+    "aliases": [
+      "bahasa Indonesia",
+      "Alkitab Terjemahan Sederhana Indonesia",
+      "TSI"
+    ],
+    "title": "Alkitab Terjemahan Sederhana Indonesia (eBible snapshot)",
+    "credit": "Copyright © 2021 Yayasan Alkitab Bahasa Kita (Albata) and Pioneer Bible Translators International",
+    "scope": "New Testament and 21 Old Testament books",
+    "counts": [
+      48,
+      20648,
+      2
+    ],
+    "source_date": "2025-05-03",
+    "biblica": false,
+    "license": "CC BY-SA 4.0",
+    "continent": "Asia",
+    "archive_sha256": "737c628709c866a21a3a43b4398e998dfd7e7beb66e89b331f04df7667fa2dca"
+  }
+]

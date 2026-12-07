@@ -15,6 +15,8 @@ A standalone English-interface Bible reader with original scripts, Latin transli
 
 ## Latest development reader
 
+Version **1.33** adds up to eight parallel texts on desktop, with eight African and Southeast Asian editions and optional Latin forms for Thai and Bohairic Coptic. [Release details](releases/v1.33/) · [Regional plan](docs/research/regional-bible-plan.md).
+
 Version **1.30** adds **Raamattu Kansalle 2012** to the public text selectors: 66 books and 31,102 source verses. Publication is authorized by the rights-holder representative. [Open RK2012](https://kimble-365.github.io/-parallel-bible-reader/releases/v1.30/?edition=fin-rk2012&compare1=&compare2=&compare3=#GEN.2.4). Typography review remains partial; see [release details](releases/v1.30/).
 
 Version **1.29** applies the owner-approved Adam name in Genesis 2:20 (both occurrences), 3:17, 3:20–21 and 4:1, with an explanatory note at 2:20. The v006 text, notes and PDF were checked; all other verse words and TSK links are unchanged. [Open updated Finnish reading](https://kimble-365.github.io/-parallel-bible-reader/releases/v1.29/?edition=fin-study-v005&compare1=fin-study-notes-v005&compare2=&compare3=&layout=auto#GEN.2.20) · [Separate v006 data](texts/finnish-study-v006/).

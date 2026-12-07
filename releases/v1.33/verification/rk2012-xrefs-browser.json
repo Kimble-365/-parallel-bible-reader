@@ -1,0 +1,21 @@
+{
+  "390": {
+    "click_opens_correct_isaiah_text": true,
+    "three_source_books_correct": true,
+    "psalm_native_to_stored_mapping": true,
+    "pako_fallback": true,
+    "saved_books": 66,
+    "saved_data_read_offline": true,
+    "page_errors": []
+  },
+  "1280": {
+    "click_opens_correct_isaiah_text": true,
+    "three_source_books_correct": true,
+    "psalm_native_to_stored_mapping": true,
+    "pako_fallback": true,
+    "saved_books": 66,
+    "saved_data_read_offline": true,
+    "page_errors": []
+  },
+  "tampered_pack_rejected": true
+}

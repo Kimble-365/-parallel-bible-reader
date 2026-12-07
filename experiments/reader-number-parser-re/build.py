@@ -53,7 +53,8 @@ def main():
             info=zipfile.ZipInfo(name,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;z.writestr(info,data)
         add('META-INF/MANIFEST.MF',b'Manifest-Version: 1.0\r\nImplementation-Title: ReaderNumberParserRE\r\nImplementation-Version: 0.1.3\r\n\r\n')
         for p in sorted((out/'classes').rglob('*.class')):
-            data=p.read_bytes();assert struct.unpack('>H',data[6:8])[0]==52
+            data=p.read_bytes()
+            if len(data)<8 or struct.unpack('>H',data[6:8])[0]!=52: raise ValueError('Expected Java8 bytecode: '+str(p))
             if b'com/fasterxml/jackson' in data or b'fastdoubleparser' in data: raise ValueError('Original runtime linkage found')
             add(p.relative_to(out/'classes').as_posix(),data)
         for p in [ROOT/'LICENSE',ROOT/'NOTICE.md',*sorted((ROOT/'notices').rglob('*'))]:

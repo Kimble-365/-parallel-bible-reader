@@ -1,0 +1,17 @@
+{"entries": 651, "q_range": [-342, 308], "width_bits": 64, "exact_exponents": [0, 27], "arithmetic": "Python exact integers; floor, remainder and enclosure asserted for every entry", "java_source_sha256": "573b4aff0773fb5f3f14659a21b82417e98f10681254dffd710ede78431e3d84"}
+warning: [options] bootstrap class path not set in conjunction with -source 8
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+4 warnings
+warning: [options] bootstrap class path not set in conjunction with -source 8
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+4 warnings
+{"independent_checks":1021,"failures":0}
+{"checks":91299,"failures":0,"multiply_cases":50361,"converter_cases":27219,"converter_hits":27207,"converter_fallbacks":12,"rounded_cases":10472,"table_entries":651,"seed":6146942115601335620,"elapsed_seconds":0.309482115}
+{"checks":474093,"overloads":30,"failures":0,"intentional_strict_hex_differences":2742,"intentional_valid_hex_fixes":0,"seed":5391692}
+{"cases":20572,"checks":185427,"failures":0,"oracle_disagreements":0,"seed":18942701169231186,"groups":"{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"}
+{"cases":28470,"checks":312848,"failures":0,"big_decimal_oracle_cases":28130,"seed":73947580745028,"direct_hits":28148,"direct_fallbacks":322,"elapsed_seconds":0.723082577,"groups":{"power-and-uint64-sweep":24030,"long-significand-intervals":1424,"long-decimal-point":416,"deep-halfway":224,"overflow-halfway":14,"random-long-decimal":1960,"leading-zero-exponents":300,"saturated-exponents":48,"malformed-long":54},"direct_groups":{"power-and-uint64-sweep":{"handled":24000,"fallback":30},"long-significand-intervals":{"handled":1424,"fallback":0},"long-decimal-point":{"handled":416,"fallback":0},"deep-halfway":{"handled":2,"fallback":222},"overflow-halfway":{"handled":0,"fallback":14},"random-long-decimal":{"handled":1958,"fallback":2},"leading-zero-exponents":{"handled":300,"fallback":0},"saturated-exponents":{"handled":48,"fallback":0},"malformed-long":{"handled":0,"fallback":54}}}
+{"jar": "/workspace/parser-table/build/ReaderNumberParserRE-0.1.3.jar", "sha256": "a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28", "bytes": 39516}

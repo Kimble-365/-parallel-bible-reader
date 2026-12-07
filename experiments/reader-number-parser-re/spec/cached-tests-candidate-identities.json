@@ -1,0 +1,102 @@
+{
+  "source_sha256": {
+    "src/main/java/org/kimble365/reader/re/numbers/CachedPowers.java": "573b4aff0773fb5f3f14659a21b82417e98f10681254dffd710ede78431e3d84",
+    "src/main/java/org/kimble365/reader/re/numbers/DecimalBinary.java": "d30d3f1b264951bd2c82b85f62c541384dea36f4ba8e190a673940360de1fed9",
+    "src/main/java/org/kimble365/reader/re/numbers/DecimalParserRE.java": "cd6e50f7c0f447a841f1f54c04c384830ef518928fb101f1e985d4be8552d2b1",
+    "src/main/java/org/kimble365/reader/re/numbers/DoubleFast.java": "28863c7b9a457b05186293b7547cf40864fc47718479fb0e14b2014eb1381510",
+    "src/main/java/org/kimble365/reader/re/numbers/DoubleParserRE.java": "c47b99257c2848b6dced24ebc3dfdbe40e568d0821f128c24394f6e4ab2c3b6e",
+    "src/main/java/org/kimble365/reader/re/numbers/FloatParserRE.java": "3cdd9c184854db9291f4c521d5e523ebba0ceab66c3d8ac82d87407620579066",
+    "src/main/java/org/kimble365/reader/re/numbers/Inputs.java": "ac0a720db93b8199e70b22290c5caaff24df4cfd1d7da488431711edade6462f",
+    "src/main/java/org/kimble365/reader/re/numbers/IntegerParserRE.java": "41bbec4744c0af072e9a70881210f718e5a138a9966607ccc850deea6c29f6a0",
+    "src/main/java/org/kimble365/reader/re/numbers/Numbers.java": "60cb5d45de17741e2d03c59b083ec6c222a5c42a545d33b931149ab00c4c69c9"
+  },
+  "compiled_class_sha256": {
+    "org/kimble365/reader/re/numbers/CachedPowers.class": "4e47d65785d82abd593e705b21992068c5f30aab3e181cc8b64c3bd9f2a9b661",
+    "org/kimble365/reader/re/numbers/DecimalBinary.class": "0a02920ae0773f9eab098cbf533e2b831cc6b0a52909d184f0b10bb9d2ff03b6",
+    "org/kimble365/reader/re/numbers/DecimalParserRE.class": "3760d0d04e470a835de0ea20e9800cb7dce159d549ffb76cc022e9cda8fa3e5a",
+    "org/kimble365/reader/re/numbers/DoubleFast.class": "1f44052b00e70de8376e7105751c995bc86172808d9b37d7f5cc167b24721486",
+    "org/kimble365/reader/re/numbers/DoubleParserRE.class": "04057f59715e7bc3cec304c67ea6d9f94b87167d36d902626d4e71fc06fb93b9",
+    "org/kimble365/reader/re/numbers/FloatParserRE.class": "c2c02d31f843445e8830806fa87474e95e4e7d05d0eb4f2967e971189a9224c0",
+    "org/kimble365/reader/re/numbers/Inputs.class": "e5c72167d5a78b12d904dc3557869e0724dbf18452373d34ccdda648a2f3577e",
+    "org/kimble365/reader/re/numbers/IntegerParserRE.class": "26b6456bb55489e70ed4ee9f6738258b2337369240afe2cd7d8abda0aa565e53",
+    "org/kimble365/reader/re/numbers/Numbers.class": "b61386296e42bcbfd7906c8310f8cbccd8cf2106a7339beb3174b9a80b358ca5"
+  },
+  "all_compiled_classes_match_independent_rebuild": true,
+  "test_source_sha256": {
+    "CachedArithmeticTest.java": "120e50d7af20b08eb8ea9df494df45822ee5f8a8e536412fc16fe201e9cbcc0f",
+    "CachedPowerTest.java": "43d3f44b636fd059108f6edf0f42973024799e711328d6c3c13849c30f1f89c6"
+  },
+  "oracle_jar_sha256": "51fab7aad51ed588482edc507fd542747936c5094d1ab76ed21ddb63b96b610d",
+  "java": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)",
+  "public_suite": {
+    "cases": 28470,
+    "checks": 312848,
+    "failures": 0,
+    "big_decimal_oracle_cases": 28130,
+    "seed": 73947580745028,
+    "direct_hits": 28148,
+    "direct_fallbacks": 322,
+    "elapsed_seconds": 0.907325386,
+    "groups": {
+      "power-and-uint64-sweep": 24030,
+      "long-significand-intervals": 1424,
+      "long-decimal-point": 416,
+      "deep-halfway": 224,
+      "overflow-halfway": 14,
+      "random-long-decimal": 1960,
+      "leading-zero-exponents": 300,
+      "saturated-exponents": 48,
+      "malformed-long": 54
+    },
+    "direct_groups": {
+      "power-and-uint64-sweep": {
+        "handled": 24000,
+        "fallback": 30
+      },
+      "long-significand-intervals": {
+        "handled": 1424,
+        "fallback": 0
+      },
+      "long-decimal-point": {
+        "handled": 416,
+        "fallback": 0
+      },
+      "deep-halfway": {
+        "handled": 2,
+        "fallback": 222
+      },
+      "overflow-halfway": {
+        "handled": 0,
+        "fallback": 14
+      },
+      "random-long-decimal": {
+        "handled": 1958,
+        "fallback": 2
+      },
+      "leading-zero-exponents": {
+        "handled": 300,
+        "fallback": 0
+      },
+      "saturated-exponents": {
+        "handled": 48,
+        "fallback": 0
+      },
+      "malformed-long": {
+        "handled": 0,
+        "fallback": 54
+      }
+    }
+  },
+  "arithmetic_suite": {
+    "checks": 91299,
+    "failures": 0,
+    "multiply_cases": 50361,
+    "converter_cases": 27219,
+    "converter_hits": 27207,
+    "converter_fallbacks": 12,
+    "rounded_cases": 10472,
+    "table_entries": 651,
+    "seed": 6146942115601335620,
+    "elapsed_seconds": 0.297499936
+  }
+}

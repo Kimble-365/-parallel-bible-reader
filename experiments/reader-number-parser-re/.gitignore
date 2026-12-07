@@ -7,3 +7,5 @@ benchmark/deps/
 benchmark/classes/
 benchmark/double-classes/
 spec/algorithm-evidence.db
+benchmark/long-classes/
+spec/cached-power-evidence.db

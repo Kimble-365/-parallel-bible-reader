@@ -1,0 +1,427 @@
+[
+  {
+    "version": 8,
+    "java": "openjdk version \"1.8.0_514\"\nOpenJDK Runtime Environment (Zulu 8.98.0.201-CA-linux64) (build 1.8.0_514-b01)\nOpenJDK 64-Bit Server VM (Zulu 8.98.0.201-CA-linux64) (build 25.514-b01, mixed mode)\n",
+    "test_runtime": {
+      "version": 8,
+      "name": "zulu8.98.0.201-ca-jre8.0.514-linux_x64.tar.gz",
+      "url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jre8.0.514-linux_x64.tar.gz",
+      "package_uuid": "033b6372-ba57-4d85-a85c-ac9200215165",
+      "sha256": "44f6fcb843c544c0537fdfbc0a065ce563198e2e911c12babb740e5555a9c54a",
+      "detail_keys": [
+        "abi",
+        "arch",
+        "archive_type",
+        "availability_type",
+        "build_date",
+        "certifications",
+        "cpu_gen",
+        "crac_supported",
+        "crs_supported",
+        "distro_version",
+        "download_url",
+        "hw_bitness",
+        "java_package_features",
+        "java_package_type",
+        "java_version",
+        "javafx_bundled",
+        "last_modified",
+        "latest",
+        "lib_c_type",
+        "md5_hash",
+        "name",
+        "openjdk_build_number",
+        "os",
+        "package_uuid",
+        "product",
+        "release_status",
+        "release_type",
+        "sha256_hash",
+        "signatures",
+        "size",
+        "support_term"
+      ]
+    },
+    "compiler": "OpenJDK21 javac with -source8 -target8; not a Java8/17 compiler build",
+    "jar_sha256": "a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28",
+    "tests": [
+      {
+        "name": "IndependentTest",
+        "result": {
+          "independent_checks": 1021,
+          "failures": 0
+        }
+      },
+      {
+        "name": "CachedArithmeticTest",
+        "result": {
+          "checks": 91299,
+          "failures": 0,
+          "multiply_cases": 50361,
+          "converter_cases": 27219,
+          "converter_hits": 27207,
+          "converter_fallbacks": 12,
+          "rounded_cases": 10472,
+          "table_entries": 651,
+          "seed": 6146942115601335620,
+          "elapsed_seconds": 0.783190035
+        }
+      },
+      {
+        "name": "CompatibilityTest",
+        "result": {
+          "checks": 474093,
+          "overloads": 30,
+          "failures": 0,
+          "intentional_strict_hex_differences": 2566,
+          "intentional_valid_hex_fixes": 16,
+          "seed": 5391692
+        }
+      },
+      {
+        "name": "DoubleFastPathTest",
+        "result": {
+          "cases": 20572,
+          "checks": 185427,
+          "failures": 0,
+          "oracle_disagreements": 0,
+          "seed": 18942701169231186,
+          "groups": "{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"
+        }
+      },
+      {
+        "name": "CachedPowerTest",
+        "result": {
+          "cases": 28470,
+          "checks": 312848,
+          "failures": 0,
+          "big_decimal_oracle_cases": 28130,
+          "seed": 73947580745028,
+          "direct_hits": 28148,
+          "direct_fallbacks": 322,
+          "elapsed_seconds": 0.474002093,
+          "groups": {
+            "power-and-uint64-sweep": 24030,
+            "long-significand-intervals": 1424,
+            "long-decimal-point": 416,
+            "deep-halfway": 224,
+            "overflow-halfway": 14,
+            "random-long-decimal": 1960,
+            "leading-zero-exponents": 300,
+            "saturated-exponents": 48,
+            "malformed-long": 54
+          },
+          "direct_groups": {
+            "power-and-uint64-sweep": {
+              "handled": 24000,
+              "fallback": 30
+            },
+            "long-significand-intervals": {
+              "handled": 1424,
+              "fallback": 0
+            },
+            "long-decimal-point": {
+              "handled": 416,
+              "fallback": 0
+            },
+            "deep-halfway": {
+              "handled": 2,
+              "fallback": 222
+            },
+            "overflow-halfway": {
+              "handled": 0,
+              "fallback": 14
+            },
+            "random-long-decimal": {
+              "handled": 1958,
+              "fallback": 2
+            },
+            "leading-zero-exponents": {
+              "handled": 300,
+              "fallback": 0
+            },
+            "saturated-exponents": {
+              "handled": 48,
+              "fallback": 0
+            },
+            "malformed-long": {
+              "handled": 0,
+              "fallback": 54
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "version": 17,
+    "java": "openjdk version \"17.0.21.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Zulu17.70+201-CA (build 17.0.21.1+2-LTS)\nOpenJDK 64-Bit Server VM Zulu17.70+201-CA (build 17.0.21.1+2-LTS, mixed mode, sharing)\n",
+    "test_runtime": {
+      "version": 17,
+      "name": "zulu17.70.201-ca-jre17.0.21.1-linux_x64.tar.gz",
+      "url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jre17.0.21.1-linux_x64.tar.gz",
+      "package_uuid": "f52df9fc-a973-4ad1-9528-f32a031dea0c",
+      "sha256": "1e4637d81dabcca728cf8a2dd94bd081eb232fe941b4773ddddea2893fbd163a",
+      "detail_keys": [
+        "abi",
+        "arch",
+        "archive_type",
+        "availability_type",
+        "build_date",
+        "certifications",
+        "cpu_gen",
+        "crac_supported",
+        "crs_supported",
+        "distro_version",
+        "download_url",
+        "hw_bitness",
+        "java_package_features",
+        "java_package_type",
+        "java_version",
+        "javafx_bundled",
+        "last_modified",
+        "latest",
+        "lib_c_type",
+        "md5_hash",
+        "name",
+        "openjdk_build_number",
+        "os",
+        "package_uuid",
+        "product",
+        "release_status",
+        "release_type",
+        "sha256_hash",
+        "signatures",
+        "size",
+        "support_term"
+      ]
+    },
+    "compiler": "OpenJDK21 javac with -source8 -target8; not a Java8/17 compiler build",
+    "jar_sha256": "a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28",
+    "tests": [
+      {
+        "name": "IndependentTest",
+        "result": {
+          "independent_checks": 1021,
+          "failures": 0
+        }
+      },
+      {
+        "name": "CachedArithmeticTest",
+        "result": {
+          "checks": 91299,
+          "failures": 0,
+          "multiply_cases": 50361,
+          "converter_cases": 27219,
+          "converter_hits": 27207,
+          "converter_fallbacks": 12,
+          "rounded_cases": 10472,
+          "table_entries": 651,
+          "seed": 6146942115601335620,
+          "elapsed_seconds": 0.624291006
+        }
+      },
+      {
+        "name": "CompatibilityTest",
+        "result": {
+          "checks": 474093,
+          "overloads": 30,
+          "failures": 0,
+          "intentional_strict_hex_differences": 2566,
+          "intentional_valid_hex_fixes": 16,
+          "seed": 5391692
+        }
+      },
+      {
+        "name": "DoubleFastPathTest",
+        "result": {
+          "cases": 20572,
+          "checks": 185427,
+          "failures": 0,
+          "oracle_disagreements": 0,
+          "seed": 18942701169231186,
+          "groups": "{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"
+        }
+      },
+      {
+        "name": "CachedPowerTest",
+        "result": {
+          "cases": 28470,
+          "checks": 312848,
+          "failures": 0,
+          "big_decimal_oracle_cases": 28130,
+          "seed": 73947580745028,
+          "direct_hits": 28148,
+          "direct_fallbacks": 322,
+          "elapsed_seconds": 0.721889575,
+          "groups": {
+            "power-and-uint64-sweep": 24030,
+            "long-significand-intervals": 1424,
+            "long-decimal-point": 416,
+            "deep-halfway": 224,
+            "overflow-halfway": 14,
+            "random-long-decimal": 1960,
+            "leading-zero-exponents": 300,
+            "saturated-exponents": 48,
+            "malformed-long": 54
+          },
+          "direct_groups": {
+            "power-and-uint64-sweep": {
+              "handled": 24000,
+              "fallback": 30
+            },
+            "long-significand-intervals": {
+              "handled": 1424,
+              "fallback": 0
+            },
+            "long-decimal-point": {
+              "handled": 416,
+              "fallback": 0
+            },
+            "deep-halfway": {
+              "handled": 2,
+              "fallback": 222
+            },
+            "overflow-halfway": {
+              "handled": 0,
+              "fallback": 14
+            },
+            "random-long-decimal": {
+              "handled": 1958,
+              "fallback": 2
+            },
+            "leading-zero-exponents": {
+              "handled": 300,
+              "fallback": 0
+            },
+            "saturated-exponents": {
+              "handled": 48,
+              "fallback": 0
+            },
+            "malformed-long": {
+              "handled": 0,
+              "fallback": 54
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "version": 21,
+    "java": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)\n",
+    "test_runtime": {
+      "installed": true
+    },
+    "compiler": "OpenJDK21 javac with -source8 -target8; not a Java8/17 compiler build",
+    "jar_sha256": "a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28",
+    "tests": [
+      {
+        "name": "IndependentTest",
+        "result": {
+          "independent_checks": 1021,
+          "failures": 0
+        }
+      },
+      {
+        "name": "CachedArithmeticTest",
+        "result": {
+          "checks": 91299,
+          "failures": 0,
+          "multiply_cases": 50361,
+          "converter_cases": 27219,
+          "converter_hits": 27207,
+          "converter_fallbacks": 12,
+          "rounded_cases": 10472,
+          "table_entries": 651,
+          "seed": 6146942115601335620,
+          "elapsed_seconds": 0.214822249
+        }
+      },
+      {
+        "name": "CompatibilityTest",
+        "result": {
+          "checks": 474093,
+          "overloads": 30,
+          "failures": 0,
+          "intentional_strict_hex_differences": 2742,
+          "intentional_valid_hex_fixes": 0,
+          "seed": 5391692
+        }
+      },
+      {
+        "name": "DoubleFastPathTest",
+        "result": {
+          "cases": 20572,
+          "checks": 185427,
+          "failures": 0,
+          "oracle_disagreements": 0,
+          "seed": 18942701169231186,
+          "groups": "{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"
+        }
+      },
+      {
+        "name": "CachedPowerTest",
+        "result": {
+          "cases": 28470,
+          "checks": 312848,
+          "failures": 0,
+          "big_decimal_oracle_cases": 28130,
+          "seed": 73947580745028,
+          "direct_hits": 28148,
+          "direct_fallbacks": 322,
+          "elapsed_seconds": 0.785712614,
+          "groups": {
+            "power-and-uint64-sweep": 24030,
+            "long-significand-intervals": 1424,
+            "long-decimal-point": 416,
+            "deep-halfway": 224,
+            "overflow-halfway": 14,
+            "random-long-decimal": 1960,
+            "leading-zero-exponents": 300,
+            "saturated-exponents": 48,
+            "malformed-long": 54
+          },
+          "direct_groups": {
+            "power-and-uint64-sweep": {
+              "handled": 24000,
+              "fallback": 30
+            },
+            "long-significand-intervals": {
+              "handled": 1424,
+              "fallback": 0
+            },
+            "long-decimal-point": {
+              "handled": 416,
+              "fallback": 0
+            },
+            "deep-halfway": {
+              "handled": 2,
+              "fallback": 222
+            },
+            "overflow-halfway": {
+              "handled": 0,
+              "fallback": 14
+            },
+            "random-long-decimal": {
+              "handled": 1958,
+              "fallback": 2
+            },
+            "leading-zero-exponents": {
+              "handled": 300,
+              "fallback": 0
+            },
+            "saturated-exponents": {
+              "handled": 48,
+              "fallback": 0
+            },
+            "malformed-long": {
+              "handled": 0,
+              "fallback": 54
+            }
+          }
+        }
+      }
+    ]
+  }
+]

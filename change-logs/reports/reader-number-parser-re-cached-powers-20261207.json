@@ -1,0 +1,1552 @@
+{
+  "date": "2026-12-07",
+  "version": "0.1.3",
+  "branch": "project/parallel-reader",
+  "code_commit": "909580ec063a02b37fa7b617f0eeaddbbe20fb1a",
+  "implementation": "651 generated normalized64-bit power intervals; exact128-bit products and certified endpoint rounding;19-significant-digit long intervals with8-digit tail validation",
+  "omnishell_review": {
+    "commit": "f6e9566c7049eeecc953f6781d89126a082fc170",
+    "report": "spec/omnishell-review.md",
+    "source_imported": false,
+    "conclusion": "C binary64 parsing uses host strtod; useful exact-limb/RNE/testing/orchestration principles; .NET Decimal precision differs; no parser speed benefit established"
+  },
+  "validation_guard_fixtures": {
+    "fixtures": 6,
+    "failures": 0,
+    "before_bypass_reproduced": true,
+    "after_rejects_in_both_modes": true,
+    "records": [
+      {
+        "guard": "class_major",
+        "implementation": "before",
+        "python_optimized": false,
+        "exit_code": 1,
+        "error_tail": "AssertionError"
+      },
+      {
+        "guard": "class_major",
+        "implementation": "before",
+        "python_optimized": true,
+        "exit_code": 0,
+        "error_tail": "",
+        "packaged_non_java8_class": true
+      },
+      {
+        "guard": "class_major",
+        "implementation": "after",
+        "python_optimized": false,
+        "exit_code": 1,
+        "error_tail": "ValueError: Expected Java8 bytecode: /tmp/re-class-guard-2jsenfh9/module/build/classes/org/kimble365/reader/re/numbers/Numbers.class"
+      },
+      {
+        "guard": "class_major",
+        "implementation": "after",
+        "python_optimized": true,
+        "exit_code": 1,
+        "error_tail": "ValueError: Expected Java8 bytecode: /tmp/re-class-guard-6hne7wzc/module/build/classes/org/kimble365/reader/re/numbers/Numbers.class"
+      },
+      {
+        "guard": "cached_table_corruption",
+        "python_optimized": false,
+        "exit_code": 1,
+        "error_tail": "ValueError: Cached-power source differs from exact generated values"
+      },
+      {
+        "guard": "cached_table_corruption",
+        "python_optimized": true,
+        "exit_code": 1,
+        "error_tail": "ValueError: Cached-power source differs from exact generated values"
+      }
+    ]
+  },
+  "table_generation": {
+    "entries": 651,
+    "q_range": [
+      -342,
+      308
+    ],
+    "width_bits": 64,
+    "exact_exponents": [
+      0,
+      27
+    ],
+    "arithmetic": "Python exact integers; floor, remainder and enclosure asserted for every entry",
+    "java_source_sha256": "573b4aff0773fb5f3f14659a21b82417e98f10681254dffd710ede78431e3d84"
+  },
+  "generator_sha256": "f78559988c97b821e31578700fdfd7205860a5d76311cc7fd73350d2f90f426c",
+  "original_identity": {
+    "jackson_jar_sha256": "51fab7aad51ed588482edc507fd542747936c5094d1ab76ed21ddb63b96b610d",
+    "fastdoubleparser_sources_sha256": "6ef08b4bf069d4f3ed7e05c9d34b2201741217d420b498a96e2f94b41e314583"
+  },
+  "local_build_validation": {
+    "version": "0.1.3",
+    "java": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)\n",
+    "independent": {
+      "independent_checks": 1021,
+      "failures": 0
+    },
+    "oracle_sha256": "51fab7aad51ed588482edc507fd542747936c5094d1ab76ed21ddb63b96b610d",
+    "compatibility": {
+      "checks": 474093,
+      "overloads": 30,
+      "failures": 0,
+      "intentional_strict_hex_differences": 2742,
+      "intentional_valid_hex_fixes": 0,
+      "seed": 5391692
+    },
+    "double_boundaries": {
+      "cases": 20572,
+      "checks": 185427,
+      "failures": 0,
+      "oracle_disagreements": 0,
+      "seed": 18942701169231186,
+      "groups": "{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"
+    },
+    "cached_arithmetic": {
+      "checks": 91299,
+      "failures": 0,
+      "multiply_cases": 50361,
+      "converter_cases": 27219,
+      "converter_hits": 27207,
+      "converter_fallbacks": 12,
+      "rounded_cases": 10472,
+      "table_entries": 651,
+      "seed": 6146942115601335620,
+      "elapsed_seconds": 0.309482115
+    },
+    "cached_public": {
+      "cases": 28470,
+      "checks": 312848,
+      "failures": 0,
+      "big_decimal_oracle_cases": 28130,
+      "seed": 73947580745028,
+      "direct_hits": 28148,
+      "direct_fallbacks": 322,
+      "elapsed_seconds": 0.723082577,
+      "groups": {
+        "power-and-uint64-sweep": 24030,
+        "long-significand-intervals": 1424,
+        "long-decimal-point": 416,
+        "deep-halfway": 224,
+        "overflow-halfway": 14,
+        "random-long-decimal": 1960,
+        "leading-zero-exponents": 300,
+        "saturated-exponents": 48,
+        "malformed-long": 54
+      },
+      "direct_groups": {
+        "power-and-uint64-sweep": {
+          "handled": 24000,
+          "fallback": 30
+        },
+        "long-significand-intervals": {
+          "handled": 1424,
+          "fallback": 0
+        },
+        "long-decimal-point": {
+          "handled": 416,
+          "fallback": 0
+        },
+        "deep-halfway": {
+          "handled": 2,
+          "fallback": 222
+        },
+        "overflow-halfway": {
+          "handled": 0,
+          "fallback": 14
+        },
+        "random-long-decimal": {
+          "handled": 1958,
+          "fallback": 2
+        },
+        "leading-zero-exponents": {
+          "handled": 300,
+          "fallback": 0
+        },
+        "saturated-exponents": {
+          "handled": 48,
+          "fallback": 0
+        },
+        "malformed-long": {
+          "handled": 0,
+          "fallback": 54
+        }
+      }
+    },
+    "license_files_verified": 7,
+    "runtime_dependency": "Java standard library only",
+    "apk_dependency_replaced": false,
+    "jar_sha256": "a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28",
+    "jar_bytes": 39516
+  },
+  "actual_runtime_matrix": [
+    {
+      "version": 8,
+      "java": "openjdk version \"1.8.0_514\"\nOpenJDK Runtime Environment (Zulu 8.98.0.201-CA-linux64) (build 1.8.0_514-b01)\nOpenJDK 64-Bit Server VM (Zulu 8.98.0.201-CA-linux64) (build 25.514-b01, mixed mode)\n",
+      "test_runtime": {
+        "version": 8,
+        "name": "zulu8.98.0.201-ca-jre8.0.514-linux_x64.tar.gz",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jre8.0.514-linux_x64.tar.gz",
+        "package_uuid": "033b6372-ba57-4d85-a85c-ac9200215165",
+        "sha256": "44f6fcb843c544c0537fdfbc0a065ce563198e2e911c12babb740e5555a9c54a",
+        "detail_keys": [
+          "abi",
+          "arch",
+          "archive_type",
+          "availability_type",
+          "build_date",
+          "certifications",
+          "cpu_gen",
+          "crac_supported",
+          "crs_supported",
+          "distro_version",
+          "download_url",
+          "hw_bitness",
+          "java_package_features",
+          "java_package_type",
+          "java_version",
+          "javafx_bundled",
+          "last_modified",
+          "latest",
+          "lib_c_type",
+          "md5_hash",
+          "name",
+          "openjdk_build_number",
+          "os",
+          "package_uuid",
+          "product",
+          "release_status",
+          "release_type",
+          "sha256_hash",
+          "signatures",
+          "size",
+          "support_term"
+        ]
+      },
+      "compiler": "OpenJDK21 javac with -source8 -target8; not a Java8/17 compiler build",
+      "jar_sha256": "a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28",
+      "tests": [
+        {
+          "name": "IndependentTest",
+          "result": {
+            "independent_checks": 1021,
+            "failures": 0
+          }
+        },
+        {
+          "name": "CachedArithmeticTest",
+          "result": {
+            "checks": 91299,
+            "failures": 0,
+            "multiply_cases": 50361,
+            "converter_cases": 27219,
+            "converter_hits": 27207,
+            "converter_fallbacks": 12,
+            "rounded_cases": 10472,
+            "table_entries": 651,
+            "seed": 6146942115601335620,
+            "elapsed_seconds": 0.783190035
+          }
+        },
+        {
+          "name": "CompatibilityTest",
+          "result": {
+            "checks": 474093,
+            "overloads": 30,
+            "failures": 0,
+            "intentional_strict_hex_differences": 2566,
+            "intentional_valid_hex_fixes": 16,
+            "seed": 5391692
+          }
+        },
+        {
+          "name": "DoubleFastPathTest",
+          "result": {
+            "cases": 20572,
+            "checks": 185427,
+            "failures": 0,
+            "oracle_disagreements": 0,
+            "seed": 18942701169231186,
+            "groups": "{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"
+          }
+        },
+        {
+          "name": "CachedPowerTest",
+          "result": {
+            "cases": 28470,
+            "checks": 312848,
+            "failures": 0,
+            "big_decimal_oracle_cases": 28130,
+            "seed": 73947580745028,
+            "direct_hits": 28148,
+            "direct_fallbacks": 322,
+            "elapsed_seconds": 0.474002093,
+            "groups": {
+              "power-and-uint64-sweep": 24030,
+              "long-significand-intervals": 1424,
+              "long-decimal-point": 416,
+              "deep-halfway": 224,
+              "overflow-halfway": 14,
+              "random-long-decimal": 1960,
+              "leading-zero-exponents": 300,
+              "saturated-exponents": 48,
+              "malformed-long": 54
+            },
+            "direct_groups": {
+              "power-and-uint64-sweep": {
+                "handled": 24000,
+                "fallback": 30
+              },
+              "long-significand-intervals": {
+                "handled": 1424,
+                "fallback": 0
+              },
+              "long-decimal-point": {
+                "handled": 416,
+                "fallback": 0
+              },
+              "deep-halfway": {
+                "handled": 2,
+                "fallback": 222
+              },
+              "overflow-halfway": {
+                "handled": 0,
+                "fallback": 14
+              },
+              "random-long-decimal": {
+                "handled": 1958,
+                "fallback": 2
+              },
+              "leading-zero-exponents": {
+                "handled": 300,
+                "fallback": 0
+              },
+              "saturated-exponents": {
+                "handled": 48,
+                "fallback": 0
+              },
+              "malformed-long": {
+                "handled": 0,
+                "fallback": 54
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "version": 17,
+      "java": "openjdk version \"17.0.21.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Zulu17.70+201-CA (build 17.0.21.1+2-LTS)\nOpenJDK 64-Bit Server VM Zulu17.70+201-CA (build 17.0.21.1+2-LTS, mixed mode, sharing)\n",
+      "test_runtime": {
+        "version": 17,
+        "name": "zulu17.70.201-ca-jre17.0.21.1-linux_x64.tar.gz",
+        "url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jre17.0.21.1-linux_x64.tar.gz",
+        "package_uuid": "f52df9fc-a973-4ad1-9528-f32a031dea0c",
+        "sha256": "1e4637d81dabcca728cf8a2dd94bd081eb232fe941b4773ddddea2893fbd163a",
+        "detail_keys": [
+          "abi",
+          "arch",
+          "archive_type",
+          "availability_type",
+          "build_date",
+          "certifications",
+          "cpu_gen",
+          "crac_supported",
+          "crs_supported",
+          "distro_version",
+          "download_url",
+          "hw_bitness",
+          "java_package_features",
+          "java_package_type",
+          "java_version",
+          "javafx_bundled",
+          "last_modified",
+          "latest",
+          "lib_c_type",
+          "md5_hash",
+          "name",
+          "openjdk_build_number",
+          "os",
+          "package_uuid",
+          "product",
+          "release_status",
+          "release_type",
+          "sha256_hash",
+          "signatures",
+          "size",
+          "support_term"
+        ]
+      },
+      "compiler": "OpenJDK21 javac with -source8 -target8; not a Java8/17 compiler build",
+      "jar_sha256": "a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28",
+      "tests": [
+        {
+          "name": "IndependentTest",
+          "result": {
+            "independent_checks": 1021,
+            "failures": 0
+          }
+        },
+        {
+          "name": "CachedArithmeticTest",
+          "result": {
+            "checks": 91299,
+            "failures": 0,
+            "multiply_cases": 50361,
+            "converter_cases": 27219,
+            "converter_hits": 27207,
+            "converter_fallbacks": 12,
+            "rounded_cases": 10472,
+            "table_entries": 651,
+            "seed": 6146942115601335620,
+            "elapsed_seconds": 0.624291006
+          }
+        },
+        {
+          "name": "CompatibilityTest",
+          "result": {
+            "checks": 474093,
+            "overloads": 30,
+            "failures": 0,
+            "intentional_strict_hex_differences": 2566,
+            "intentional_valid_hex_fixes": 16,
+            "seed": 5391692
+          }
+        },
+        {
+          "name": "DoubleFastPathTest",
+          "result": {
+            "cases": 20572,
+            "checks": 185427,
+            "failures": 0,
+            "oracle_disagreements": 0,
+            "seed": 18942701169231186,
+            "groups": "{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"
+          }
+        },
+        {
+          "name": "CachedPowerTest",
+          "result": {
+            "cases": 28470,
+            "checks": 312848,
+            "failures": 0,
+            "big_decimal_oracle_cases": 28130,
+            "seed": 73947580745028,
+            "direct_hits": 28148,
+            "direct_fallbacks": 322,
+            "elapsed_seconds": 0.721889575,
+            "groups": {
+              "power-and-uint64-sweep": 24030,
+              "long-significand-intervals": 1424,
+              "long-decimal-point": 416,
+              "deep-halfway": 224,
+              "overflow-halfway": 14,
+              "random-long-decimal": 1960,
+              "leading-zero-exponents": 300,
+              "saturated-exponents": 48,
+              "malformed-long": 54
+            },
+            "direct_groups": {
+              "power-and-uint64-sweep": {
+                "handled": 24000,
+                "fallback": 30
+              },
+              "long-significand-intervals": {
+                "handled": 1424,
+                "fallback": 0
+              },
+              "long-decimal-point": {
+                "handled": 416,
+                "fallback": 0
+              },
+              "deep-halfway": {
+                "handled": 2,
+                "fallback": 222
+              },
+              "overflow-halfway": {
+                "handled": 0,
+                "fallback": 14
+              },
+              "random-long-decimal": {
+                "handled": 1958,
+                "fallback": 2
+              },
+              "leading-zero-exponents": {
+                "handled": 300,
+                "fallback": 0
+              },
+              "saturated-exponents": {
+                "handled": 48,
+                "fallback": 0
+              },
+              "malformed-long": {
+                "handled": 0,
+                "fallback": 54
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "version": 21,
+      "java": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)\n",
+      "test_runtime": {
+        "installed": true
+      },
+      "compiler": "OpenJDK21 javac with -source8 -target8; not a Java8/17 compiler build",
+      "jar_sha256": "a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28",
+      "tests": [
+        {
+          "name": "IndependentTest",
+          "result": {
+            "independent_checks": 1021,
+            "failures": 0
+          }
+        },
+        {
+          "name": "CachedArithmeticTest",
+          "result": {
+            "checks": 91299,
+            "failures": 0,
+            "multiply_cases": 50361,
+            "converter_cases": 27219,
+            "converter_hits": 27207,
+            "converter_fallbacks": 12,
+            "rounded_cases": 10472,
+            "table_entries": 651,
+            "seed": 6146942115601335620,
+            "elapsed_seconds": 0.214822249
+          }
+        },
+        {
+          "name": "CompatibilityTest",
+          "result": {
+            "checks": 474093,
+            "overloads": 30,
+            "failures": 0,
+            "intentional_strict_hex_differences": 2742,
+            "intentional_valid_hex_fixes": 0,
+            "seed": 5391692
+          }
+        },
+        {
+          "name": "DoubleFastPathTest",
+          "result": {
+            "cases": 20572,
+            "checks": 185427,
+            "failures": 0,
+            "oracle_disagreements": 0,
+            "seed": 18942701169231186,
+            "groups": "{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"
+          }
+        },
+        {
+          "name": "CachedPowerTest",
+          "result": {
+            "cases": 28470,
+            "checks": 312848,
+            "failures": 0,
+            "big_decimal_oracle_cases": 28130,
+            "seed": 73947580745028,
+            "direct_hits": 28148,
+            "direct_fallbacks": 322,
+            "elapsed_seconds": 0.785712614,
+            "groups": {
+              "power-and-uint64-sweep": 24030,
+              "long-significand-intervals": 1424,
+              "long-decimal-point": 416,
+              "deep-halfway": 224,
+              "overflow-halfway": 14,
+              "random-long-decimal": 1960,
+              "leading-zero-exponents": 300,
+              "saturated-exponents": 48,
+              "malformed-long": 54
+            },
+            "direct_groups": {
+              "power-and-uint64-sweep": {
+                "handled": 24000,
+                "fallback": 30
+              },
+              "long-significand-intervals": {
+                "handled": 1424,
+                "fallback": 0
+              },
+              "long-decimal-point": {
+                "handled": 416,
+                "fallback": 0
+              },
+              "deep-halfway": {
+                "handled": 2,
+                "fallback": 222
+              },
+              "overflow-halfway": {
+                "handled": 0,
+                "fallback": 14
+              },
+              "random-long-decimal": {
+                "handled": 1958,
+                "fallback": 2
+              },
+              "leading-zero-exponents": {
+                "handled": 300,
+                "fallback": 0
+              },
+              "saturated-exponents": {
+                "handled": 48,
+                "fallback": 0
+              },
+              "malformed-long": {
+                "handled": 0,
+                "fallback": 54
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "github_ci": {
+    "source_commit": "909580ec063a02b37fa7b617f0eeaddbbe20fb1a",
+    "run_id": 47903900750,
+    "all_passed": true,
+    "jobs": [
+      {
+        "java": 8,
+        "job_id": 146923580698,
+        "source_commit": "909580ec063a02b37fa7b617f0eeaddbbe20fb1a",
+        "conclusion": "success",
+        "results": [
+          {
+            "entries": 651,
+            "q_range": [
+              -342,
+              308
+            ],
+            "width_bits": 64,
+            "exact_exponents": [
+              0,
+              27
+            ],
+            "arithmetic": "Python exact integers; floor, remainder and enclosure asserted for every entry",
+            "java_source_sha256": "573b4aff0773fb5f3f14659a21b82417e98f10681254dffd710ede78431e3d84"
+          },
+          {
+            "independent_checks": 1021,
+            "failures": 0
+          },
+          {
+            "checks": 91299,
+            "failures": 0,
+            "multiply_cases": 50361,
+            "converter_cases": 27219,
+            "converter_hits": 27207,
+            "converter_fallbacks": 12,
+            "rounded_cases": 10472,
+            "table_entries": 651,
+            "seed": "6146942115601335620",
+            "elapsed_seconds": 0.898764407
+          },
+          {
+            "checks": 474093,
+            "overloads": 30,
+            "failures": 0,
+            "intentional_strict_hex_differences": 2566,
+            "intentional_valid_hex_fixes": 16,
+            "seed": 5391692
+          },
+          {
+            "cases": 20572,
+            "checks": 185427,
+            "failures": 0,
+            "oracle_disagreements": 0,
+            "seed": "18942701169231186",
+            "groups": "{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"
+          },
+          {
+            "cases": 28470,
+            "checks": 312848,
+            "failures": 0,
+            "big_decimal_oracle_cases": 28130,
+            "seed": 73947580745028,
+            "direct_hits": 28148,
+            "direct_fallbacks": 322,
+            "elapsed_seconds": 0.856839009,
+            "groups": {
+              "power-and-uint64-sweep": 24030,
+              "long-significand-intervals": 1424,
+              "long-decimal-point": 416,
+              "deep-halfway": 224,
+              "overflow-halfway": 14,
+              "random-long-decimal": 1960,
+              "leading-zero-exponents": 300,
+              "saturated-exponents": 48,
+              "malformed-long": 54
+            },
+            "direct_groups": {
+              "power-and-uint64-sweep": {
+                "handled": 24000,
+                "fallback": 30
+              },
+              "long-significand-intervals": {
+                "handled": 1424,
+                "fallback": 0
+              },
+              "long-decimal-point": {
+                "handled": 416,
+                "fallback": 0
+              },
+              "deep-halfway": {
+                "handled": 2,
+                "fallback": 222
+              },
+              "overflow-halfway": {
+                "handled": 0,
+                "fallback": 14
+              },
+              "random-long-decimal": {
+                "handled": 1958,
+                "fallback": 2
+              },
+              "leading-zero-exponents": {
+                "handled": 300,
+                "fallback": 0
+              },
+              "saturated-exponents": {
+                "handled": 48,
+                "fallback": 0
+              },
+              "malformed-long": {
+                "handled": 0,
+                "fallback": 54
+              }
+            }
+          },
+          {
+            "jar": "/home/runner/work/-parallel-bible-reader/-parallel-bible-reader/experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.3.jar",
+            "sha256": "a0f2494faadab1abe1007e2a4aebd5e2529c9b53226858d7ffc3a9568ac7b051",
+            "bytes": 39527
+          }
+        ],
+        "log_excerpts": [
+          "2026-12-07T19:49:38.5490843Z Version: 20261111.635",
+          "2026-12-07T19:49:38.5508921Z Version: 20261129.15.1",
+          "2026-12-07T19:50:02.6537966Z   Version: 8.0.514+1",
+          "2026-12-07T19:50:10.9627943Z {\"entries\": 651, \"q_range\": [-342, 308], \"width_bits\": 64, \"exact_exponents\": [0, 27], \"arithmetic\": \"Python exact integers; floor, remainder and enclosure asserted for every entry\", \"java_source_sha256\": \"573b4aff0773fb5f3f14659a21b82417e98f10681254dffd710ede78431e3d84\"}",
+          "2026-12-07T19:50:10.9630156Z {\"independent_checks\":1021,\"failures\":0}",
+          "2026-12-07T19:50:10.9631720Z {\"checks\":91299,\"failures\":0,\"multiply_cases\":50361,\"converter_cases\":27219,\"converter_hits\":27207,\"converter_fallbacks\":12,\"rounded_cases\":10472,\"table_entries\":651,\"seed\":6146942115601335620,\"elapsed_seconds\":0.898764407}",
+          "2026-12-07T19:50:10.9633842Z {\"checks\":474093,\"overloads\":30,\"failures\":0,\"intentional_strict_hex_differences\":2566,\"intentional_valid_hex_fixes\":16,\"seed\":5391692}",
+          "2026-12-07T19:50:10.9636736Z {\"cases\":20572,\"checks\":185427,\"failures\":0,\"oracle_disagreements\":0,\"seed\":18942701169231186,\"groups\":\"{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}\"}",
+          "2026-12-07T19:50:10.9643709Z {\"cases\":28470,\"checks\":312848,\"failures\":0,\"big_decimal_oracle_cases\":28130,\"seed\":73947580745028,\"direct_hits\":28148,\"direct_fallbacks\":322,\"elapsed_seconds\":0.856839009,\"groups\":{\"power-and-uint64-sweep\":24030,\"long-significand-intervals\":1424,\"long-decimal-point\":416,\"deep-halfway\":224,\"overflow-halfway\":14,\"random-long-decimal\":1960,\"leading-zero-exponents\":300,\"saturated-exponents\":48,\"malformed-long\":54},\"direct_groups\":{\"power-and-uint64-sweep\":{\"handled\":24000,\"fallback\":30},\"long-significand-intervals\":{\"handled\":1424,\"fallback\":0},\"long-decimal-point\":{\"handled\":416,\"fallback\":0},\"deep-halfway\":{\"handled\":2,\"fallback\":222},\"overflow-halfway\":{\"handled\":0,\"fallback\":14},\"random-long-decimal\":{\"handled\":1958,\"fallback\":2},\"leading-zero-exponents\":{\"handled\":300,\"fallback\":0},\"saturated-exponents\":{\"handled\":48,\"fallback\":0},\"malformed-long\":{\"handled\":0,\"fallback\":54}}}",
+          "2026-12-07T19:50:10.9649782Z {\"jar\": \"/home/runner/work/-parallel-bible-reader/-parallel-bible-reader/experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.3.jar\", \"sha256\": \"a0f2494faadab1abe1007e2a4aebd5e2529c9b53226858d7ffc3a9568ac7b051\", \"bytes\": 39527}",
+          "2026-12-07T19:50:11.4964593Z SHA256 digest of uploaded artifact zip is 279f3c16831b0f113ac91da67abd7a071a1fe0e4d15b74991810c534abd19b8c",
+          "2026-12-07T19:50:11.9157053Z Artifact ReaderNumberParserRE-java-8-review.zip successfully finalized. Artifact ID 16095669982",
+          "2026-12-07T19:50:11.9160095Z Artifact ReaderNumberParserRE-java-8-review has been successfully uploaded! Final size is 34500 bytes. Artifact ID is 16095669982"
+        ]
+      },
+      {
+        "java": 17,
+        "job_id": 146923580110,
+        "source_commit": "909580ec063a02b37fa7b617f0eeaddbbe20fb1a",
+        "conclusion": "success",
+        "results": [
+          {
+            "entries": 651,
+            "q_range": [
+              -342,
+              308
+            ],
+            "width_bits": 64,
+            "exact_exponents": [
+              0,
+              27
+            ],
+            "arithmetic": "Python exact integers; floor, remainder and enclosure asserted for every entry",
+            "java_source_sha256": "573b4aff0773fb5f3f14659a21b82417e98f10681254dffd710ede78431e3d84"
+          },
+          {
+            "independent_checks": 1021,
+            "failures": 0
+          },
+          {
+            "checks": 91299,
+            "failures": 0,
+            "multiply_cases": 50361,
+            "converter_cases": 27219,
+            "converter_hits": 27207,
+            "converter_fallbacks": 12,
+            "rounded_cases": 10472,
+            "table_entries": 651,
+            "seed": "6146942115601335620",
+            "elapsed_seconds": 0.777588241
+          },
+          {
+            "checks": 474093,
+            "overloads": 30,
+            "failures": 0,
+            "intentional_strict_hex_differences": 2566,
+            "intentional_valid_hex_fixes": 16,
+            "seed": 5391692
+          },
+          {
+            "cases": 20572,
+            "checks": 185427,
+            "failures": 0,
+            "oracle_disagreements": 0,
+            "seed": "18942701169231186",
+            "groups": "{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"
+          },
+          {
+            "cases": 28470,
+            "checks": 312848,
+            "failures": 0,
+            "big_decimal_oracle_cases": 28130,
+            "seed": 73947580745028,
+            "direct_hits": 28148,
+            "direct_fallbacks": 322,
+            "elapsed_seconds": 1.013864513,
+            "groups": {
+              "power-and-uint64-sweep": 24030,
+              "long-significand-intervals": 1424,
+              "long-decimal-point": 416,
+              "deep-halfway": 224,
+              "overflow-halfway": 14,
+              "random-long-decimal": 1960,
+              "leading-zero-exponents": 300,
+              "saturated-exponents": 48,
+              "malformed-long": 54
+            },
+            "direct_groups": {
+              "power-and-uint64-sweep": {
+                "handled": 24000,
+                "fallback": 30
+              },
+              "long-significand-intervals": {
+                "handled": 1424,
+                "fallback": 0
+              },
+              "long-decimal-point": {
+                "handled": 416,
+                "fallback": 0
+              },
+              "deep-halfway": {
+                "handled": 2,
+                "fallback": 222
+              },
+              "overflow-halfway": {
+                "handled": 0,
+                "fallback": 14
+              },
+              "random-long-decimal": {
+                "handled": 1958,
+                "fallback": 2
+              },
+              "leading-zero-exponents": {
+                "handled": 300,
+                "fallback": 0
+              },
+              "saturated-exponents": {
+                "handled": 48,
+                "fallback": 0
+              },
+              "malformed-long": {
+                "handled": 0,
+                "fallback": 54
+              }
+            }
+          },
+          {
+            "jar": "/home/runner/work/-parallel-bible-reader/-parallel-bible-reader/experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.3.jar",
+            "sha256": "a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28",
+            "bytes": 39516
+          }
+        ],
+        "log_excerpts": [
+          "2026-12-07T19:49:38.5971851Z Version: 20261111.635",
+          "2026-12-07T19:49:38.5981363Z Version: 20261129.15.1",
+          "2026-12-07T19:50:06.5464394Z   Version: 17.0.21+2",
+          "2026-12-07T19:50:20.0955216Z {\"entries\": 651, \"q_range\": [-342, 308], \"width_bits\": 64, \"exact_exponents\": [0, 27], \"arithmetic\": \"Python exact integers; floor, remainder and enclosure asserted for every entry\", \"java_source_sha256\": \"573b4aff0773fb5f3f14659a21b82417e98f10681254dffd710ede78431e3d84\"}",
+          "2026-12-07T19:50:20.0958147Z {\"independent_checks\":1021,\"failures\":0}",
+          "2026-12-07T19:50:20.0958902Z {\"checks\":91299,\"failures\":0,\"multiply_cases\":50361,\"converter_cases\":27219,\"converter_hits\":27207,\"converter_fallbacks\":12,\"rounded_cases\":10472,\"table_entries\":651,\"seed\":6146942115601335620,\"elapsed_seconds\":0.777588241}",
+          "2026-12-07T19:50:20.0959849Z {\"checks\":474093,\"overloads\":30,\"failures\":0,\"intentional_strict_hex_differences\":2566,\"intentional_valid_hex_fixes\":16,\"seed\":5391692}",
+          "2026-12-07T19:50:20.0961273Z {\"cases\":20572,\"checks\":185427,\"failures\":0,\"oracle_disagreements\":0,\"seed\":18942701169231186,\"groups\":\"{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}\"}",
+          "2026-12-07T19:50:20.0964571Z {\"cases\":28470,\"checks\":312848,\"failures\":0,\"big_decimal_oracle_cases\":28130,\"seed\":73947580745028,\"direct_hits\":28148,\"direct_fallbacks\":322,\"elapsed_seconds\":1.013864513,\"groups\":{\"power-and-uint64-sweep\":24030,\"long-significand-intervals\":1424,\"long-decimal-point\":416,\"deep-halfway\":224,\"overflow-halfway\":14,\"random-long-decimal\":1960,\"leading-zero-exponents\":300,\"saturated-exponents\":48,\"malformed-long\":54},\"direct_groups\":{\"power-and-uint64-sweep\":{\"handled\":24000,\"fallback\":30},\"long-significand-intervals\":{\"handled\":1424,\"fallback\":0},\"long-decimal-point\":{\"handled\":416,\"fallback\":0},\"deep-halfway\":{\"handled\":2,\"fallback\":222},\"overflow-halfway\":{\"handled\":0,\"fallback\":14},\"random-long-decimal\":{\"handled\":1958,\"fallback\":2},\"leading-zero-exponents\":{\"handled\":300,\"fallback\":0},\"saturated-exponents\":{\"handled\":48,\"fallback\":0},\"malformed-long\":{\"handled\":0,\"fallback\":54}}}",
+          "2026-12-07T19:50:20.0967658Z {\"jar\": \"/home/runner/work/-parallel-bible-reader/-parallel-bible-reader/experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.3.jar\", \"sha256\": \"a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28\", \"bytes\": 39516}",
+          "2026-12-07T19:50:21.1292195Z SHA256 digest of uploaded artifact zip is 009b823c2d5373da3e7adf0e5dbc8eaa0b10afc2d9a28f9351024751832033f0",
+          "2026-12-07T19:50:21.4775940Z Artifact ReaderNumberParserRE-java-17-review.zip successfully finalized. Artifact ID 16097636593",
+          "2026-12-07T19:50:21.4777124Z Artifact ReaderNumberParserRE-java-17-review has been successfully uploaded! Final size is 34518 bytes. Artifact ID is 16097636593"
+        ]
+      },
+      {
+        "java": 21,
+        "job_id": 146923580792,
+        "source_commit": "909580ec063a02b37fa7b617f0eeaddbbe20fb1a",
+        "conclusion": "success",
+        "results": [
+          {
+            "entries": 651,
+            "q_range": [
+              -342,
+              308
+            ],
+            "width_bits": 64,
+            "exact_exponents": [
+              0,
+              27
+            ],
+            "arithmetic": "Python exact integers; floor, remainder and enclosure asserted for every entry",
+            "java_source_sha256": "573b4aff0773fb5f3f14659a21b82417e98f10681254dffd710ede78431e3d84"
+          },
+          {
+            "independent_checks": 1021,
+            "failures": 0
+          },
+          {
+            "checks": 91299,
+            "failures": 0,
+            "multiply_cases": 50361,
+            "converter_cases": 27219,
+            "converter_hits": 27207,
+            "converter_fallbacks": 12,
+            "rounded_cases": 10472,
+            "table_entries": 651,
+            "seed": "6146942115601335620",
+            "elapsed_seconds": 0.227025588
+          },
+          {
+            "checks": 474093,
+            "overloads": 30,
+            "failures": 0,
+            "intentional_strict_hex_differences": 2742,
+            "intentional_valid_hex_fixes": 0,
+            "seed": 5391692
+          },
+          {
+            "cases": 20572,
+            "checks": 185427,
+            "failures": 0,
+            "oracle_disagreements": 0,
+            "seed": "18942701169231186",
+            "groups": "{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"
+          },
+          {
+            "cases": 28470,
+            "checks": 312848,
+            "failures": 0,
+            "big_decimal_oracle_cases": 28130,
+            "seed": 73947580745028,
+            "direct_hits": 28148,
+            "direct_fallbacks": 322,
+            "elapsed_seconds": 0.652632966,
+            "groups": {
+              "power-and-uint64-sweep": 24030,
+              "long-significand-intervals": 1424,
+              "long-decimal-point": 416,
+              "deep-halfway": 224,
+              "overflow-halfway": 14,
+              "random-long-decimal": 1960,
+              "leading-zero-exponents": 300,
+              "saturated-exponents": 48,
+              "malformed-long": 54
+            },
+            "direct_groups": {
+              "power-and-uint64-sweep": {
+                "handled": 24000,
+                "fallback": 30
+              },
+              "long-significand-intervals": {
+                "handled": 1424,
+                "fallback": 0
+              },
+              "long-decimal-point": {
+                "handled": 416,
+                "fallback": 0
+              },
+              "deep-halfway": {
+                "handled": 2,
+                "fallback": 222
+              },
+              "overflow-halfway": {
+                "handled": 0,
+                "fallback": 14
+              },
+              "random-long-decimal": {
+                "handled": 1958,
+                "fallback": 2
+              },
+              "leading-zero-exponents": {
+                "handled": 300,
+                "fallback": 0
+              },
+              "saturated-exponents": {
+                "handled": 48,
+                "fallback": 0
+              },
+              "malformed-long": {
+                "handled": 0,
+                "fallback": 54
+              }
+            }
+          },
+          {
+            "jar": "/home/runner/work/-parallel-bible-reader/-parallel-bible-reader/experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.3.jar",
+            "sha256": "a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28",
+            "bytes": 39516
+          }
+        ],
+        "log_excerpts": [
+          "2026-12-07T19:49:39.2836755Z Version: 20261111.635",
+          "2026-12-07T19:49:39.2843844Z Version: 20261129.15.1",
+          "2026-12-07T19:50:07.3234090Z   Version: 21.0.13+2",
+          "2026-12-07T19:50:17.0676944Z {\"entries\": 651, \"q_range\": [-342, 308], \"width_bits\": 64, \"exact_exponents\": [0, 27], \"arithmetic\": \"Python exact integers; floor, remainder and enclosure asserted for every entry\", \"java_source_sha256\": \"573b4aff0773fb5f3f14659a21b82417e98f10681254dffd710ede78431e3d84\"}",
+          "2026-12-07T19:50:17.0682311Z {\"independent_checks\":1021,\"failures\":0}",
+          "2026-12-07T19:50:17.0682972Z {\"checks\":91299,\"failures\":0,\"multiply_cases\":50361,\"converter_cases\":27219,\"converter_hits\":27207,\"converter_fallbacks\":12,\"rounded_cases\":10472,\"table_entries\":651,\"seed\":6146942115601335620,\"elapsed_seconds\":0.227025588}",
+          "2026-12-07T19:50:17.0683732Z {\"checks\":474093,\"overloads\":30,\"failures\":0,\"intentional_strict_hex_differences\":2742,\"intentional_valid_hex_fixes\":0,\"seed\":5391692}",
+          "2026-12-07T19:50:17.0684843Z {\"cases\":20572,\"checks\":185427,\"failures\":0,\"oracle_disagreements\":0,\"seed\":18942701169231186,\"groups\":\"{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}\"}",
+          "2026-12-07T19:50:17.0687695Z {\"cases\":28470,\"checks\":312848,\"failures\":0,\"big_decimal_oracle_cases\":28130,\"seed\":73947580745028,\"direct_hits\":28148,\"direct_fallbacks\":322,\"elapsed_seconds\":0.652632966,\"groups\":{\"power-and-uint64-sweep\":24030,\"long-significand-intervals\":1424,\"long-decimal-point\":416,\"deep-halfway\":224,\"overflow-halfway\":14,\"random-long-decimal\":1960,\"leading-zero-exponents\":300,\"saturated-exponents\":48,\"malformed-long\":54},\"direct_groups\":{\"power-and-uint64-sweep\":{\"handled\":24000,\"fallback\":30},\"long-significand-intervals\":{\"handled\":1424,\"fallback\":0},\"long-decimal-point\":{\"handled\":416,\"fallback\":0},\"deep-halfway\":{\"handled\":2,\"fallback\":222},\"overflow-halfway\":{\"handled\":0,\"fallback\":14},\"random-long-decimal\":{\"handled\":1958,\"fallback\":2},\"leading-zero-exponents\":{\"handled\":300,\"fallback\":0},\"saturated-exponents\":{\"handled\":48,\"fallback\":0},\"malformed-long\":{\"handled\":0,\"fallback\":54}}}",
+          "2026-12-07T19:50:17.0690145Z {\"jar\": \"/home/runner/work/-parallel-bible-reader/-parallel-bible-reader/experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.3.jar\", \"sha256\": \"a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28\", \"bytes\": 39516}",
+          "2026-12-07T19:50:18.3597167Z SHA256 digest of uploaded artifact zip is e27e89dc4621b378f80fee4edccf898e8a677feb3f52e84cfd436f60ffe8fccb",
+          "2026-12-07T19:50:18.7727696Z Artifact ReaderNumberParserRE-java-21-review.zip successfully finalized. Artifact ID 16096103346",
+          "2026-12-07T19:50:18.7728529Z Artifact ReaderNumberParserRE-java-21-review has been successfully uploaded! Final size is 34521 bytes. Artifact ID is 16096103346"
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16097636593,
+        "name": "ReaderNumberParserRE-java-17-review",
+        "size_in_bytes": 34518,
+        "url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16097636593",
+        "archive_download_url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16097636593/zip",
+        "expired": false,
+        "created_at": "2026-12-07T19:50:21Z",
+        "expires_at": "2027-01-06T19:50:20Z",
+        "updated_at": "2026-12-07T19:50:21Z",
+        "digest": "sha256:009b823c2d5373da3e7adf0e5dbc8eaa0b10afc2d9a28f9351024751832033f0",
+        "workflow_run": {
+          "id": 47903900750,
+          "repository_id": 1429613748,
+          "head_repository_id": 1429613748,
+          "head_branch": "project/parallel-reader",
+          "head_sha": "909580ec063a02b37fa7b617f0eeaddbbe20fb1a"
+        }
+      },
+      {
+        "id": 16096103346,
+        "name": "ReaderNumberParserRE-java-21-review",
+        "size_in_bytes": 34521,
+        "url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16096103346",
+        "archive_download_url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16096103346/zip",
+        "expired": false,
+        "created_at": "2026-12-07T19:50:18Z",
+        "expires_at": "2027-01-06T19:50:17Z",
+        "updated_at": "2026-12-07T19:50:18Z",
+        "digest": "sha256:e27e89dc4621b378f80fee4edccf898e8a677feb3f52e84cfd436f60ffe8fccb",
+        "workflow_run": {
+          "id": 47903900750,
+          "repository_id": 1429613748,
+          "head_repository_id": 1429613748,
+          "head_branch": "project/parallel-reader",
+          "head_sha": "909580ec063a02b37fa7b617f0eeaddbbe20fb1a"
+        }
+      },
+      {
+        "id": 16095669982,
+        "name": "ReaderNumberParserRE-java-8-review",
+        "size_in_bytes": 34500,
+        "url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16095669982",
+        "archive_download_url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16095669982/zip",
+        "expired": false,
+        "created_at": "2026-12-07T19:50:11Z",
+        "expires_at": "2027-01-06T19:50:11Z",
+        "updated_at": "2026-12-07T19:50:11Z",
+        "digest": "sha256:279f3c16831b0f113ac91da67abd7a071a1fe0e4d15b74991810c534abd19b8c",
+        "workflow_run": {
+          "id": 47903900750,
+          "repository_id": 1429613748,
+          "head_repository_id": 1429613748,
+          "head_branch": "project/parallel-reader",
+          "head_sha": "909580ec063a02b37fa7b617f0eeaddbbe20fb1a"
+        }
+      }
+    ],
+    "lossless_note": "Seeds exceeding JavaScript safe integer range are stored as decimal strings; raw log excerpts retained.",
+    "project": {
+      "run_id": 47903900556,
+      "job_id": 146923580349,
+      "source_commit": "909580ec063a02b37fa7b617f0eeaddbbe20fb1a",
+      "conclusion": "success",
+      "new_browser_run_claimed": true,
+      "pass_lines": [
+        "2026-12-07T19:50:07.0944336Z PASS: 84 real editions, exact-code priority, native names, multiword edition search, Latin accent folding only, bounded transposition suggestions, filters, query bound and unchanged metadata",
+        "2026-12-07T19:50:19.9879846Z PASS: 84-edition browser search, explicit suggestions/focus, combined filters, native names, exact slot/reference preservation, plain-text rendering, 320/390/1280px and offline reload",
+        "2026-12-07T19:50:20.0860586Z PASS: unique control IDs, local script/style links, 151 PWA assets, menu boot order, single-text defaults, responsive CSS and unchanged note/text stores",
+        "2026-12-07T19:50:20.0862241Z PASS: selection-copy handler loads synchronously before asynchronous reader boot, including fast offline reloads",
+        "2026-12-07T19:50:20.1311835Z PASS: six font choices, strict whitelist, unavailable/quota storage, preserved note/theme stores and offline inclusion",
+        "2026-12-07T19:50:27.2280801Z PASS: 320/390/1280px real font settings, exact text preservation, script fallback, persistence, corrupt values, cross-tab updates, failed storage and offline settings",
+        "2026-12-07T19:50:27.3133063Z PASS: unique control IDs, local script/style links, 164 PWA assets, menu boot order, single-text defaults, responsive CSS and unchanged note/text stores",
+        "2026-12-07T19:50:27.3135003Z PASS: selection-copy handler loads synchronously before asynchronous reader boot, including fast offline reloads",
+        "2026-12-07T19:50:34.3233713Z PASS: 4-column shared verse tops over unequal text heights, mobile grouped verses, explicit independent mode, original/native Finnish verse quotation, absent/broken native gzip fallback, Japanese ruby and Latin, copy excludes kana, persistent manual tracker, 11 external-only PRS choices, complete source/aid saving and offline Revelation; no page errors",
+        "2026-12-07T19:50:49.3560156Z PASS: four texts inside viewport in both layouts at seven desktop/tablet sizes; phone retains stacked texts",
+        "2026-12-07T19:51:00.4179037Z PASS quiz: solo 390px, five questions/results, level 10, unchanged Notes, offline reload; independent host and two phone-size clients, PIN join, five live rounds, reveal/scoreboard, session reconnect; static traversal and cross-origin API rejection",
+        "2026-12-07T19:51:08.3982922Z PASS: 84 byte-equivalent catalog records retained; 116 incoming editions; 85 exact gzip/source hashes; 2,431,331 rows; 232 intact source/display archives; all notices and distribution paths",
+        "2026-12-07T19:52:23.8775198Z PASS: 390/1280px 2.0 UI; all 116 incoming edition loads; forced JS gzip fallback; attributed copy/Notes; intentional empty slots; Finnish NT saved/reopened offline; corrupt manifest rejected; no page errors",
+        "2026-12-07T19:52:26.6070543Z PASS Hebrew: 23,213 WLC rows audited; 10 formatting rows fixed without source mutation; Shema large letters retained; Hebrew/Modern Greek fixtures; Salkinson 27 books/7,957 rows and exact raw/hash verification; main catalog 200 (84 retained + 116 incoming). Affected references: [[\"DEU\",6,4],[\"ISA\",44,14],[\"JDG\",18,30],[\"JER\",39,13],[\"JOB\",38,13],[\"JOB\",38,15],[\"LEV\",11,42],[\"NUM\",27,5],[\"PRO\",16,28],[\"PSA\",80,14]]",
+        "2026-12-07T19:52:35.1155863Z PASS Hebrew browsers: mobile/desktop Shema/copy/Notes/large letters; separate Hebrew sources/Latin/Modern Greek, source-key preservation, 27-book export, checksummed offline Salkinson, private converter and ABP external-only status; no outside requests",
+        "2026-12-07T19:52:38.8259043Z PASS KR33/38: 31,087 rows audited; only MAT 6:13 adapted; original MAT blob pinned; brackets and other editions preserved; Notes single/range clean",
+        "2026-12-07T19:52:51.0890970Z PASS KR33/38: mobile/desktop display forms, attributed clipboard, Notes paths, drawn PNG, search and offline",
+        "2026-12-07T19:53:03.5364993Z PASS: verse-specific clipboard/Notes/bookmarks/highlights, selection, keyboard, source mode, empty slot preservation, storage failure and mobile/offline behavior",
+        "2026-12-07T19:53:03.6192089Z PASS: bounded image text, explicit paragraphs, Unicode grapheme wrapping and exact text retained across wrap lines",
+        "2026-12-07T19:53:11.3916169Z PASS: downloaded PNG signature/dimensions, Unicode/RTL canvas, offline PNG/Compare, 320/390/1280px, preserved empty slots and no external requests",
+        "2026-12-07T19:53:11.4596480Z PASS: 14 distinct editorial resources, all historic selections attributed, bounded text, explicit care/diagnosis limits and offline assets",
+        "2026-12-07T19:53:17.5569563Z PASS: 14 resources, selected Text 3 context, attributed clipboard, empty slots, source links, Scripture navigation, mobile widths and offline library"
+      ]
+    }
+  },
+  "benchmark": {
+    "java": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)\n",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "",
+    "baseline_version": "0.1.1",
+    "baseline_commit": "684cd7abea03d2394458a0aebbfb04a5f4f1a4d3",
+    "baseline_canonical_source_sha256": {
+      "DecimalParserRE.java": "cd6e50f7c0f447a841f1f54c04c384830ef518928fb101f1e985d4be8552d2b1",
+      "DoubleParserRE.java": "c47b99257c2848b6dced24ebc3dfdbe40e568d0821f128c24394f6e4ab2c3b6e",
+      "FloatParserRE.java": "3cdd9c184854db9291f4c521d5e523ebba0ceab66c3d8ac82d87407620579066",
+      "Inputs.java": "ac0a720db93b8199e70b22290c5caaff24df4cfd1d7da488431711edade6462f",
+      "IntegerParserRE.java": "41bbec4744c0af072e9a70881210f718e5a138a9966607ccc850deea6c29f6a0",
+      "Numbers.java": "144a228db64edf4fc28da0c82f0f8d0f9101646a0601b3442ed296c6fcb5c8c6"
+    },
+    "previous_version": "0.1.2",
+    "previous_commit": "bd2c327a82dcd45501557d2a56457f88f75f8a02",
+    "previous_canonical_source_sha256": {
+      "DecimalParserRE.java": "cd6e50f7c0f447a841f1f54c04c384830ef518928fb101f1e985d4be8552d2b1",
+      "DoubleParserRE.java": "c47b99257c2848b6dced24ebc3dfdbe40e568d0821f128c24394f6e4ab2c3b6e",
+      "FloatParserRE.java": "3cdd9c184854db9291f4c521d5e523ebba0ceab66c3d8ac82d87407620579066",
+      "Inputs.java": "ac0a720db93b8199e70b22290c5caaff24df4cfd1d7da488431711edade6462f",
+      "IntegerParserRE.java": "41bbec4744c0af072e9a70881210f718e5a138a9966607ccc850deea6c29f6a0",
+      "Numbers.java": "60cb5d45de17741e2d03c59b083ec6c222a5c42a545d33b931149ab00c4c69c9",
+      "DoubleFast.java": "f7124899844c411a1b866619a24c67bec990f38294a8311b292da8c42d61506b"
+    },
+    "workloads": [
+      "short",
+      "mixed",
+      "hard",
+      "long",
+      "thousand"
+    ],
+    "expected_combinations": 40,
+    "logical_cpu_count": 5,
+    "candidate_class_sha256": {
+      "build/classes/org/kimble365/reader/re/numbers/CachedPowers.class": "4e47d65785d82abd593e705b21992068c5f30aab3e181cc8b64c3bd9f2a9b661",
+      "build/classes/org/kimble365/reader/re/numbers/DecimalBinary.class": "0a02920ae0773f9eab098cbf533e2b831cc6b0a52909d184f0b10bb9d2ff03b6",
+      "build/classes/org/kimble365/reader/re/numbers/DecimalParserRE.class": "3760d0d04e470a835de0ea20e9800cb7dce159d549ffb76cc022e9cda8fa3e5a",
+      "build/classes/org/kimble365/reader/re/numbers/DoubleFast.class": "1f44052b00e70de8376e7105751c995bc86172808d9b37d7f5cc167b24721486",
+      "build/classes/org/kimble365/reader/re/numbers/DoubleParserRE.class": "04057f59715e7bc3cec304c67ea6d9f94b87167d36d902626d4e71fc06fb93b9",
+      "build/classes/org/kimble365/reader/re/numbers/FloatParserRE.class": "c2c02d31f843445e8830806fa87474e95e4e7d05d0eb4f2967e971189a9224c0",
+      "build/classes/org/kimble365/reader/re/numbers/Inputs.class": "e5c72167d5a78b12d904dc3557869e0724dbf18452373d34ccdda648a2f3577e",
+      "build/classes/org/kimble365/reader/re/numbers/IntegerParserRE.class": "26b6456bb55489e70ed4ee9f6738258b2337369240afe2cd7d8abda0aa565e53",
+      "build/classes/org/kimble365/reader/re/numbers/Numbers.class": "b61386296e42bcbfd7906c8310f8cbccd8cf2106a7339beb3174b9a80b358ca5"
+    },
+    "benchmark_source_sha256": "9ff0ac3eb41f7fa0d8ad0e26d438292589c426f46521f0188e636579e8fa9800",
+    "runner_sha256": "9881e07faf90dafc918ec62b483c5a9114513963a3ff3509e9b50219e154c199",
+    "dependencies": [
+      {
+        "name": "jmh-core-1.37.jar",
+        "sha256": "dc0eaf2bbf0036a70b60798c785d6e03a9daf06b68b8edb0f1ba9eb3421baeb3"
+      },
+      {
+        "name": "jmh-generator-annprocess-1.37.jar",
+        "sha256": "6a5604b5b804e0daca1145df1077609321687734a8b49387e49f10557c186c77"
+      },
+      {
+        "name": "jopt-simple-5.0.4.jar",
+        "sha256": "df26cc58f235f477db07f753ba5a3ab243ebe5789d9f89ecf68dd62ea9a66c28"
+      },
+      {
+        "name": "commons-math3-3.6.1.jar",
+        "sha256": "1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308"
+      },
+      {
+        "name": "jackson-core-2.15.3.jar",
+        "sha256": "51fab7aad51ed588482edc507fd542747936c5094d1ab76ed21ddb63b96b610d"
+      }
+    ],
+    "compile_command": [
+      "java",
+      "com.sun.tools.javac.Main",
+      "-source",
+      "8",
+      "-target",
+      "8",
+      "-cp",
+      "/workspace/parser-table/benchmark/deps/jmh-core-1.37.jar:/workspace/parser-table/benchmark/deps/jmh-generator-annprocess-1.37.jar:/workspace/parser-table/benchmark/deps/jopt-simple-5.0.4.jar:/workspace/parser-table/benchmark/deps/commons-math3-3.6.1.jar:/tmp/jackson-core-2.15.3.jar:/workspace/parser-table/build/classes:/workspace/parser-table/benchmark/long-classes",
+      "-processorpath",
+      "/workspace/parser-table/benchmark/deps/jmh-core-1.37.jar:/workspace/parser-table/benchmark/deps/jmh-generator-annprocess-1.37.jar:/workspace/parser-table/benchmark/deps/jopt-simple-5.0.4.jar:/workspace/parser-table/benchmark/deps/commons-math3-3.6.1.jar:/tmp/jackson-core-2.15.3.jar",
+      "-d",
+      "/workspace/parser-table/benchmark/long-classes",
+      "/workspace/parser-table/benchmark/double-baseline-src/DecimalParserRE.java",
+      "/workspace/parser-table/benchmark/double-baseline-src/DoubleParserRE.java",
+      "/workspace/parser-table/benchmark/double-baseline-src/FloatParserRE.java",
+      "/workspace/parser-table/benchmark/double-baseline-src/Inputs.java",
+      "/workspace/parser-table/benchmark/double-baseline-src/IntegerParserRE.java",
+      "/workspace/parser-table/benchmark/double-baseline-src/Numbers.java",
+      "/workspace/parser-table/benchmark/previous-baseline-src/DecimalParserRE.java",
+      "/workspace/parser-table/benchmark/previous-baseline-src/DoubleFast.java",
+      "/workspace/parser-table/benchmark/previous-baseline-src/DoubleParserRE.java",
+      "/workspace/parser-table/benchmark/previous-baseline-src/FloatParserRE.java",
+      "/workspace/parser-table/benchmark/previous-baseline-src/Inputs.java",
+      "/workspace/parser-table/benchmark/previous-baseline-src/IntegerParserRE.java",
+      "/workspace/parser-table/benchmark/previous-baseline-src/Numbers.java",
+      "/workspace/parser-table/benchmark/LongNumberBenchmark.java"
+    ],
+    "command": [
+      "java",
+      "-cp",
+      "/workspace/parser-table/benchmark/deps/jmh-core-1.37.jar:/workspace/parser-table/benchmark/deps/jmh-generator-annprocess-1.37.jar:/workspace/parser-table/benchmark/deps/jopt-simple-5.0.4.jar:/workspace/parser-table/benchmark/deps/commons-math3-3.6.1.jar:/tmp/jackson-core-2.15.3.jar:/workspace/parser-table/build/classes:/workspace/parser-table/benchmark/long-classes",
+      "org.openjdk.jmh.Main",
+      "benchmark.LongNumberBenchmark",
+      "-p",
+      "workload=short,mixed,hard,long,thousand",
+      "-t",
+      "1",
+      "-foe",
+      "true",
+      "-bm",
+      "avgt",
+      "-tu",
+      "ns",
+      "-f",
+      "2",
+      "-wi",
+      "3",
+      "-i",
+      "5",
+      "-w",
+      "1s",
+      "-r",
+      "1s",
+      "-prof",
+      "gc",
+      "-rf",
+      "json",
+      "-rff",
+      "/workspace/parser-table/benchmark/long-results.json",
+      "-jvmArgs",
+      "-Xms256m -Xmx256m"
+    ],
+    "pilot": false,
+    "method": "JMH 1.37 average time; rotating 8-value fixtures; same host/run; GC profiler; fixed 256MiB heap; no performance gate",
+    "validated_combinations": 40,
+    "results_sha256": "5bf5b3d382faf7d0076c8db8753545dadca44ea2ac336be7150f6ff61595ffe0",
+    "log_sha256": "ee6e97bd08b6cbc5bb3a5f45a3375998243347e832c0c59a021f6420111bbba1"
+  },
+  "measurements": {
+    "characters/short": {
+      "baseline": {
+        "ns_per_op": 25.57279624743801,
+        "jmh_error_ns": 1.6192548084341254,
+        "bytes_per_op": 106.00017665214796
+      },
+      "previous": {
+        "ns_per_op": 17.866135358397354,
+        "jmh_error_ns": 0.36444612162272866,
+        "bytes_per_op": 0.00012285008109219487
+      },
+      "optimized": {
+        "ns_per_op": 17.20378236387264,
+        "jmh_error_ns": 0.8741679864182641,
+        "bytes_per_op": 0.00011785311572843539
+      },
+      "original": {
+        "ns_per_op": 12.233180462334394,
+        "jmh_error_ns": 0.7427655421535446,
+        "bytes_per_op": 8.383611793162775e-05
+      },
+      "speed_vs_previous": 1.0385004285985175,
+      "speed_vs_original": 0.7110750533570838
+    },
+    "characters/mixed": {
+      "baseline": {
+        "ns_per_op": 113.34772154129128,
+        "jmh_error_ns": 5.640218969939624,
+        "bytes_per_op": 290.00078649460295
+      },
+      "previous": {
+        "ns_per_op": 104.55583235449001,
+        "jmh_error_ns": 14.515615841383912,
+        "bytes_per_op": 236.0007221679353
+      },
+      "optimized": {
+        "ns_per_op": 40.786780122202266,
+        "jmh_error_ns": 3.423496067642201,
+        "bytes_per_op": 0.000280305606200003
+      },
+      "original": {
+        "ns_per_op": 29.711102241599292,
+        "jmh_error_ns": 0.9258264571827889,
+        "bytes_per_op": 0.00020434849690399823
+      },
+      "speed_vs_previous": 2.563473557883896,
+      "speed_vs_original": 0.7284493199164321
+    },
+    "characters/hard": {
+      "baseline": {
+        "ns_per_op": 248.25895651428937,
+        "jmh_error_ns": 15.366265873931969,
+        "bytes_per_op": 479.0016966045576
+      },
+      "previous": {
+        "ns_per_op": 259.4078545607501,
+        "jmh_error_ns": 17.23259822201127,
+        "bytes_per_op": 479.0018174211781
+      },
+      "optimized": {
+        "ns_per_op": 127.43760872869034,
+        "jmh_error_ns": 12.035353912417511,
+        "bytes_per_op": 126.0008771921462
+      },
+      "original": {
+        "ns_per_op": 140.17075406387346,
+        "jmh_error_ns": 5.874496889642845,
+        "bytes_per_op": 180.00096841592386
+      },
+      "speed_vs_previous": 2.035567499646193,
+      "speed_vs_original": 1.0999167001186556
+    },
+    "characters/long": {
+      "baseline": {
+        "ns_per_op": 331.4752646789476,
+        "jmh_error_ns": 27.336286263987954,
+        "bytes_per_op": 738.0022824832388
+      },
+      "previous": {
+        "ns_per_op": 323.1224462956689,
+        "jmh_error_ns": 23.135692721121682,
+        "bytes_per_op": 738.0022295490201
+      },
+      "optimized": {
+        "ns_per_op": 122.94622760816416,
+        "jmh_error_ns": 4.127626208158475,
+        "bytes_per_op": 0.0008430647729043424
+      },
+      "original": {
+        "ns_per_op": 114.35151824867962,
+        "jmh_error_ns": 4.581313943189243,
+        "bytes_per_op": 0.0007853449133962485
+      },
+      "speed_vs_previous": 2.6281607218195946,
+      "speed_vs_original": 0.9300937529626666
+    },
+    "characters/thousand": {
+      "baseline": {
+        "ns_per_op": 14405.326514781322,
+        "jmh_error_ns": 1493.7906959739335,
+        "bytes_per_op": 7420.106468964672
+      },
+      "previous": {
+        "ns_per_op": 14446.417512311604,
+        "jmh_error_ns": 852.9995604472326,
+        "bytes_per_op": 7420.104468824601
+      },
+      "optimized": {
+        "ns_per_op": 3307.728263410776,
+        "jmh_error_ns": 221.75340427562693,
+        "bytes_per_op": 1431.0242288506954
+      },
+      "original": {
+        "ns_per_op": 8341.888922588088,
+        "jmh_error_ns": 442.7890760793263,
+        "bytes_per_op": 3739.0499518682896
+      },
+      "speed_vs_previous": 4.367474097589603,
+      "speed_vs_original": 2.5219390041388463
+    },
+    "strings/short": {
+      "baseline": {
+        "ns_per_op": 21.61458043518877,
+        "jmh_error_ns": 1.7473615691683548,
+        "bytes_per_op": 57.00014931507282
+      },
+      "previous": {
+        "ns_per_op": 18.583310917128596,
+        "jmh_error_ns": 0.9850523702265849,
+        "bytes_per_op": 0.0001276017699542161
+      },
+      "optimized": {
+        "ns_per_op": 19.07274533099765,
+        "jmh_error_ns": 0.944419744334495,
+        "bytes_per_op": 0.0001308131207929712
+      },
+      "original": {
+        "ns_per_op": 14.070560279474407,
+        "jmh_error_ns": 0.810748529125732,
+        "bytes_per_op": 9.644407420485946e-05
+      },
+      "speed_vs_previous": 0.9743385440650955,
+      "speed_vs_original": 0.737731251337293
+    },
+    "strings/mixed": {
+      "baseline": {
+        "ns_per_op": 105.06944204609927,
+        "jmh_error_ns": 2.549276995485018,
+        "bytes_per_op": 232.0007293105363
+      },
+      "previous": {
+        "ns_per_op": 99.67969070166296,
+        "jmh_error_ns": 3.7793006971126335,
+        "bytes_per_op": 203.00068487279108
+      },
+      "optimized": {
+        "ns_per_op": 58.696645361905226,
+        "jmh_error_ns": 14.519680197279849,
+        "bytes_per_op": 0.0004029786698411736
+      },
+      "original": {
+        "ns_per_op": 39.9976145836024,
+        "jmh_error_ns": 0.7552240923163629,
+        "bytes_per_op": 0.00027493989114232446
+      },
+      "speed_vs_previous": 1.6982178468133748,
+      "speed_vs_original": 0.6814293106018167
+    },
+    "strings/hard": {
+      "baseline": {
+        "ns_per_op": 241.07956817992545,
+        "jmh_error_ns": 16.991577750908764,
+        "bytes_per_op": 415.0016609183787
+      },
+      "previous": {
+        "ns_per_op": 261.4816920963673,
+        "jmh_error_ns": 20.868514625881932,
+        "bytes_per_op": 415.00181471722226
+      },
+      "optimized": {
+        "ns_per_op": 126.26716819706635,
+        "jmh_error_ns": 9.06640350268155,
+        "bytes_per_op": 100.00088117707323
+      },
+      "original": {
+        "ns_per_op": 144.6379878901834,
+        "jmh_error_ns": 4.393056949623857,
+        "bytes_per_op": 153.00099968491662
+      },
+      "speed_vs_previous": 2.070860508158941,
+      "speed_vs_original": 1.1454916583259833
+    },
+    "strings/long": {
+      "baseline": {
+        "ns_per_op": 323.90493168889634,
+        "jmh_error_ns": 10.233527229608102,
+        "bytes_per_op": 638.0022244431495
+      },
+      "previous": {
+        "ns_per_op": 314.8356104115022,
+        "jmh_error_ns": 26.12023868490038,
+        "bytes_per_op": 638.0021757936502
+      },
+      "optimized": {
+        "ns_per_op": 161.00216877831264,
+        "jmh_error_ns": 12.670496074894423,
+        "bytes_per_op": 0.0011054809076865354
+      },
+      "original": {
+        "ns_per_op": 97.45884421033786,
+        "jmh_error_ns": 4.302897923661938,
+        "bytes_per_op": 0.0006686692708001514
+      },
+      "speed_vs_previous": 1.9554743442307674,
+      "speed_vs_original": 0.6053262819368045
+    },
+    "strings/thousand": {
+      "baseline": {
+        "ns_per_op": 14393.556976001573,
+        "jmh_error_ns": 738.4754534629859,
+        "bytes_per_op": 6372.107899105441
+      },
+      "previous": {
+        "ns_per_op": 14458.736760170685,
+        "jmh_error_ns": 1100.041997534142,
+        "bytes_per_op": 6372.093407407502
+      },
+      "optimized": {
+        "ns_per_op": 4340.7542485948,
+        "jmh_error_ns": 156.4868413554452,
+        "bytes_per_op": 1169.0309947447568
+      },
+      "original": {
+        "ns_per_op": 8902.09482515264,
+        "jmh_error_ns": 583.405325337612,
+        "bytes_per_op": 3084.0593319577024
+      },
+      "speed_vs_previous": 3.330927284089235,
+      "speed_vs_original": 2.0508175112734035
+    }
+  },
+  "offline_source_zip_rebuild": {
+    "same_local_jar_bytes": true,
+    "checks": 92320,
+    "network_used": false,
+    "stdout": "{\"entries\": 651, \"q_range\": [-342, 308], \"width_bits\": 64, \"exact_exponents\": [0, 27], \"arithmetic\": \"Python exact integers; floor, remainder and enclosure asserted for every entry\", \"java_source_sha256\": \"573b4aff0773fb5f3f14659a21b82417e98f10681254dffd710ede78431e3d84\"}\nwarning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\n4 warnings\nwarning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\n4 warnings\n{\"independent_checks\":1021,\"failures\":0}\n{\"checks\":91299,\"failures\":0,\"multiply_cases\":50361,\"converter_cases\":27219,\"converter_hits\":27207,\"converter_fallbacks\":12,\"rounded_cases\":10472,\"table_entries\":651,\"seed\":6146942115601335620,\"elapsed_seconds\":0.357281491}\n{\"jar\": \"/tmp/re-final-offline-t50xxri5/build/ReaderNumberParserRE-0.1.3.jar\", \"sha256\": \"a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28\", \"bytes\": 39516}\n",
+    "stderr": ""
+  },
+  "downloads": {
+    "ReaderNumberParserRE-0.1.3.jar": {
+      "bytes": 39516,
+      "sha256": "a3c613c7294a390a5b46261f4c645884d490b67eb7eb5351ca519e9e310a0a28"
+    },
+    "ReaderNumberParserRE-0.1.3-source-and-benchmarks.zip": {
+      "bytes": 330610,
+      "sha256": "d549f551e95662c7519b35c5e6aa617d146d586b4597dc7cc97ca27c963d8e2c"
+    }
+  },
+  "rights": {
+    "original_notice_files": 7,
+    "hashes_unchanged": true,
+    "apk_mit_apache_discrepancy": "unresolved; original bytes retained"
+  },
+  "browser_evidence": {
+    "run_id": 47903900556,
+    "job_id": 146923580349,
+    "source_commit": "909580ec063a02b37fa7b617f0eeaddbbe20fb1a",
+    "conclusion": "success",
+    "new_browser_run_claimed": true,
+    "pass_lines": [
+      "2026-12-07T19:50:07.0944336Z PASS: 84 real editions, exact-code priority, native names, multiword edition search, Latin accent folding only, bounded transposition suggestions, filters, query bound and unchanged metadata",
+      "2026-12-07T19:50:19.9879846Z PASS: 84-edition browser search, explicit suggestions/focus, combined filters, native names, exact slot/reference preservation, plain-text rendering, 320/390/1280px and offline reload",
+      "2026-12-07T19:50:20.0860586Z PASS: unique control IDs, local script/style links, 151 PWA assets, menu boot order, single-text defaults, responsive CSS and unchanged note/text stores",
+      "2026-12-07T19:50:20.0862241Z PASS: selection-copy handler loads synchronously before asynchronous reader boot, including fast offline reloads",
+      "2026-12-07T19:50:20.1311835Z PASS: six font choices, strict whitelist, unavailable/quota storage, preserved note/theme stores and offline inclusion",
+      "2026-12-07T19:50:27.2280801Z PASS: 320/390/1280px real font settings, exact text preservation, script fallback, persistence, corrupt values, cross-tab updates, failed storage and offline settings",
+      "2026-12-07T19:50:27.3133063Z PASS: unique control IDs, local script/style links, 164 PWA assets, menu boot order, single-text defaults, responsive CSS and unchanged note/text stores",
+      "2026-12-07T19:50:27.3135003Z PASS: selection-copy handler loads synchronously before asynchronous reader boot, including fast offline reloads",
+      "2026-12-07T19:50:34.3233713Z PASS: 4-column shared verse tops over unequal text heights, mobile grouped verses, explicit independent mode, original/native Finnish verse quotation, absent/broken native gzip fallback, Japanese ruby and Latin, copy excludes kana, persistent manual tracker, 11 external-only PRS choices, complete source/aid saving and offline Revelation; no page errors",
+      "2026-12-07T19:50:49.3560156Z PASS: four texts inside viewport in both layouts at seven desktop/tablet sizes; phone retains stacked texts",
+      "2026-12-07T19:51:00.4179037Z PASS quiz: solo 390px, five questions/results, level 10, unchanged Notes, offline reload; independent host and two phone-size clients, PIN join, five live rounds, reveal/scoreboard, session reconnect; static traversal and cross-origin API rejection",
+      "2026-12-07T19:51:08.3982922Z PASS: 84 byte-equivalent catalog records retained; 116 incoming editions; 85 exact gzip/source hashes; 2,431,331 rows; 232 intact source/display archives; all notices and distribution paths",
+      "2026-12-07T19:52:23.8775198Z PASS: 390/1280px 2.0 UI; all 116 incoming edition loads; forced JS gzip fallback; attributed copy/Notes; intentional empty slots; Finnish NT saved/reopened offline; corrupt manifest rejected; no page errors",
+      "2026-12-07T19:52:26.6070543Z PASS Hebrew: 23,213 WLC rows audited; 10 formatting rows fixed without source mutation; Shema large letters retained; Hebrew/Modern Greek fixtures; Salkinson 27 books/7,957 rows and exact raw/hash verification; main catalog 200 (84 retained + 116 incoming). Affected references: [[\"DEU\",6,4],[\"ISA\",44,14],[\"JDG\",18,30],[\"JER\",39,13],[\"JOB\",38,13],[\"JOB\",38,15],[\"LEV\",11,42],[\"NUM\",27,5],[\"PRO\",16,28],[\"PSA\",80,14]]",
+      "2026-12-07T19:52:35.1155863Z PASS Hebrew browsers: mobile/desktop Shema/copy/Notes/large letters; separate Hebrew sources/Latin/Modern Greek, source-key preservation, 27-book export, checksummed offline Salkinson, private converter and ABP external-only status; no outside requests",
+      "2026-12-07T19:52:38.8259043Z PASS KR33/38: 31,087 rows audited; only MAT 6:13 adapted; original MAT blob pinned; brackets and other editions preserved; Notes single/range clean",
+      "2026-12-07T19:52:51.0890970Z PASS KR33/38: mobile/desktop display forms, attributed clipboard, Notes paths, drawn PNG, search and offline",
+      "2026-12-07T19:53:03.5364993Z PASS: verse-specific clipboard/Notes/bookmarks/highlights, selection, keyboard, source mode, empty slot preservation, storage failure and mobile/offline behavior",
+      "2026-12-07T19:53:03.6192089Z PASS: bounded image text, explicit paragraphs, Unicode grapheme wrapping and exact text retained across wrap lines",
+      "2026-12-07T19:53:11.3916169Z PASS: downloaded PNG signature/dimensions, Unicode/RTL canvas, offline PNG/Compare, 320/390/1280px, preserved empty slots and no external requests",
+      "2026-12-07T19:53:11.4596480Z PASS: 14 distinct editorial resources, all historic selections attributed, bounded text, explicit care/diagnosis limits and offline assets",
+      "2026-12-07T19:53:17.5569563Z PASS: 14 resources, selected Text 3 context, attributed clipboard, empty slots, source links, Scripture navigation, mobile widths and offline library"
+    ]
+  },
+  "limits": [
+    "Not an exhaustive scanner proof or formal independent-team clean room",
+    "Bounded shared-host fixture benchmark; no universal/device/application speed claim",
+    "JDK fallback deliberately retained for ambiguous intervals and unsupported syntax",
+    "Local runtime matrix uses JDK21-compiled Java8 bytecode; separate CI compiler identities are recorded in github_ci",
+    "No APK/D8 integration or dependency replacement"
+  ],
+  "merged": false,
+  "deployed": false,
+  "signed_or_published": false,
+  "project_release_ready": false,
+  "next_project_milestone": "2.0-native-android-notice-provenance-and-distribution-remediation"
+}

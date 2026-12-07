@@ -1,0 +1,10 @@
+{
+  "run_id": "f2c4ee3af8b6",
+  "examiner_commit": "798fe90cdc0a8c680ba7051458c21bad8be31ada",
+  "fingerprint": {
+    "path": "/workspace/parser-table/build/ReaderNumberParserRE-0.1.3.jar",
+    "size": 39516,
+    "type": "ZIP container (apk/jar/docx/xlsx...)",
+    "confidence": "CONFIRMED"
+  }
+}

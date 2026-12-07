@@ -1,0 +1,10 @@
+{
+  "spec_path": "/workspace/parser-table/spec/cached-examiner-SPEC.md",
+  "rows": 15,
+  "confidence": {
+    "CONFIRMED": 11,
+    "GAP": 2,
+    "INFERRED": 2
+  },
+  "gaps": 2
+}

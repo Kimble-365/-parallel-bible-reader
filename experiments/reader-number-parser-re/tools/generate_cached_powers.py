@@ -19,9 +19,9 @@ def generate():
         shift = e - 63
         numerator, denominator = (a, b << shift) if shift >= 0 else (a << -shift, b)
         t, remainder = divmod(numerator, denominator)
-        assert 1 << 63 <= t < 1 << 64
-        assert t * denominator <= numerator < (t + 1) * denominator
-        assert (remainder == 0) == (0 <= q <= 27)
+        if not 1 << 63 <= t < 1 << 64: raise ValueError('Cached mantissa is not normalized at q='+str(q))
+        if not t * denominator <= numerator < (t + 1) * denominator: raise ValueError('Cached interval does not enclose the exact power at q='+str(q))
+        if (remainder == 0) != (0 <= q <= 27): raise ValueError('Cached exact flag mismatch at q='+str(q))
         powers.append(t); shifts.append(shift); exact.append(remainder == 0)
     lines = [
         'package org.kimble365.reader.re.numbers;', '',

@@ -1,0 +1,117 @@
+{
+  "rows": [
+    {
+      "id": 1,
+      "run_id": "a3ec41fe68ac",
+      "ts": 1796670500.700397,
+      "phase": "algorithm-review",
+      "subject": "FastDoubleParser0.9.0",
+      "predicate": "source_identity",
+      "object": "{\"sha256\": \"6ef08b4bf069d4f3ed7e05c9d34b2201741217d420b498a96e2f94b41e314583\", \"pom_commit\": \"80e6c424ef876f31f07d3ce12c68ecd5294fe004\"}",
+      "confidence": "CONFIRMED",
+      "source_tool": "Examiner0.1.0 + source/test evidence",
+      "source_ref": "Maven Central0.9.0 sources; Jackson pom.xml"
+    },
+    {
+      "id": 2,
+      "run_id": "a3ec41fe68ac",
+      "ts": 1796670500.7018073,
+      "phase": "algorithm-review",
+      "subject": "original algorithm",
+      "predicate": "observed_paths",
+      "object": "[\"exact-operand Clinger shortcut\", \"cached power mantissas and full multiplication\", \"ambiguity/range fallback\", \"truncated interval agreement\"]",
+      "confidence": "CONFIRMED",
+      "source_tool": "Examiner0.1.0 + source/test evidence",
+      "source_ref": "spec/algorithm-study.md"
+    },
+    {
+      "id": 3,
+      "run_id": "a3ec41fe68ac",
+      "ts": 1796670500.7033496,
+      "phase": "algorithm-review",
+      "subject": "RE0.1.2",
+      "predicate": "correctly_rounded_subset",
+      "object": "{\"max_significand\": 9007199254740992, \"exponent_range\": [-22, 22], \"one_strict_operation\": true}",
+      "confidence": "INFERRED",
+      "source_tool": "Examiner0.1.0 + source/test evidence",
+      "source_ref": "spec/algorithm-study.md mathematical argument + independent review"
+    },
+    {
+      "id": 4,
+      "run_id": "a3ec41fe68ac",
+      "ts": 1796670500.7047226,
+      "phase": "algorithm-review",
+      "subject": "RE0.1.2",
+      "predicate": "local_verification",
+      "object": "{\"independent\": 1021, \"compatibility\": 474093, \"additional_double_assertions\": 185427, \"additional_double_cases\": 20572, \"failures\": 0}",
+      "confidence": "CONFIRMED",
+      "source_tool": "Examiner0.1.0 + source/test evidence",
+      "source_ref": "benchmark/algorithm-validation.log"
+    },
+    {
+      "id": 5,
+      "run_id": "a3ec41fe68ac",
+      "ts": 1796670500.7064068,
+      "phase": "algorithm-review",
+      "subject": "original notices",
+      "predicate": "preserved",
+      "object": "{\"files\": 7, \"manifest\": \"notices/provenance.json\", \"apk_mit_apache_discrepancy\": \"unresolved\"}",
+      "confidence": "CONFIRMED",
+      "source_tool": "Examiner0.1.0 + source/test evidence",
+      "source_ref": "build.py original-notice hash verification"
+    },
+    {
+      "id": 6,
+      "run_id": "a3ec41fe68ac",
+      "ts": 1796670500.7106967,
+      "phase": "algorithm-review",
+      "subject": "RE0.1.2",
+      "predicate": "android_apk_integration",
+      "object": "\"Not replaced or verified in APK\"",
+      "confidence": "GAP",
+      "source_tool": "Examiner0.1.0 + source/test evidence",
+      "source_ref": null
+    },
+    {
+      "id": 7,
+      "run_id": "a3ec41fe68ac",
+      "ts": 1796670500.7132266,
+      "phase": "algorithm-review",
+      "subject": "RE0.1.2",
+      "predicate": "exhaustive_scanner_proof_and_universal_speedup",
+      "object": "\"Not established\"",
+      "confidence": "GAP",
+      "source_tool": "Examiner0.1.0 + source/test evidence",
+      "source_ref": null
+    },
+    {
+      "id": 8,
+      "run_id": "a3ec41fe68ac",
+      "ts": 1796671237.066474,
+      "phase": "verification",
+      "subject": "RE0.1.2",
+      "predicate": "measured_double_results",
+      "object": "{\"characters/short\": {\"baseline\": {\"ns_per_op\": 25.102583605024137, \"jmh_error_ns\": 0.527044295877356, \"bytes_per_op\": 106.0001734165484}, \"optimized\": {\"ns_per_op\": 19.09341784343956, \"jmh_error_ns\": 1.36061872238335, \"bytes_per_op\": 0.00013060424498895088}, \"original\": {\"ns_per_op\": 12.905199859921515, \"jmh_error_ns\": 0.9361181736578958, \"bytes_per_op\": 8.856342416184164e-05}, \"re_speed_ratio\": 1.314724467398031}, \"characters/mixed\": {\"baseline\": {\"ns_per_op\": 111.8935821461658, \"jmh_error_ns\": 5.23990214646004, \"bytes_per_op\": 290.0007736713948}, \"optimized\": {\"ns_per_op\": 100.0059298110408, \"jmh_error_ns\": 5.425149928844785, \"bytes_per_op\": 236.00068735796572}, \"original\": {\"ns_per_op\": 29.40971168027652, \"jmh_error_ns\": 1.0550069164729425, \"bytes_per_op\": 0.00020204367096045826}, \"re_speed_ratio\": 1.1188694746160202}, \"characters/hard\": {\"baseline\": {\"ns_per_op\": 250.89775112843205, \"jmh_error_ns\": 19.080470403454004, \"bytes_per_op\": 479.001754599343}, \"optimized\": {\"ns_per_op\": 253.50343704041498, \"jmh_error_ns\": 16.113361879637278, \"bytes_per_op\": 479.00176616865986}, \"original\": {\"ns_per_op\": 141.07573751095424, \"jmh_error_ns\": 6.5098704550964515, \"bytes_per_op\": 180.00098406813788}, \"re_speed_ratio\": 0.9897212994726872}, \"strings/short\": {\"baseline\": {\"ns_per_op\": 21.504442271893687, \"jmh_error_ns\": 1.466315318220984, \"bytes_per_op\": 57.00014831710704}, \"optimized\": {\"ns_per_op\": 18.467855249165133, \"jmh_error_ns\": 0.7901467590820989, \"bytes_per_op\": 0.00012660510554883298}, \"original\": {\"ns_per_op\": 14.044928976973702, \"jmh_error_ns\": 0.4881610546035887, \"bytes_per_op\": 9.623906858375552e-05}, \"re_speed_ratio\": 1.1644255373328112}, \"strings/mixed\": {\"baseline\": {\"ns_per_op\": 102.84893059909295, \"jmh_error_ns\": 3.234580968834398, \"bytes_per_op\": 232.00070812630247}, \"optimized\": {\"ns_per_op\": 96.8223862732678, \"jmh_error_ns\": 5.767004368352832, \"bytes_per_op\": 203.00067434430167}, \"original\": {\"ns_per_op\": 42.48809002859848, \"jmh_error_ns\": 2.4868821667616547, \"bytes_per_op\": 0.00029167337113262994}, \"re_speed_ratio\": 1.062243294735745}, \"strings/hard\": {\"baseline\": {\"ns_per_op\": 232.5215287956794, \"jmh_error_ns\": 12.56596892536645, \"bytes_per_op\": 415.0015783105726}, \"optimized\": {\"ns_per_op\": 252.0751285154306, \"jmh_error_ns\": 17.73598885651432, \"bytes_per_op\": 415.001718736373}, \"original\": {\"ns_per_op\": 144.46651891628488, \"jmh_error_ns\": 5.917386194227655, \"bytes_per_op\": 153.00100121279712}, \"re_speed_ratio\": 0.922429476343382}}",
+      "confidence": "CONFIRMED",
+      "source_tool": "JMH1.37",
+      "source_ref": "benchmark/double-results.json"
+    },
+    {
+      "id": 9,
+      "run_id": "a3ec41fe68ac",
+      "ts": 1796671237.0715935,
+      "phase": "verification",
+      "subject": "RE0.1.2",
+      "predicate": "actual_ci_checks",
+      "object": "{\"run\": 47898733442, \"project_run\": 47898733373, \"source_commit\": \"bd2c327a82dcd45501557d2a56457f88f75f8a02\", \"java\": [8, 17, 21], \"conclusion\": \"success\"}",
+      "confidence": "CONFIRMED",
+      "source_tool": "GitHub actual job logs",
+      "source_ref": "spec/algorithm-ci.json"
+    }
+  ],
+  "confidence": {
+    "CONFIRMED": 6,
+    "GAP": 2,
+    "INFERRED": 1
+  }
+}

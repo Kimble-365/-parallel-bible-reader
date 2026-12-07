@@ -1,0 +1,110 @@
+{
+  "characters/short": {
+    "baseline": {
+      "ns_per_op": 25.102583605024137,
+      "jmh_error_ns": 0.527044295877356,
+      "bytes_per_op": 106.0001734165484
+    },
+    "optimized": {
+      "ns_per_op": 19.09341784343956,
+      "jmh_error_ns": 1.36061872238335,
+      "bytes_per_op": 0.00013060424498895088
+    },
+    "original": {
+      "ns_per_op": 12.905199859921515,
+      "jmh_error_ns": 0.9361181736578958,
+      "bytes_per_op": 8.856342416184164e-05
+    },
+    "re_speed_ratio": 1.314724467398031
+  },
+  "characters/mixed": {
+    "baseline": {
+      "ns_per_op": 111.8935821461658,
+      "jmh_error_ns": 5.23990214646004,
+      "bytes_per_op": 290.0007736713948
+    },
+    "optimized": {
+      "ns_per_op": 100.0059298110408,
+      "jmh_error_ns": 5.425149928844785,
+      "bytes_per_op": 236.00068735796572
+    },
+    "original": {
+      "ns_per_op": 29.40971168027652,
+      "jmh_error_ns": 1.0550069164729425,
+      "bytes_per_op": 0.00020204367096045826
+    },
+    "re_speed_ratio": 1.1188694746160202
+  },
+  "characters/hard": {
+    "baseline": {
+      "ns_per_op": 250.89775112843205,
+      "jmh_error_ns": 19.080470403454004,
+      "bytes_per_op": 479.001754599343
+    },
+    "optimized": {
+      "ns_per_op": 253.50343704041498,
+      "jmh_error_ns": 16.113361879637278,
+      "bytes_per_op": 479.00176616865986
+    },
+    "original": {
+      "ns_per_op": 141.07573751095424,
+      "jmh_error_ns": 6.5098704550964515,
+      "bytes_per_op": 180.00098406813788
+    },
+    "re_speed_ratio": 0.9897212994726872
+  },
+  "strings/short": {
+    "baseline": {
+      "ns_per_op": 21.504442271893687,
+      "jmh_error_ns": 1.466315318220984,
+      "bytes_per_op": 57.00014831710704
+    },
+    "optimized": {
+      "ns_per_op": 18.467855249165133,
+      "jmh_error_ns": 0.7901467590820989,
+      "bytes_per_op": 0.00012660510554883298
+    },
+    "original": {
+      "ns_per_op": 14.044928976973702,
+      "jmh_error_ns": 0.4881610546035887,
+      "bytes_per_op": 9.623906858375552e-05
+    },
+    "re_speed_ratio": 1.1644255373328112
+  },
+  "strings/mixed": {
+    "baseline": {
+      "ns_per_op": 102.84893059909295,
+      "jmh_error_ns": 3.234580968834398,
+      "bytes_per_op": 232.00070812630247
+    },
+    "optimized": {
+      "ns_per_op": 96.8223862732678,
+      "jmh_error_ns": 5.767004368352832,
+      "bytes_per_op": 203.00067434430167
+    },
+    "original": {
+      "ns_per_op": 42.48809002859848,
+      "jmh_error_ns": 2.4868821667616547,
+      "bytes_per_op": 0.00029167337113262994
+    },
+    "re_speed_ratio": 1.062243294735745
+  },
+  "strings/hard": {
+    "baseline": {
+      "ns_per_op": 232.5215287956794,
+      "jmh_error_ns": 12.56596892536645,
+      "bytes_per_op": 415.0015783105726
+    },
+    "optimized": {
+      "ns_per_op": 252.0751285154306,
+      "jmh_error_ns": 17.73598885651432,
+      "bytes_per_op": 415.001718736373
+    },
+    "original": {
+      "ns_per_op": 144.46651891628488,
+      "jmh_error_ns": 5.917386194227655,
+      "bytes_per_op": 153.00100121279712
+    },
+    "re_speed_ratio": 0.922429476343382
+  }
+}

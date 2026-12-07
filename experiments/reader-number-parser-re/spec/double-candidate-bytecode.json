@@ -1,0 +1,33 @@
+{
+  "source_file": "/workspace/parser-algo/src/main/java/org/kimble365/reader/re/numbers/DoubleFast.java",
+  "source_sha256": "f7124899844c411a1b866619a24c67bec990f38294a8311b292da8c42d61506b",
+  "class_file": "/workspace/parser-algo/build/classes/org/kimble365/reader/re/numbers/DoubleFast.class",
+  "class_sha256": "229562f28de76ab580d2f2ae5d8350dda0816692ad06f30c11ddd6e4f1550a56",
+  "independent_recompile_sha256": "229562f28de76ab580d2f2ae5d8350dda0816692ad06f30c11ddd6e4f1550a56",
+  "compiled_bytes_match_current_source": true,
+  "source_admission_limit": 18,
+  "major_version": 52,
+  "methods": [
+    {
+      "name": "<init>",
+      "descriptor": "()V",
+      "access_flags": "0x802",
+      "ACC_STRICT": true,
+      "bytecode_first_16_bytes": "2ab70001b1"
+    },
+    {
+      "name": "tryParse",
+      "descriptor": "(Ljava/lang/Object;II)D",
+      "access_flags": "0x808",
+      "ACC_STRICT": true,
+      "bytecode_first_16_bytes": "1c9900091c1012a40007140009af1b1c"
+    },
+    {
+      "name": "<clinit>",
+      "descriptor": "()V",
+      "access_flags": "0x808",
+      "ACC_STRICT": true,
+      "bytecode_first_16_bytes": "1017bc0759030f52590414001f525905"
+    }
+  ]
+}

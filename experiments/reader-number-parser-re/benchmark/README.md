@@ -11,7 +11,7 @@ Measured locally with JMH1.37 on Java21: 3x1s warmup,5x1s measurement,2 fresh fo
 
 Allocation decreased for all four workloads. Original FastDoubleParser remains substantially faster for doubleString and is faster for decimalChars. Optimized RE is not globally faster than the original. JMH confidence errors/raw fork measurements are preserved in results.json, with complete log and dependency/VM identities. Timing is not a CI pass/fail threshold. Shared-host load and the bounded fixture mix limit generalization.
 
-Reproduce after building the module (JDK17+ for benchmark tools):
+These are historical0.1.1 measurements. Reproduce from commit684cd7abea03d2394458a0aebbfb04a5f4f1a4d3 (JDK17+ for benchmark tools); running this harness against currentclasses measures the currentcandidate instead. For0.1.2 use DOUBLE-README.md:
 
 ```sh
 python build.py --oracle /path/to/jackson-core-2.15.3.jar

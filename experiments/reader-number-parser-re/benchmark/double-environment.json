@@ -1,0 +1,106 @@
+{
+  "java": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)\n",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "processor": "",
+  "baseline_version": "0.1.1",
+  "baseline_commit": "684cd7abea03d2394458a0aebbfb04a5f4f1a4d3",
+  "baseline_canonical_source_sha256": {
+    "DecimalParserRE.java": "cd6e50f7c0f447a841f1f54c04c384830ef518928fb101f1e985d4be8552d2b1",
+    "DoubleParserRE.java": "c47b99257c2848b6dced24ebc3dfdbe40e568d0821f128c24394f6e4ab2c3b6e",
+    "FloatParserRE.java": "3cdd9c184854db9291f4c521d5e523ebba0ceab66c3d8ac82d87407620579066",
+    "Inputs.java": "ac0a720db93b8199e70b22290c5caaff24df4cfd1d7da488431711edade6462f",
+    "IntegerParserRE.java": "41bbec4744c0af072e9a70881210f718e5a138a9966607ccc850deea6c29f6a0",
+    "Numbers.java": "144a228db64edf4fc28da0c82f0f8d0f9101646a0601b3442ed296c6fcb5c8c6"
+  },
+  "candidate_class_sha256": {
+    "build/classes/org/kimble365/reader/re/numbers/DecimalParserRE.class": "3760d0d04e470a835de0ea20e9800cb7dce159d549ffb76cc022e9cda8fa3e5a",
+    "build/classes/org/kimble365/reader/re/numbers/DoubleFast.class": "229562f28de76ab580d2f2ae5d8350dda0816692ad06f30c11ddd6e4f1550a56",
+    "build/classes/org/kimble365/reader/re/numbers/DoubleParserRE.class": "04057f59715e7bc3cec304c67ea6d9f94b87167d36d902626d4e71fc06fb93b9",
+    "build/classes/org/kimble365/reader/re/numbers/FloatParserRE.class": "c2c02d31f843445e8830806fa87474e95e4e7d05d0eb4f2967e971189a9224c0",
+    "build/classes/org/kimble365/reader/re/numbers/Inputs.class": "e5c72167d5a78b12d904dc3557869e0724dbf18452373d34ccdda648a2f3577e",
+    "build/classes/org/kimble365/reader/re/numbers/IntegerParserRE.class": "26b6456bb55489e70ed4ee9f6738258b2337369240afe2cd7d8abda0aa565e53",
+    "build/classes/org/kimble365/reader/re/numbers/Numbers.class": "b61386296e42bcbfd7906c8310f8cbccd8cf2106a7339beb3174b9a80b358ca5"
+  },
+  "benchmark_source_sha256": "9955f28c1d069efbfc0473adfac118cff0dfc9ed003b5c1acb69c8904f5d7153",
+  "runner_sha256": "0ee4a045c51b850027b8bf16b4022796e4765631b1172ba9bf6a24518c62a378",
+  "dependencies": [
+    {
+      "name": "jmh-core-1.37.jar",
+      "sha256": "dc0eaf2bbf0036a70b60798c785d6e03a9daf06b68b8edb0f1ba9eb3421baeb3"
+    },
+    {
+      "name": "jmh-generator-annprocess-1.37.jar",
+      "sha256": "6a5604b5b804e0daca1145df1077609321687734a8b49387e49f10557c186c77"
+    },
+    {
+      "name": "jopt-simple-5.0.4.jar",
+      "sha256": "df26cc58f235f477db07f753ba5a3ab243ebe5789d9f89ecf68dd62ea9a66c28"
+    },
+    {
+      "name": "commons-math3-3.6.1.jar",
+      "sha256": "1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308"
+    },
+    {
+      "name": "jackson-core-2.15.3.jar",
+      "sha256": "51fab7aad51ed588482edc507fd542747936c5094d1ab76ed21ddb63b96b610d"
+    }
+  ],
+  "compile_command": [
+    "java",
+    "com.sun.tools.javac.Main",
+    "-source",
+    "8",
+    "-target",
+    "8",
+    "-cp",
+    "/workspace/parser-algo/benchmark/deps/jmh-core-1.37.jar:/workspace/parser-algo/benchmark/deps/jmh-generator-annprocess-1.37.jar:/workspace/parser-algo/benchmark/deps/jopt-simple-5.0.4.jar:/workspace/parser-algo/benchmark/deps/commons-math3-3.6.1.jar:/tmp/jackson-core-2.15.3.jar:/workspace/parser-algo/build/classes:/workspace/parser-algo/benchmark/double-classes",
+    "-processorpath",
+    "/workspace/parser-algo/benchmark/deps/jmh-core-1.37.jar:/workspace/parser-algo/benchmark/deps/jmh-generator-annprocess-1.37.jar:/workspace/parser-algo/benchmark/deps/jopt-simple-5.0.4.jar:/workspace/parser-algo/benchmark/deps/commons-math3-3.6.1.jar:/tmp/jackson-core-2.15.3.jar",
+    "-d",
+    "/workspace/parser-algo/benchmark/double-classes",
+    "/workspace/parser-algo/benchmark/double-baseline-src/DecimalParserRE.java",
+    "/workspace/parser-algo/benchmark/double-baseline-src/DoubleParserRE.java",
+    "/workspace/parser-algo/benchmark/double-baseline-src/FloatParserRE.java",
+    "/workspace/parser-algo/benchmark/double-baseline-src/Inputs.java",
+    "/workspace/parser-algo/benchmark/double-baseline-src/IntegerParserRE.java",
+    "/workspace/parser-algo/benchmark/double-baseline-src/Numbers.java",
+    "/workspace/parser-algo/benchmark/DoubleAlgorithmBenchmark.java"
+  ],
+  "command": [
+    "java",
+    "-cp",
+    "/workspace/parser-algo/benchmark/deps/jmh-core-1.37.jar:/workspace/parser-algo/benchmark/deps/jmh-generator-annprocess-1.37.jar:/workspace/parser-algo/benchmark/deps/jopt-simple-5.0.4.jar:/workspace/parser-algo/benchmark/deps/commons-math3-3.6.1.jar:/tmp/jackson-core-2.15.3.jar:/workspace/parser-algo/build/classes:/workspace/parser-algo/benchmark/double-classes",
+    "org.openjdk.jmh.Main",
+    "benchmark.DoubleAlgorithmBenchmark",
+    "-foe",
+    "true",
+    "-bm",
+    "avgt",
+    "-tu",
+    "ns",
+    "-f",
+    "2",
+    "-wi",
+    "3",
+    "-i",
+    "5",
+    "-w",
+    "1s",
+    "-r",
+    "1s",
+    "-prof",
+    "gc",
+    "-rf",
+    "json",
+    "-rff",
+    "/workspace/parser-algo/benchmark/double-results.json",
+    "-jvmArgs",
+    "-Xms256m -Xmx256m"
+  ],
+  "pilot": false,
+  "method": "JMH 1.37 average time; rotating 8-value fixtures; same host/run; GC profiler; fixed 256MiB heap; no performance gate",
+  "validated_combinations": 18,
+  "results_sha256": "f6b8ffddd9e053f9a2bf19c80210dc600ffa29f1404418862f403b83f3f31196",
+  "log_sha256": "c814f37065e11a0f22e931ca9539992ad0e43c479ba77df48bb606b6a65ed041"
+}

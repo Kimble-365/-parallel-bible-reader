@@ -1,0 +1,10 @@
+{
+  "spec_path": "/workspace/parser-algo/spec/algorithm-examiner-SPEC.md",
+  "rows": 9,
+  "confidence": {
+    "CONFIRMED": 6,
+    "GAP": 2,
+    "INFERRED": 1
+  },
+  "gaps": 2
+}

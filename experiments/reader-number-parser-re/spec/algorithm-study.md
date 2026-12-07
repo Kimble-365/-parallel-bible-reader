@@ -59,7 +59,7 @@ Let the decimal be n*10^q. At most16 digits are accumulated, so the intermediate
 long cannot overflow. We require 0<=n<=2^53 and -22<=q<=22. Every such integer n
 is exactly representable. 10^k is exactly representable for k<=22: after removing
 the factor2^k, 5^22=2384185791015625 fits within53 significant bits. 5^23 does not.
-Therefore the cast and the selected constant introduce no rounding. One strict
+The upstream shortcut uses n<2^53. The inclusive endpoint n=2^53 is an intentional, justified extension here because that endpoint is also exact. Therefore the cast and the selected constant introduce no rounding. One strict
 binary64 multiplication (q>0) or division (q<0) gives exactly the rounded decimal
 value. q=0 needs only the exact cast. Negation is exact; negative zero is explicit.
 Accepted nonzero results are normal and finite, avoiding an extra range-rounding

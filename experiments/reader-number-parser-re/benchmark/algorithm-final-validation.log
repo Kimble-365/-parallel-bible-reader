@@ -1,0 +1,14 @@
+warning: [options] bootstrap class path not set in conjunction with -source 8
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+4 warnings
+warning: [options] bootstrap class path not set in conjunction with -source 8
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+4 warnings
+{"independent_checks":1021,"failures":0}
+{"checks":474093,"overloads":30,"failures":0,"intentional_strict_hex_differences":2742,"intentional_valid_hex_fixes":0,"seed":5391692}
+{"cases":20572,"checks":185427,"failures":0,"oracle_disagreements":0,"seed":18942701169231186,"groups":"{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"}
+{"jar": "/workspace/parser-algo/build/ReaderNumberParserRE-0.1.2.jar", "sha256": "591fe926fe564dddcb43fa6aa6eda1abe457e2e0e41279fe1b086d1b8b9b5079", "bytes": 24830}

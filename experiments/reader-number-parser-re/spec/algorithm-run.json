@@ -1,0 +1,11 @@
+{
+  "run_id": "a3ec41fe68ac",
+  "examiner_commit": "798fe90cdc0a8c680ba7051458c21bad8be31ada",
+  "fingerprint": {
+    "path": "/workspace/original-algorithm/fastdoubleparser-0.9.0-sources.jar",
+    "size": 98671,
+    "type": "ZIP container (apk/jar/docx/xlsx...)",
+    "confidence": "CONFIRMED"
+  },
+  "source_review_note": "Independent local source and mathematical review confirmed the bounded exact-operand argument, the upstream strict significand endpoint, and the commented-out CharSequence SWAR loop."
+}

@@ -1,0 +1,1 @@
+{"cases":20572,"checks":185427,"failures":0,"oracle_disagreements":0,"seed":18942701169231186,"groups":"{syntax-and-special=76, malformed=38, ascii-trimming=66, exactness-boundary=1156, decimal-point-placement=1022, halfway-and-neighbors=150, extreme-range=20, random-short-decimal=6000, random-roundtrip=11996, long-fallback=48}"}

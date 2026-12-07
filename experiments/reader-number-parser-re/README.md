@@ -1,6 +1,6 @@
-# ReaderNumberParserRE 0.1.1
+# ReaderNumberParserRE 0.1.2
 
-A separately named, behavior-based Java successor to the four public FastDoubleParser parser facades shaded in Jackson-core 2.15.3. Examiner 0.1.1 was used for fingerprinting, confidence-tagged evidence storage and specification synthesis. Original parser implementation source/decompiler listings were not copied. This is not a relabelled upstream build and not an organizational clean-room certification.
+A separately named, behavior-based Java successor to the four public FastDoubleParser parser facades shaded in Jackson-core 2.15.3. Examiner 0.1.0 was used for fingerprinting, confidence-tagged evidence storage and specification synthesis. The initial facade was behavior-based. For 0.1.2, FastDoubleParser 0.9.0 implementation source was inspected to understand its speed; source code and upstream mantissa tables were not copied. The new exact-range path implements the published Clinger principle. See spec/algorithm-study.md for identities and reasoning. This is not a relabelled upstream build and not an organizational clean-room certification.
 
 ## API mapping
 
@@ -24,9 +24,9 @@ The oracle is the shaded reference actually associated with the APK's Jackson 2.
 - Java8/17 reference paths reject two valid mixed-case hex regression inputs: `02eDF241E3D` and `C25CCdeF49`. RE returns 201312181821 and 834780655433 respectively. Exact known reference defects are counted separately; arbitrary differences still fail. Java21 reference accepts these values.
 - The original CharSequence BigInteger fallback for radices other than10/16 uses length as an end index, unlike char[]/byte[] and the other APIs. RE explicitly preserves that observed quirk. For ordinary offset/length semantics use the array overloads or slice a CharSequence first and use its whole-input overload. It is documented, tested, and not silently 'fixed'.
 - BigDecimal exponent magnitudes above Integer.MAX_VALUE are rejected as observed even if a newer JDK would represent the resulting scale. Some original empty-input/invalid-bounds/type-specific exceptions are retained. Extreme memory/size limits, adversarial CharSequence mutation, identical allocations and performance are not established.
-- No fast-path algorithm or speed equivalence is asserted. This wrapper may allocate strings and run slower. It has not been substituted into the reader.
+- The bounded decimal double fast path described below avoids temporary allocations for accepted inputs. Unsupported inputs use JDK conversion. Performance depends on the workload; the original parser remains faster on the measured broad double workloads. RE has not been substituted into the reader.
 
-Current Java21 verification: 474093 comparisons across30 overloads; matching results/exceptions and intentional differences are counted separately, with zero unexplained mismatches on the measured Java21 run; 1021 independent checks including concurrency, without the reference JAR. Random seed5391692 is fixed. CI results are recorded in the project progress report rather than assumed here.
+Current local Java21 verification: 185427 additional double-boundary assertions over20572 textual cases, plus474093 comparisons across30 overloads; matching results/exceptions and intentional differences are counted separately, with zero unexplained mismatches on the measured Java21 run; 1021 independent checks including concurrency, without the reference JAR. Random seed5391692 is fixed. CI results are recorded in the project progress report rather than assumed here.
 
 ## Build and test
 
@@ -41,7 +41,7 @@ python build.py --oracle /tmp/jackson-core-2.15.3.jar
 # Refuses a reference JAR with a different SHA-256.
 ```
 
-Outputs: build/ReaderNumberParserRE-0.1.1.jar and build/validation.json. Original notice hashes are verified before compilation and the reference JAR is never bundled. Build JAR entries have fixed ZIP timestamps. Compiler/runtime versions can produce different class bytes; no cross-compiler byte-identical claim.
+Outputs: build/ReaderNumberParserRE-0.1.2.jar and build/validation.json. Original notice hashes are verified before compilation and the reference JAR is never bundled. Build JAR entries have fixed ZIP timestamps. Compiler/runtime versions can produce different class bytes; no cross-compiler byte-identical claim.
 
 Example:
 
@@ -55,6 +55,12 @@ java.math.BigDecimal exact = DecimalParserRE.parseBigDecimal("1.2300");
 
 Examiner outputs, coverage checklist, finding ledger, probes and specification are under spec/. The original tool is privately owned Kimble-365/E-REVELATION at commit798fe90cdc0a8c680ba7051458c21bad8be31ada; its implementation is not redistributed here. The JSON evidence export can be inspected without access to the tool. A SQLite evidence DB is included in the downloadable work package, not required by the runtime.
 
-## 0.1.1 allocation optimizations
+## Preserved 0.1.1 allocation optimizations
 
-Valid String inputs reuse the original String (whole input) or substring directly, avoiding StringBuilder/copy chains. BigDecimal's ASCII grammar and exponent bound are validated in one allocation-free pass; conversion still delegates to Java BigDecimal. Syntax errors retain priority over an overflowing exponent. No floating conversion algorithm or rounding is changed. See benchmark/README.md for measured speed/allocation results and limitations. Historical Examiner0.1.0 observations remain under spec/.
+Valid String inputs reuse the original String (whole input) or substring directly, avoiding StringBuilder/copy chains. BigDecimal's ASCII grammar and exponent bound are validated in one allocation-free pass; conversion still delegates to Java BigDecimal. Syntax errors retain priority over an overflowing exponent. These 0.1.1 changes do not alter floating conversion; 0.1.2 adds the bounded path below. See benchmark/README.md for measured speed/allocation results and limitations. Historical Examiner0.1.0 observations remain under spec/.
+
+## 0.1.2 exact decimal double path
+
+For ASCII decimal inputs up to18 characters, the new scanner reads the supplied String/CharSequence/char[]/byte[] slice directly. At most16 digits are accumulated in a long. When the integer significand is at most2^53 and the effective exponent is between-22 and22, both operands are exactly representable in binary64. One strict IEEE-754 multiplication or division gives the correctly rounded result. Powers10^0..22 are mathematical constants, not copied approximation tables. Signed zero is preserved. The18-character limit is a cost guard, not a syntax limit: longer inputs take the established fallback.
+
+All unsupported cases retain the JDK fallback, including long significands, hexadecimal syntax, type suffixes, whitespace and extreme exponents. No approximate conversion or weakened rounding check is introduced. Java8 strictfp semantics are required and checked on the actual compiled class. New DoubleFastPathTest covers ties-to-even with independently derived expected bits, both sides of2^53 and exponent22, subnormal/overflow boundaries, malformed syntax, all six double overloads and slices. The oracle build runs it automatically. See benchmark/DOUBLE-README.md for the dedicated RE0.1.1/RE0.1.2/original comparison and reproducible commands. The earlier decimal benchmark remains historical0.1.1 evidence.

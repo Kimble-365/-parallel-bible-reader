@@ -1,6 +1,6 @@
-# ReaderNumberParserRE 0.1.1
+# ReaderNumberParserRE 0.1.2
 
-New namespace: org.kimble365.reader.re.numbers. The new compatibility facade uses Java standard numeric conversion and newly written input/grammar adaptation code. It does not contain upstream FastDoubleParser algorithms or tables and does not link to Jackson/FastDoubleParser at runtime. New files follow this repository's MIT licence (LICENSE).
+New namespace: org.kimble365.reader.re.numbers. The new compatibility facade uses Java standard numeric conversion and newly written input/grammar adaptation code. Version0.1.2 implements the published exact-operand Clinger principle in newly written code. FastDoubleParser0.9.0 source was inspected for analysis; upstream implementation code and approximate mantissa tables were not copied. There is no Jackson/FastDoubleParser runtime linkage. Source identities and the mathematical argument are in spec/algorithm-study.md. New files follow this repository's MIT licence (LICENSE).
 
 The shaded FastDoubleParser classes from Jackson-core 2.15.3 are a separately fetched, hash-pinned differential test oracle. Their original identities, terms and copyright holders are preserved, not renamed away. The original JAR is not included in the successor JAR or downloadable source package.
 

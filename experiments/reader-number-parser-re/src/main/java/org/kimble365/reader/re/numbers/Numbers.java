@@ -7,6 +7,9 @@ import java.math.BigInteger;
 final class Numbers {
     private Numbers() {}
     static double doubleValue(Object value, int offset, int length) {
+        Inputs.bounds(value, offset, length);
+        double fast = DoubleFast.tryParse(value, offset, length);
+        if (fast == fast) return fast;
         String text = Inputs.text(value, offset, length, true);
         try { return Double.parseDouble(text); }
         catch (NumberFormatException e) { throw Inputs.syntax(); }

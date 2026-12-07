@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "status": "idle",
-  "owner": null,
+  "status": "running",
+  "owner": "reader-parser-cached-powers-20261207",
   "branch": "project/parallel-reader",
   "next_milestone": "2.0-native-android-notice-provenance-and-distribution-remediation",
   "last_run": {
@@ -32,7 +32,7 @@
     "report": "change-logs/reports/reader-number-parser-re-algorithm-20261207.json",
     "release_ready": false
   },
-  "expected_head": "bd2c327a82dcd45501557d2a56457f88f75f8a02",
+  "expected_head": "3d96e2414ce566215b487f11711d0c87e6a31e66",
   "recovered_run": {
     "owner": "reader-native-local-notices-20261128",
     "reason": "User explicitly released interrupted guard on 2026-11-29"

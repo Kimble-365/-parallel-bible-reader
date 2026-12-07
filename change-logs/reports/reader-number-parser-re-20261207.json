@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-07",
+  "owner": "reader-fastdoubleparser-re-20261207",
+  "milestone": "2.0-examiner-reader-number-parser-re",
+  "code_commit": "ac0720bb5581dd4ec636370451b07d082b4ad798",
+  "module_path": "experiments/reader-number-parser-re/",
+  "version": "0.1.0",
+  "new_name": "ReaderNumberParserRE",
+  "namespace": "org.kimble365.reader.re.numbers",
+  "examiner": {
+    "repository": "Kimble-365/E-REVELATION",
+    "commit": "798fe90cdc0a8c680ba7051458c21bad8be31ada",
+    "version": "0.1.0",
+    "used": [
+      "CLI fingerprint",
+      "EvidenceDB provenance/confidence records",
+      "spec synthesis",
+      "Examiner method: checklist, oracle observations, differential validation, explicit limitations"
+    ],
+    "implementation_source_copied": false,
+    "organizational_cleanroom_certification": false
+  },
+  "reference": {
+    "artifact": "com.fasterxml.jackson.core:jackson-core:2.15.3 shaded FastDoubleParser public facades",
+    "sha256": "51fab7aad51ed588482edc507fd542747936c5094d1ab76ed21ddb63b96b610d",
+    "runtime_dependency": false,
+    "public_overloads": 30
+  },
+  "implementation": {
+    "basis": "new Java standard-library compatibility facade, not copied FastDoubleParser algorithm/tables",
+    "runtime_dependencies": "Java standard library only",
+    "class_files": 6,
+    "bytecode_major": 52,
+    "apk_replaced": false,
+    "binary_drop_in_compatible": false,
+    "licence": "project MIT applies only to new code; seven original licence/notice texts retained with original terms"
+  },
+  "local": {
+    "version": "0.1.0",
+    "java": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)\n",
+    "independent": {
+      "independent_checks": 1017,
+      "failures": 0
+    },
+    "oracle_sha256": "51fab7aad51ed588482edc507fd542747936c5094d1ab76ed21ddb63b96b610d",
+    "compatibility": {
+      "checks": 474093,
+      "overloads": 30,
+      "failures": 0,
+      "intentional_strict_hex_differences": 2742,
+      "intentional_valid_hex_fixes": 0,
+      "seed": 5391692
+    },
+    "license_files_verified": 7,
+    "runtime_dependency": "Java standard library only",
+    "apk_dependency_replaced": false,
+    "jar_sha256": "46ce70c093d918e33ece1f0fe7ddf81846f013f736e608a24c221ff762c6862a",
+    "jar_bytes": 23369
+  },
+  "ci": {
+    "code_commit": "ac0720bb5581dd4ec636370451b07d082b4ad798",
+    "run_id": 47892633791,
+    "results": [
+      {
+        "java": 8,
+        "id": 146886665947,
+        "independent_checks": {
+          "independent_checks": 1017,
+          "failures": 0
+        },
+        "checks": {
+          "checks": 474093,
+          "overloads": 30,
+          "failures": 0,
+          "intentional_strict_hex_differences": 2566,
+          "intentional_valid_hex_fixes": 16,
+          "seed": 5391692
+        },
+        "jar": {
+          "jar": "/home/runner/work/-parallel-bible-reader/-parallel-bible-reader/experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.0.jar",
+          "sha256": "d749e673ea5b2f9024f4d2cdc17e7be178b6cb94a7cb72920cfba00aa472d58a",
+          "bytes": 23374
+        }
+      },
+      {
+        "java": 17,
+        "id": 146886665299,
+        "independent_checks": {
+          "independent_checks": 1017,
+          "failures": 0
+        },
+        "checks": {
+          "checks": 474093,
+          "overloads": 30,
+          "failures": 0,
+          "intentional_strict_hex_differences": 2566,
+          "intentional_valid_hex_fixes": 16,
+          "seed": 5391692
+        },
+        "jar": {
+          "jar": "/home/runner/work/-parallel-bible-reader/-parallel-bible-reader/experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.0.jar",
+          "sha256": "46ce70c093d918e33ece1f0fe7ddf81846f013f736e608a24c221ff762c6862a",
+          "bytes": 23369
+        }
+      },
+      {
+        "java": 21,
+        "id": 146886665878,
+        "independent_checks": {
+          "independent_checks": 1017,
+          "failures": 0
+        },
+        "checks": {
+          "checks": 474093,
+          "overloads": 30,
+          "failures": 0,
+          "intentional_strict_hex_differences": 2742,
+          "intentional_valid_hex_fixes": 0,
+          "seed": 5391692
+        },
+        "jar": {
+          "jar": "/home/runner/work/-parallel-bible-reader/-parallel-bible-reader/experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.0.jar",
+          "sha256": "46ce70c093d918e33ece1f0fe7ddf81846f013f736e608a24c221ff762c6862a",
+          "bytes": 23369
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16093505788,
+        "node_id": "MDg6QXJ0aWZhY3QxNjA5MzUwNTc4OA==",
+        "name": "ReaderNumberParserRE-java-17-review",
+        "size_in_bytes": 18582,
+        "url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16093505788",
+        "archive_download_url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16093505788/zip",
+        "expired": false,
+        "digest": "sha256:c1ef520083f48fd5f99e9429f1a82e657ac8b13b13c2ab82d809994a25a6ccdb",
+        "created_at": "2026-12-07T18:37:02Z",
+        "updated_at": "2026-12-07T18:37:02Z",
+        "expires_at": "2027-01-06T18:37:02Z",
+        "workflow_run": {
+          "id": 47892633791,
+          "repository_id": 1429613748,
+          "head_repository_id": 1429613748,
+          "head_branch": "project/parallel-reader",
+          "head_sha": "ac0720bb5581dd4ec636370451b07d082b4ad798"
+        }
+      },
+      {
+        "id": 16093485883,
+        "node_id": "MDg6QXJ0aWZhY3QxNjA5MzQ4NTg4Mw==",
+        "name": "ReaderNumberParserRE-java-8-review",
+        "size_in_bytes": 18576,
+        "url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16093485883",
+        "archive_download_url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16093485883/zip",
+        "expired": false,
+        "digest": "sha256:d177ac7235ce866c7ed0c34bd6aa1bc0da5f2089760b63edb949c126a96de32d",
+        "created_at": "2026-12-07T18:37:05Z",
+        "updated_at": "2026-12-07T18:37:05Z",
+        "expires_at": "2027-01-06T18:37:04Z",
+        "workflow_run": {
+          "id": 47892633791,
+          "repository_id": 1429613748,
+          "head_repository_id": 1429613748,
+          "head_branch": "project/parallel-reader",
+          "head_sha": "ac0720bb5581dd4ec636370451b07d082b4ad798"
+        }
+      },
+      {
+        "id": 16090969721,
+        "node_id": "MDg6QXJ0aWZhY3QxNjA5MDk2OTcyMQ==",
+        "name": "ReaderNumberParserRE-java-21-review",
+        "size_in_bytes": 18588,
+        "url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16090969721",
+        "archive_download_url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16090969721/zip",
+        "expired": false,
+        "digest": "sha256:9c6e1f45a3ef26457cc5324b71b727ff26c3259fe4387f2c96f72757e1929d9f",
+        "created_at": "2026-12-07T18:37:09Z",
+        "updated_at": "2026-12-07T18:37:09Z",
+        "expires_at": "2027-01-06T18:37:08Z",
+        "workflow_run": {
+          "id": 47892633791,
+          "repository_id": 1429613748,
+          "head_repository_id": 1429613748,
+          "head_branch": "project/parallel-reader",
+          "head_sha": "ac0720bb5581dd4ec636370451b07d082b4ad798"
+        }
+      }
+    ],
+    "original_failed_run": 47892204056,
+    "notes": "All three jobs pass. Intentional strict malformed-hex rejections and exact valid-hex reference fixes are explicit semantic differences; zero unexplained mismatches. Byte-identical JAR only asserted for measured Java17/21 and local21; Java8 compiler differs."
+  },
+  "compatibility_limits": [
+    "Malformed hexadecimal strings accepted by the reference bulk path are deliberately rejected and counted separately.",
+    "Two exact valid mixed-case hex reference rejections on Java8/17 are corrected and counted separately; arbitrary new divergences fail.",
+    "Observed non10/non16 CharSequence BigInteger length-as-end-index fallback quirk is explicitly preserved and tested; array overloads use offset/length.",
+    "General comparisons check exception class, not all version-dependent message text. Stable syntax/limit messages have dedicated regression assertions.",
+    "No performance/allocation equivalence, all-input proof, Android/device integration or automatic reader dependency substitution is claimed."
+  ],
+  "licence_validation": {
+    "original_texts": 7,
+    "pinned_MIT_source": "wrandelshofer/FastDoubleParser@522be16e145f43308c43b23094e31d5efcaa580e LICENSE",
+    "git_blob_sha1": "b952bb9235d4d7456b38d5ba41bac408c4fb1803",
+    "built_JAR_original_notice_hashes": "all seven verified",
+    "old_APK_notice_discrepancy_erased": false
+  },
+  "downloadable_outputs": {
+    "ReaderNumberParserRE-0.1.0.jar": {
+      "bytes": 23369,
+      "sha256": "46ce70c093d918e33ece1f0fe7ddf81846f013f736e608a24c221ff762c6862a"
+    },
+    "ReaderNumberParserRE-0.1.0-source-and-evidence.zip": {
+      "bytes": 75952,
+      "sha256": "5d8213c255e331b23cd4003f8e311341442699ab95f4456f3f2913d8e599f94c"
+    }
+  },
+  "preservation": "No reader runtime, Rust lock, source edition/typography/rights, 84 baseline, user store, canonical feed or other automation work changed. No merge/deploy/signing/publication/access/formal approval.",
+  "overall_project_release_ready": false,
+  "downloadable_source_rebuild": {
+    "offline": true,
+    "independent_checks": 1017,
+    "no_oracle_on_classpath": true,
+    "rebuilt_jar_matches_delivered_bytes": true
+  },
+  "project_verification": {
+    "run_id": 47892633801,
+    "job_id": 146886848386,
+    "source_commit": "ac0720bb5581dd4ec636370451b07d082b4ad798",
+    "status": "success",
+    "actual_logs_inspected": true,
+    "scope": "existing browser/source regression suite; four columns,quiz,edition/source identity,Notes/fonts/actions/highlights/media/prayer; no product input changes so final1.28 package build skipped"
+  }
+}

@@ -1,18 +1,17 @@
 {
   "version": 1,
-  "status": "running",
-  "owner": "reader-fastdoubleparser-re-20261207",
+  "status": "idle",
+  "owner": null,
   "branch": "project/parallel-reader",
   "next_milestone": "2.0-native-android-notice-provenance-and-distribution-remediation",
   "last_run": {
-    "owner": "reader-apk-access-review-20261207",
-    "milestone": "2.0-native-shipped-component-and-sdk-notice-applicability",
-    "status": "assessment-completed-with-findings",
-    "code_commit": "0fd160184654d3f4195e70fb5dbf832a2a443dd3",
-    "run": 47887220192,
-    "job": 146867449252,
-    "project_run": 47887220043,
-    "report": "change-logs/reports/android-components-assessment-20261207.json",
+    "owner": "reader-fastdoubleparser-re-20261207",
+    "milestone": "2.0-examiner-reader-number-parser-re",
+    "code_commit": "ac0720bb5581dd4ec636370451b07d082b4ad798",
+    "status": "standalone-successor-completed-with-documented-semantic-differences",
+    "ci_run": 47892633791,
+    "project_run": 47892633801,
+    "report": "change-logs/reports/reader-number-parser-re-20261207.json",
     "release_ready": false
   },
   "rule": "Acquire by expected-head fast-forward lease; never overwrite an active owner or treat elapsed time as completion. Only the owner releases.",
@@ -24,17 +23,16 @@
     "status": "Historical: supplied 1.29 integrated at 4dc0883a0958b0f2cb513278552493f8b2ad97d7; do not repeat."
   },
   "last_successful_run": {
-    "owner": "reader-apk-access-review-20261207",
-    "milestone": "2.0-native-shipped-component-and-sdk-notice-applicability",
-    "status": "assessment-completed-with-findings",
-    "code_commit": "0fd160184654d3f4195e70fb5dbf832a2a443dd3",
-    "run": 47887220192,
-    "job": 146867449252,
-    "project_run": 47887220043,
-    "report": "change-logs/reports/android-components-assessment-20261207.json",
+    "owner": "reader-fastdoubleparser-re-20261207",
+    "milestone": "2.0-examiner-reader-number-parser-re",
+    "code_commit": "ac0720bb5581dd4ec636370451b07d082b4ad798",
+    "status": "standalone-successor-completed-with-documented-semantic-differences",
+    "ci_run": 47892633791,
+    "project_run": 47892633801,
+    "report": "change-logs/reports/reader-number-parser-re-20261207.json",
     "release_ready": false
   },
-  "expected_head": "da7de2903b5fec9f3c357971fb8a541334e60be6",
+  "expected_head": "ac0720bb5581dd4ec636370451b07d082b4ad798",
   "recovered_run": {
     "owner": "reader-native-local-notices-20261128",
     "reason": "User explicitly released interrupted guard on 2026-11-29"

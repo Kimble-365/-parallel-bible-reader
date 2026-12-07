@@ -25,3 +25,7 @@ Implementation constraint: write a new wrapper/grammar compatibility layer over 
 The original eight-hex-digit path accepts some malformed characters; the successor intentionally rejects those inputs, counted separately (2742 of473937 comparisons locally). This is an explicit stricter-grammar difference, not a clone bug hidden by ignoring failures. All valid tested values and other observed contracts have no unexplained mismatches.
 
 For non10/non16 BigInteger CharSequence slice fallback the original passes length as an end index; RE explicitly preserves this bounded legacy quirk. char[] and byte[] follow offset/length. Exception classes are compared generally, while exception-message identity is only asserted in selected dedicated regressions; JDK-derived messages can vary.
+
+## Cross-JDK reference defect ledger
+
+Java8 and17 reference implementations reject two valid mixed-case hexadecimal strings in CharSequence/char[] paths: 02eDF241E3D and C25CCdeF49. The RE implementation accepts their independently checked numeric values201312181821 and834780655433. Java21 reference accepts them. These exact defects are regression-tested and counted separately; arbitrary new divergences still fail. The final corpus contains474093 comparisons and1017 independent assertions; local Java21 has2742 strict malformed-hex differences and no valid-hex differences. Matrix counts can differ because reference paths and float formatting vary by JDK. Exception message text is not compared generally.

@@ -28,7 +28,7 @@ def dex_packages(data):
         else: raise ValueError('Invalid DEX length')
         end = data.index(b'\0', at)
         text = data[at:end].decode('utf-8', errors='replace')
-        if re.fullmatch(r'L[\w$/]+;', text):
+        if re.fullmatch(r'L[^.;\[\x00-\x20]+;', text):
             package = text[1:-1].rsplit('/', 1)[0].replace('/', '.')
             groups[package] += 1
     type_count, type_offset = struct.unpack_from('<II', data, 64)
@@ -45,7 +45,7 @@ def dex_packages(data):
             if value < 128: break
         else: raise ValueError('Invalid DEX length')
         text = data[at:data.index(b'\0', at)].decode('ascii')
-        if not re.fullmatch(r'L[\w$/]+;', text): raise ValueError('Invalid class descriptor')
+        if not re.fullmatch(r'L[^.;\[\x00-\x20]+;', text): raise ValueError('Invalid class descriptor')
         package = text[1:-1].rsplit('/', 1)[0].replace('/', '.') if '/' in text else '(default)'
         defined[package] += 1
     return {'descriptor_packages': dict(sorted(groups.items())),

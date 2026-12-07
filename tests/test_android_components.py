@@ -34,7 +34,7 @@ class Tests(unittest.TestCase):
         struct.pack_into('<II',data,96,1,128)
         data+=struct.pack('<II',160,176)+struct.pack('<II',0,1)
         data+=struct.pack('<I',0)+bytes(28)
-        data+=b'\x0eLapp/Actual;\0';data+=bytes(176-len(data));data+=b'\x10Ljava/lang/Object;\0'
+        data+=b'\x0eLapp/-R8;\0';data+=bytes(176-len(data));data+=b'\x10Ljava/lang/Object;\0'
         result=m.dex_packages(data)
         self.assertEqual(result['defined_packages'],{'app':1})
         self.assertIn('java.lang',result['descriptor_packages'])

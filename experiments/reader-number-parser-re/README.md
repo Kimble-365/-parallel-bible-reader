@@ -1,4 +1,4 @@
-# ReaderNumberParserRE 0.1.2
+# ReaderNumberParserRE 0.1.3
 
 A separately named, behavior-based Java successor to the four public FastDoubleParser parser facades shaded in Jackson-core 2.15.3. Examiner 0.1.0 was used for fingerprinting, confidence-tagged evidence storage and specification synthesis. The initial facade was behavior-based. For 0.1.2, FastDoubleParser 0.9.0 implementation source was inspected to understand its speed; source code and upstream mantissa tables were not copied. The new exact-range path implements the published Clinger principle. See spec/algorithm-study.md for identities and reasoning. This is not a relabelled upstream build and not an organizational clean-room certification.
 
@@ -41,7 +41,7 @@ python build.py --oracle /tmp/jackson-core-2.15.3.jar
 # Refuses a reference JAR with a different SHA-256.
 ```
 
-Outputs: build/ReaderNumberParserRE-0.1.2.jar and build/validation.json. Original notice hashes are verified before compilation and the reference JAR is never bundled. Build JAR entries have fixed ZIP timestamps. Compiler/runtime versions can produce different class bytes; no cross-compiler byte-identical claim.
+Outputs: build/ReaderNumberParserRE-0.1.3.jar and build/validation.json. Original notice hashes are verified before compilation and the reference JAR is never bundled. Build JAR entries have fixed ZIP timestamps. Compiler/runtime versions can produce different class bytes; no cross-compiler byte-identical claim.
 
 Example:
 
@@ -64,3 +64,11 @@ Valid String inputs reuse the original String (whole input) or substring directl
 For ASCII decimal inputs up to18 characters, the new scanner reads the supplied String/CharSequence/char[]/byte[] slice directly. At most16 digits are accumulated in a long. When the integer significand is at most2^53 and the effective exponent is between-22 and22, both operands are exactly representable in binary64. One strict IEEE-754 multiplication or division gives the correctly rounded result. Powers10^0..22 are mathematical constants, not copied approximation tables. Signed zero is preserved. The18-character limit is a cost guard, not a syntax limit: longer inputs take the established fallback.
 
 All unsupported cases retain the JDK fallback, including long significands, hexadecimal syntax, type suffixes, whitespace and extreme exponents. No approximate conversion or weakened rounding check is introduced. Java8 strictfp semantics are required and checked on the actual compiled class. New DoubleFastPathTest covers ties-to-even with independently derived expected bits, both sides of2^53 and exponent22, subnormal/overflow boundaries, malformed syntax, all six double overloads and slices. The oracle build runs it automatically. See benchmark/DOUBLE-README.md for the dedicated RE0.1.1/RE0.1.2/original comparison and reproducible commands. The earlier decimal benchmark remains historical0.1.1 evidence.
+
+## 0.1.3 generated cached powers and long decimal intervals
+
+The new table contains651 normalized64-bit power-of-ten intervals for exponents-342..308, generated entirely with exact Python integer arithmetic. These are reusable arithmetic factors, not a database of answers for particular inputs. The build re-generates every value in check mode. New cached-power source is generated locally rather than copied from upstream tables. A64-by64 product produces128 bits using Java8 primitives. Both exact interval endpoints must round to the same binary64 result before the result is accepted; ambiguous conversions retain JDK fallback. Subnormals are rounded once at their final precision, avoiding double rounding.
+
+The scanner keeps19 significant digits from arbitrarily long decimal inputs. It tracks the decimal exponent, discarded digits and whether the discarded tail is zero. Nonzero tails define a containing interval; both certified prefix endpoints must agree. Tail validation processes eight ASCII digits together. The original source is fully validated, including malformed late digits; no unchecked truncation is accepted. Leading zeroes, suffixes, whitespace and exponent cancellation are handled explicitly. The exact-operand short path from0.1.2 remains.
+
+The build always runs CachedArithmeticTest (exact BigInteger/BigDecimal oracles for the table, unsigned products, direct conversion and rounding). With --oracle it also runs CachedPowerTest over long values and every cached exponent, including a gate that fails if the scanner handles no long values or never falls back on ambiguous halfway cases. No timing threshold or universal/device performance claim is made. The dedicated four-version benchmark is documented in benchmark/LONG-README.md; historical0.1.1/0.1.2 results are retained.

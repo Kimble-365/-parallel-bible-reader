@@ -1,0 +1,14 @@
+{
+  "entries": 651,
+  "q_range": [
+    -342,
+    308
+  ],
+  "width_bits": 64,
+  "exact_exponents": [
+    0,
+    27
+  ],
+  "arithmetic": "Python exact integers; floor, remainder and enclosure asserted for every entry",
+  "java_source_sha256": "573b4aff0773fb5f3f14659a21b82417e98f10681254dffd710ede78431e3d84"
+}

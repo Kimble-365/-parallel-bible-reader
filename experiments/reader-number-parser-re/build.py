@@ -21,6 +21,7 @@ def run(command):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--oracle',type=Path);args=parser.parse_args()
     if args.oracle and digest(args.oracle)!=ORACLE_SHA: raise ValueError('Reference JAR SHA-256 mismatch')
+    run([__import__('sys').executable,'tools/generate_cached_powers.py','--check'])
     manifest=json.loads((ROOT/'notices/provenance.json').read_text())
     for item in manifest['files']:
         if digest(ROOT/item['path'])!=item['sha256']: raise ValueError('Original notice bytes changed: '+item['path'])
@@ -33,21 +34,24 @@ def main():
     import os
     classpath=os.pathsep.join(map(str,[out/'classes',out/'test-classes']))
     independent=run(['java','-cp',classpath,'IndependentTest'])
+    arithmetic=run(['java','-Xmx1g','-cp',classpath,'CachedArithmeticTest'])
     version_info=subprocess.run(['java','-version'],capture_output=True,text=True,check=True)
-    evidence={'version':'0.1.2','java':version_info.stdout+version_info.stderr,
+    evidence={'version':'0.1.3','java':version_info.stdout+version_info.stderr,
               'independent':json.loads(independent.strip().splitlines()[-1]),'oracle_sha256':ORACLE_SHA if args.oracle else None,
-              'compatibility':None,'double_boundaries':None,'license_files_verified':len(manifest['files']),
+              'compatibility':None,'double_boundaries':None,'cached_arithmetic':json.loads(arithmetic.strip().splitlines()[-1]),'cached_public':None,'license_files_verified':len(manifest['files']),
               'runtime_dependency':'Java standard library only','apk_dependency_replaced':False}
     if args.oracle:
         comparison=run(['java','-Xmx1g','-cp',classpath+os.pathsep+str(args.oracle.resolve()),'CompatibilityTest'])
         evidence['compatibility']=json.loads(comparison.strip().splitlines()[-1])
         boundaries=run(['java','-Xmx1g','-cp',classpath+os.pathsep+str(args.oracle.resolve()),'DoubleFastPathTest'])
         evidence['double_boundaries']=json.loads(boundaries.strip().splitlines()[-1])
-    jar=out/'ReaderNumberParserRE-0.1.2.jar'
+        cached=run(['java','-Xmx1g','-cp',classpath+os.pathsep+str(args.oracle.resolve()),'CachedPowerTest','org.kimble365.reader.re.numbers.DoubleParserRE','org.kimble365.reader.re.numbers.DoubleFast','tryParse','require-long-hits'])
+        evidence['cached_public']=json.loads(cached.strip().splitlines()[-1])
+    jar=out/'ReaderNumberParserRE-0.1.3.jar'
     with zipfile.ZipFile(jar,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         def add(name,data):
             info=zipfile.ZipInfo(name,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;z.writestr(info,data)
-        add('META-INF/MANIFEST.MF',b'Manifest-Version: 1.0\r\nImplementation-Title: ReaderNumberParserRE\r\nImplementation-Version: 0.1.2\r\n\r\n')
+        add('META-INF/MANIFEST.MF',b'Manifest-Version: 1.0\r\nImplementation-Title: ReaderNumberParserRE\r\nImplementation-Version: 0.1.3\r\n\r\n')
         for p in sorted((out/'classes').rglob('*.class')):
             data=p.read_bytes();assert struct.unpack('>H',data[6:8])[0]==52
             if b'com/fasterxml/jackson' in data or b'fastdoubleparser' in data: raise ValueError('Original runtime linkage found')

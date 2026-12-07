@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "status": "running",
-  "owner": "reader-parser-optimize-20261207",
+  "status": "idle",
+  "owner": null,
   "branch": "project/parallel-reader",
   "next_milestone": "2.0-native-android-notice-provenance-and-distribution-remediation",
   "last_run": {
-    "owner": "reader-fastdoubleparser-re-20261207",
-    "milestone": "2.0-examiner-reader-number-parser-re",
-    "code_commit": "ac0720bb5581dd4ec636370451b07d082b4ad798",
-    "status": "standalone-successor-completed-with-documented-semantic-differences",
-    "ci_run": 47892633791,
-    "project_run": 47892633801,
-    "report": "change-logs/reports/reader-number-parser-re-20261207.json",
+    "owner": "reader-parser-optimize-20261207",
+    "milestone": "2.0-reader-number-parser-re-allocation-optimization",
+    "version": "0.1.1",
+    "code_commit": "684cd7abea03d2394458a0aebbfb04a5f4f1a4d3",
+    "ci_run": 47895521941,
+    "project_run": 47895522124,
+    "report": "change-logs/reports/reader-number-parser-re-optimization-20261207.json",
     "release_ready": false
   },
   "rule": "Acquire by expected-head fast-forward lease; never overwrite an active owner or treat elapsed time as completion. Only the owner releases.",
@@ -23,16 +23,16 @@
     "status": "Historical: supplied 1.29 integrated at 4dc0883a0958b0f2cb513278552493f8b2ad97d7; do not repeat."
   },
   "last_successful_run": {
-    "owner": "reader-fastdoubleparser-re-20261207",
-    "milestone": "2.0-examiner-reader-number-parser-re",
-    "code_commit": "ac0720bb5581dd4ec636370451b07d082b4ad798",
-    "status": "standalone-successor-completed-with-documented-semantic-differences",
-    "ci_run": 47892633791,
-    "project_run": 47892633801,
-    "report": "change-logs/reports/reader-number-parser-re-20261207.json",
+    "owner": "reader-parser-optimize-20261207",
+    "milestone": "2.0-reader-number-parser-re-allocation-optimization",
+    "version": "0.1.1",
+    "code_commit": "684cd7abea03d2394458a0aebbfb04a5f4f1a4d3",
+    "ci_run": 47895521941,
+    "project_run": 47895522124,
+    "report": "change-logs/reports/reader-number-parser-re-optimization-20261207.json",
     "release_ready": false
   },
-  "expected_head": "164de7752836bef8c3a208216424c77340e1d956",
+  "expected_head": "684cd7abea03d2394458a0aebbfb04a5f4f1a4d3",
   "recovered_run": {
     "owner": "reader-native-local-notices-20261128",
     "reason": "User explicitly released interrupted guard on 2026-11-29"

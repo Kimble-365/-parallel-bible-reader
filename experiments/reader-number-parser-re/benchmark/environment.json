@@ -23,5 +23,10 @@
   ],
   "java": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)\n",
   "baseline_commit": "ac0720bb5581dd4ec636370451b07d082b4ad798",
-  "method": "JMH1.37 average time,3x1s warmup,5x1s measurements,2 fresh forks,gc profiler,same fixture/host/run; no performance gate"
+  "method": "JMH1.37 average time,3x1s warmup,5x1s measurements,2 fresh forks,gc profiler,same fixture/host/run; no performance gate",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "logical_cpus": 5,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "benchmark_source_sha256": "198025507e03aa8ddc6045abf2dc4d21f6593af71ee1ab75e0e86f39aedfad20"
 }

@@ -1,0 +1,291 @@
+{
+  "date": "2026-12-07",
+  "owner": "reader-parser-optimize-20261207",
+  "version": "0.1.1",
+  "code_commit": "684cd7abea03d2394458a0aebbfb04a5f4f1a4d3",
+  "baseline_commit": "ac0720bb5581dd4ec636370451b07d082b4ad798",
+  "changes": [
+    "Reuse whole String input or direct substring instead of StringBuilder/copy chains when valid bounds permit.",
+    "Replace BigDecimal regex/Matcher and exponent BigInteger with a one-pass ASCII grammar/exponent check. Syntax failures retain priority over overflow.",
+    "Numeric conversion remains Java standard library; no floating rounding algorithm change."
+  ],
+  "jmh": {
+    "tool": "JMH1.37",
+    "protocol": "3x1s warmup,5x1s measurement,2 fresh forks,gc profiler,same eight rotating fixtures/samehost/run,fixed256MiBheap",
+    "environment": {
+      "dependencies": [
+        {
+          "name": "commons-math3-3.6.1.jar",
+          "sha256": "1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308"
+        },
+        {
+          "name": "jmh-core-1.37.jar",
+          "sha256": "dc0eaf2bbf0036a70b60798c785d6e03a9daf06b68b8edb0f1ba9eb3421baeb3"
+        },
+        {
+          "name": "jmh-generator-annprocess-1.37.jar",
+          "sha256": "6a5604b5b804e0daca1145df1077609321687734a8b49387e49f10557c186c77"
+        },
+        {
+          "name": "jopt-simple-5.0.4.jar",
+          "sha256": "df26cc58f235f477db07f753ba5a3ab243ebe5789d9f89ecf68dd62ea9a66c28"
+        },
+        {
+          "name": "jackson-core-2.15.3.jar",
+          "sha256": "51fab7aad51ed588482edc507fd542747936c5094d1ab76ed21ddb63b96b610d"
+        }
+      ],
+      "java": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)\n",
+      "baseline_commit": "ac0720bb5581dd4ec636370451b07d082b4ad798",
+      "method": "JMH1.37 average time,3x1s warmup,5x1s measurements,2 fresh forks,gc profiler,same fixture/host/run; no performance gate",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "machine": "x86_64",
+      "logical_cpus": 5,
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "benchmark_source_sha256": "198025507e03aa8ddc6045abf2dc4d21f6593af71ee1ab75e0e86f39aedfad20"
+    },
+    "results": [
+      {
+        "workload": "decimalChars",
+        "baseline_ns": 212.01537503201703,
+        "optimized_ns": 114.69124176481735,
+        "original_ns": 84.84748116455202,
+        "speedup": 1.8485751114873255,
+        "baseline_B_op": 565.0014599155652,
+        "optimized_B_op": 277.0007901997965,
+        "allocation_reduction_fraction": 0.5097343814984266,
+        "baseline_error_ns": 12.725603789717438,
+        "optimized_error_ns": 6.158251880354035
+      },
+      {
+        "workload": "decimalSlice",
+        "baseline_ns": 213.0333712844722,
+        "optimized_ns": 90.05909820570164,
+        "original_ns": 97.06358888024702,
+        "speedup": 2.365484171270383,
+        "baseline_B_op": 565.0014676427866,
+        "optimized_B_op": 217.00062209981678,
+        "allocation_reduction_fraction": 0.615929100139945,
+        "baseline_error_ns": 10.315559719687622,
+        "optimized_error_ns": 3.704311413917668
+      },
+      {
+        "workload": "decimalString",
+        "baseline_ns": 208.29332813806542,
+        "optimized_ns": 83.811594400234,
+        "original_ns": 92.63918190254432,
+        "speedup": 2.485256719295676,
+        "baseline_B_op": 565.0014376984967,
+        "optimized_B_op": 159.00057927039748,
+        "allocation_reduction_fraction": 0.718583761630629,
+        "baseline_error_ns": 12.113151192201691,
+        "optimized_error_ns": 3.3386374462700004
+      },
+      {
+        "workload": "doubleString",
+        "baseline_ns": 144.72787500418318,
+        "optimized_ns": 104.27575733079345,
+        "original_ns": 42.38737513610563,
+        "speedup": 1.3879340578180954,
+        "baseline_B_op": 350.0010004190816,
+        "optimized_B_op": 232.00071961089617,
+        "allocation_reduction_fraction": 0.3371426957834267,
+        "baseline_error_ns": 12.394354932135778,
+        "optimized_error_ns": 5.06665078248162
+      }
+    ],
+    "raw_results": "experiments/reader-number-parser-re/benchmark/results.json",
+    "limits": "Bounded fixture mix,sharedhost,Java21; timing not a CI gate or global Android/performance claim. Original FastDoubleParser remains faster for doubleString and decimalChars."
+  },
+  "accuracy": {
+    "direct_baseline_comparison": {
+      "checks": 474093,
+      "overloads": 30,
+      "failures": 0,
+      "intentional_strict_hex_differences": 0,
+      "intentional_valid_hex_fixes": 0,
+      "seed": 5391692
+    },
+    "against_original": {
+      "version": "0.1.1",
+      "java": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)\n",
+      "independent": {
+        "independent_checks": 1021,
+        "failures": 0
+      },
+      "oracle_sha256": "51fab7aad51ed588482edc507fd542747936c5094d1ab76ed21ddb63b96b610d",
+      "compatibility": {
+        "checks": 474093,
+        "overloads": 30,
+        "failures": 0,
+        "intentional_strict_hex_differences": 2742,
+        "intentional_valid_hex_fixes": 0,
+        "seed": 5391692
+      },
+      "license_files_verified": 7,
+      "runtime_dependency": "Java standard library only",
+      "apk_dependency_replaced": false,
+      "jar_sha256": "a46ff9862d498af3acb0f8f9cf0ff3185c76c601b4ed24841413cd8ceedfb757",
+      "jar_bytes": 23308
+    },
+    "ci": {
+      "version": "0.1.1",
+      "code_commit": "684cd7abea03d2394458a0aebbfb04a5f4f1a4d3",
+      "run_id": 47895521941,
+      "results": [
+        {
+          "java": 8,
+          "id": 146896901805,
+          "independent_checks": {
+            "independent_checks": 1021,
+            "failures": 0
+          },
+          "checks": {
+            "checks": 474093,
+            "overloads": 30,
+            "failures": 0,
+            "intentional_strict_hex_differences": 2566,
+            "intentional_valid_hex_fixes": 16,
+            "seed": 5391692
+          },
+          "jar": {
+            "jar": "/home/runner/work/-parallel-bible-reader/-parallel-bible-reader/experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.1.jar",
+            "sha256": "fc5dcf91fd92e8debcc3550a697f33e3d259a939c009a9714d9bf2c7fbec3d7a",
+            "bytes": 23313
+          }
+        },
+        {
+          "java": 17,
+          "id": 146896902398,
+          "independent_checks": {
+            "independent_checks": 1021,
+            "failures": 0
+          },
+          "checks": {
+            "checks": 474093,
+            "overloads": 30,
+            "failures": 0,
+            "intentional_strict_hex_differences": 2566,
+            "intentional_valid_hex_fixes": 16,
+            "seed": 5391692
+          },
+          "jar": {
+            "jar": "/home/runner/work/-parallel-bible-reader/-parallel-bible-reader/experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.1.jar",
+            "sha256": "a46ff9862d498af3acb0f8f9cf0ff3185c76c601b4ed24841413cd8ceedfb757",
+            "bytes": 23308
+          }
+        },
+        {
+          "java": 21,
+          "id": 146896902377,
+          "independent_checks": {
+            "independent_checks": 1021,
+            "failures": 0
+          },
+          "checks": {
+            "checks": 474093,
+            "overloads": 30,
+            "failures": 0,
+            "intentional_strict_hex_differences": 2742,
+            "intentional_valid_hex_fixes": 0,
+            "seed": 5391692
+          },
+          "jar": {
+            "jar": "/home/runner/work/-parallel-bible-reader/-parallel-bible-reader/experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.1.jar",
+            "sha256": "a46ff9862d498af3acb0f8f9cf0ff3185c76c601b4ed24841413cd8ceedfb757",
+            "bytes": 23308
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16094026203,
+          "node_id": "MDg6QXJ0aWZhY3QxNjA5NDAyNjIwMw==",
+          "name": "ReaderNumberParserRE-java-8-review",
+          "size_in_bytes": 18508,
+          "url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16094026203",
+          "archive_download_url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16094026203/zip",
+          "expired": false,
+          "digest": "sha256:155724677d2bd481833232c93def2fed0dca599f0c975824948b23f91c69938a",
+          "created_at": "2026-12-07T18:51:49Z",
+          "updated_at": "2026-12-07T18:51:49Z",
+          "expires_at": "2027-01-06T18:51:48Z",
+          "workflow_run": {
+            "id": 47895521941,
+            "repository_id": 1429613748,
+            "head_repository_id": 1429613748,
+            "head_branch": "project/parallel-reader",
+            "head_sha": "684cd7abea03d2394458a0aebbfb04a5f4f1a4d3"
+          }
+        },
+        {
+          "id": 16093444318,
+          "node_id": "MDg6QXJ0aWZhY3QxNjA5MzQ0NDMxOA==",
+          "name": "ReaderNumberParserRE-java-17-review",
+          "size_in_bytes": 18514,
+          "url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16093444318",
+          "archive_download_url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16093444318/zip",
+          "expired": false,
+          "digest": "sha256:9b255adfcd6d99f81caef9273aa5e6540550c4cea8f3a1c1640e87325deced49",
+          "created_at": "2026-12-07T18:51:46Z",
+          "updated_at": "2026-12-07T18:51:46Z",
+          "expires_at": "2027-01-06T18:51:45Z",
+          "workflow_run": {
+            "id": 47895521941,
+            "repository_id": 1429613748,
+            "head_repository_id": 1429613748,
+            "head_branch": "project/parallel-reader",
+            "head_sha": "684cd7abea03d2394458a0aebbfb04a5f4f1a4d3"
+          }
+        },
+        {
+          "id": 16093088072,
+          "node_id": "MDg6QXJ0aWZhY3QxNjA5MzA4ODA3Mg==",
+          "name": "ReaderNumberParserRE-java-21-review",
+          "size_in_bytes": 18520,
+          "url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16093088072",
+          "archive_download_url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16093088072/zip",
+          "expired": false,
+          "digest": "sha256:8294f52e7370d2a71ff993f75bbb04992ee6331094ab213d05e145b545a13252",
+          "created_at": "2026-12-07T18:51:51Z",
+          "updated_at": "2026-12-07T18:51:51Z",
+          "expires_at": "2027-01-06T18:51:50Z",
+          "workflow_run": {
+            "id": 47895521941,
+            "repository_id": 1429613748,
+            "head_repository_id": 1429613748,
+            "head_branch": "project/parallel-reader",
+            "head_sha": "684cd7abea03d2394458a0aebbfb04a5f4f1a4d3"
+          }
+        }
+      ],
+      "notes": "All three jobs pass; same documented original-library semantic differences as RE0.1.0. Direct local baseline comparison has no differences."
+    },
+    "same_original_semantic_differences_as_0_1_0": true
+  },
+  "package_rebuild": {
+    "offline": true,
+    "independent_checks": 1021,
+    "rebuilt_JAR_matches_delivered_bytes": true
+  },
+  "downloadable_outputs": {
+    "ReaderNumberParserRE-0.1.1.jar": {
+      "bytes": 23308,
+      "sha256": "a46ff9862d498af3acb0f8f9cf0ff3185c76c601b4ed24841413cd8ceedfb757"
+    },
+    "ReaderNumberParserRE-0.1.1-source-and-benchmarks.zip": {
+      "bytes": 103522,
+      "sha256": "73bad121a5b27e43f0188ae9101c9f409e9e4fa2faf93478af97973873096403"
+    }
+  },
+  "preservation": "Original seven licence/notice byte identities preserved and verified; no reader runtime/Rust lock/APK/corpus/edition/user store/canonical feed/other automation work changed. No merge/deploy/access/public signing or publication.",
+  "overall_project_release_ready": false,
+  "project_verification": {
+    "run_id": 47895522124,
+    "job_id": 146896904255,
+    "source_commit": "684cd7abea03d2394458a0aebbfb04a5f4f1a4d3",
+    "status": "success",
+    "actual_logs_inspected": true,
+    "scope": "existing source/browser suite; edition84+116 hashes,Notes/fonts/actions/highlights/media,quiz,four columns,prayer; package build skipped by unchanged product inputs"
+  }
+}

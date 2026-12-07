@@ -21,11 +21,12 @@ The oracle is the shaded reference actually associated with the APK's Jackson 2.
 
 - Differential tests compare IEEE raw double/float bits (signed zero and NaN included), exact BigInteger values, BigDecimal unscaled value **and scale**, and exception classes. Exception message text is not a general compatibility contract; selected stable error messages have independent regression assertions.
 - The original radix16 bulk path sometimes accepts malformed input (for example `1234567.` becomes `1234566e` hexadecimal). RE intentionally rejects non-hex input. Those differences are counted separately, never presented as identical behavior. New parser consumers must accept this stricter grammar.
+- Java8/17 reference paths reject two valid mixed-case hex regression inputs: `02eDF241E3D` and `C25CCdeF49`. RE returns 201312181821 and 834780655433 respectively. Exact known reference defects are counted separately; arbitrary differences still fail. Java21 reference accepts these values.
 - The original CharSequence BigInteger fallback for radices other than10/16 uses length as an end index, unlike char[]/byte[] and the other APIs. RE explicitly preserves that observed quirk. For ordinary offset/length semantics use the array overloads or slice a CharSequence first and use its whole-input overload. It is documented, tested, and not silently 'fixed'.
 - BigDecimal exponent magnitudes above Integer.MAX_VALUE are rejected as observed even if a newer JDK would represent the resulting scale. Some original empty-input/invalid-bounds/type-specific exceptions are retained. Extreme memory/size limits, adversarial CharSequence mutation, identical allocations and performance are not established.
 - No fast-path algorithm or speed equivalence is asserted. This wrapper may allocate strings and run slower. It has not been substituted into the reader.
 
-Local Java21 verification: 473937 comparisons across30 overloads, 471195 matching results/exceptions, 2742 intentional stricter malformed-hex rejections, zero unexplained mismatches; 1015 independent checks including concurrency, without the reference JAR. Random seed5391692 is fixed. CI results are recorded in the project progress report rather than assumed here.
+Local Java21 verification: 474093 comparisons across30 overloads; matching results/exceptions and intentional differences are counted separately, with zero unexplained mismatches on the measured Java21 run; 1017 independent checks including concurrency, without the reference JAR. Random seed5391692 is fixed. CI results are recorded in the project progress report rather than assumed here.
 
 ## Build and test
 

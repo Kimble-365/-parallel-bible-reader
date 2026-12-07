@@ -24,6 +24,8 @@ public class IndependentTest {
   equal(IntegerParserRE.parseBigInteger("!10?",1,2,2),BigInteger.ONE);
   equal(IntegerParserRE.parseBigInteger("١",2),BigInteger.ONE);
   equal(DoubleParserRE.parseDouble(new StringBuilder("!2.5?"),1,3),2.5);
+  equal(IntegerParserRE.parseBigInteger("02eDF241E3D",16),new BigInteger("201312181821"));
+  equal(IntegerParserRE.parseBigInteger("C25CCdeF49".toCharArray(),16),new BigInteger("834780655433"));
   ExecutorService pool=Executors.newFixedThreadPool(4);
   try {java.util.List<Future<Boolean>> results=new java.util.ArrayList<>();
    for(int i=0;i<1000;i++)results.add(pool.submit(()->DoubleParserRE.parseDouble("1.25")==1.25 && DecimalParserRE.parseBigDecimal("12.50").scale()==2));

@@ -31,7 +31,25 @@ def dex_packages(data):
         if re.fullmatch(r'L[\w$/]+;', text):
             package = text[1:-1].rsplit('/', 1)[0].replace('/', '.')
             groups[package] += 1
-    return dict(sorted(groups.items()))
+    type_count, type_offset = struct.unpack_from('<II', data, 64)
+    class_count, class_offset = struct.unpack_from('<II', data, 96)
+    defined = collections.Counter()
+    for i in range(class_count):
+        type_id = struct.unpack_from('<I', data, class_offset + 32*i)[0]
+        if type_id >= type_count: raise ValueError('Invalid DEX class type')
+        string_id = struct.unpack_from('<I', data, type_offset + 4*type_id)[0]
+        if string_id >= count: raise ValueError('Invalid DEX descriptor index')
+        at = struct.unpack_from('<I', data, offset + 4*string_id)[0]
+        for _ in range(5):
+            value = data[at]; at += 1
+            if value < 128: break
+        else: raise ValueError('Invalid DEX length')
+        text = data[at:data.index(b'\0', at)].decode('ascii')
+        if not re.fullmatch(r'L[\w$/]+;', text): raise ValueError('Invalid class descriptor')
+        package = text[1:-1].rsplit('/', 1)[0].replace('/', '.') if '/' in text else '(default)'
+        defined[package] += 1
+    return {'descriptor_packages': dict(sorted(groups.items())),
+            'defined_packages': dict(sorted(defined.items())), 'defined_classes': class_count}
 
 def inspect(path, expected_sha, aapt2=None):
     raw = Path(path).read_bytes()
@@ -52,14 +70,24 @@ def inspect(path, expected_sha, aapt2=None):
             manifest.append(item)
             if any(word in name.lower() for word in ('license','licence','notice','copyright')):
                 result['notices'].append(dict(item, original_base64=base64.b64encode(data).decode()))
-            if name.startswith('META-INF/') and name.endswith('.version'):
+            if name.startswith('META-INF/') and name.endswith(('.version', 'pom.properties', 'pom.xml')):
                 result['version_markers'].append(dict(item, value=data.decode('utf-8')))
             if name.endswith('.dex'):
-                result['dex'].append(dict(item, descriptor_packages=dex_packages(data)))
+                result['dex'].append(dict(item, **dex_packages(data)))
             if name.startswith('lib/') and name.endswith('.so'):
                 p = Path(temp)/'library.so'; p.write_bytes(data)
                 output = subprocess.run(['readelf','--dynamic','--wide',str(p)],check=True,capture_output=True,text=True).stdout
-                result['native_libraries'].append(dict(item, needed=re.findall(r'\(NEEDED\).*?\[(.*?)\]',output)))
+                symbols = {key: {'count': 0, 'samples': []} for key in ('cssparser::','cssparser_macros::','dtoa_short::','option_ext::','selectors::')}
+                proc = subprocess.Popen(['nm','--defined-only','--demangle',str(p)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+                for line in proc.stdout:
+                    for key, evidence in symbols.items():
+                        if key in line:
+                            evidence['count'] += 1
+                            if len(evidence['samples']) < 2: evidence['samples'].append(line.strip())
+                error = proc.stderr.read()
+                if proc.wait(): raise ValueError('Native symbol inspection failed: '+error)
+                result['native_libraries'].append(dict(item, needed=re.findall(r'\(NEEDED\).*?\[(.*?)\]',output), mpl_defined_symbol_evidence=symbols,
+                    symbol_limit='Absent named symbols do not establish absence of inlined/generated/stripped code or embedded source assets.'))
         result['member_manifest_sha256'] = sha(json.dumps(manifest,sort_keys=True,separators=(',',':')).encode())
     if aapt2:
         result['android_badging'] = subprocess.run([aapt2,'dump','badging',str(path)],check=True,capture_output=True,text=True).stdout

@@ -26,7 +26,18 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):m.inspect(p,h)
     def test_dex_descriptors(self):
         data=bytearray(112);data[:8]=b'dex\n035\0';struct.pack_into('<II',data,56,1,112);data+=struct.pack('<I',116);data+=b'\x11Landroidx/core/A;\0'
-        self.assertEqual(m.dex_packages(data),{'androidx.core':1})
+        self.assertEqual(m.dex_packages(data)['descriptor_packages'],{'androidx.core':1})
+        self.assertEqual(m.dex_packages(data)['defined_classes'],0)
+    def test_defined_classes_exclude_references(self):
+        data=bytearray(112);data[:8]=b'dex\n035\0'
+        struct.pack_into('<II',data,56,2,112);struct.pack_into('<II',data,64,2,120)
+        struct.pack_into('<II',data,96,1,128)
+        data+=struct.pack('<II',160,176)+struct.pack('<II',0,1)
+        data+=struct.pack('<I',0)+bytes(28)
+        data+=b'\x0eLapp/Actual;\0';data+=bytes(176-len(data));data+=b'\x10Ljava/lang/Object;\0'
+        result=m.dex_packages(data)
+        self.assertEqual(result['defined_packages'],{'app':1})
+        self.assertIn('java.lang',result['descriptor_packages'])
     def test_malformed_dex_fails(self):
         with self.assertRaises(ValueError):m.dex_packages(b'wrong')
 if __name__=='__main__':unittest.main()

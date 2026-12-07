@@ -1,0 +1,120 @@
+Double CharSequence [0, 0] ERR NumberFormatException:illegal syntax
+Double CharSequence [1, 0] ERR NumberFormatException:illegal syntax
+Double CharSequence [-1, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double CharSequence [-1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double CharSequence [0, -1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double CharSequence [2, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double CharSequence [1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double CharSequence [0, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double CharSequence [2147483647, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double char[] [0, 0] ERR NumberFormatException:illegal syntax
+Double char[] [1, 0] ERR NumberFormatException:illegal syntax
+Double char[] [-1, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double char[] [-1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double char[] [0, -1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double char[] [2, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double char[] [1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double char[] [0, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double char[] [2147483647, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double byte[] [0, 0] ERR NumberFormatException:illegal syntax
+Double byte[] [1, 0] ERR NumberFormatException:illegal syntax
+Double byte[] [-1, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double byte[] [-1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double byte[] [0, -1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double byte[] [2, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double byte[] [1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double byte[] [0, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+Double byte[] [2147483647, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float CharSequence [0, 0] ERR NumberFormatException:illegal syntax
+Float CharSequence [1, 0] ERR NumberFormatException:illegal syntax
+Float CharSequence [-1, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float CharSequence [-1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float CharSequence [0, -1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float CharSequence [2, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float CharSequence [1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float CharSequence [0, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float CharSequence [2147483647, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float char[] [0, 0] ERR NumberFormatException:illegal syntax
+Float char[] [1, 0] ERR NumberFormatException:illegal syntax
+Float char[] [-1, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float char[] [-1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float char[] [0, -1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float char[] [2, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float char[] [1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float char[] [0, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float char[] [2147483647, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float byte[] [0, 0] ERR NumberFormatException:illegal syntax
+Float byte[] [1, 0] ERR NumberFormatException:illegal syntax
+Float byte[] [-1, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float byte[] [-1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float byte[] [0, -1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float byte[] [2, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float byte[] [1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float byte[] [0, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+Float byte[] [2147483647, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigDecimal CharSequence [0, 0] ERR NumberFormatException:illegal syntax
+BigDecimal CharSequence [1, 0] ERR NumberFormatException:illegal syntax
+BigDecimal CharSequence [-1, 0] ERR NumberFormatException:illegal syntax
+BigDecimal CharSequence [-1, 1] ERR StringIndexOutOfBoundsException:Index -1 out of bounds for length 1
+BigDecimal CharSequence [0, -1] ERR NumberFormatException:illegal syntax
+BigDecimal CharSequence [2, 0] ERR NumberFormatException:illegal syntax
+BigDecimal CharSequence [1, 1] ERR StringIndexOutOfBoundsException:Index 1 out of bounds for length 1
+BigDecimal CharSequence [0, 2] ERR StringIndexOutOfBoundsException:Index 1 out of bounds for length 1
+BigDecimal CharSequence [2147483647, 2] ERR NumberFormatException:illegal syntax
+BigDecimal char[] [0, 0] ERR NumberFormatException:illegal syntax
+BigDecimal char[] [1, 0] ERR NumberFormatException:illegal syntax
+BigDecimal char[] [-1, 0] ERR NumberFormatException:illegal syntax
+BigDecimal char[] [-1, 1] ERR ArrayIndexOutOfBoundsException:Index -1 out of bounds for length 1
+BigDecimal char[] [0, -1] ERR NumberFormatException:illegal syntax
+BigDecimal char[] [2, 0] ERR NumberFormatException:illegal syntax
+BigDecimal char[] [1, 1] ERR ArrayIndexOutOfBoundsException:Index 1 out of bounds for length 1
+BigDecimal char[] [0, 2] ERR ArrayIndexOutOfBoundsException:Index 1 out of bounds for length 1
+BigDecimal char[] [2147483647, 2] ERR NumberFormatException:illegal syntax
+BigDecimal byte[] [0, 0] ERR NumberFormatException:illegal syntax
+BigDecimal byte[] [1, 0] ERR NumberFormatException:illegal syntax
+BigDecimal byte[] [-1, 0] ERR NumberFormatException:illegal syntax
+BigDecimal byte[] [-1, 1] ERR ArrayIndexOutOfBoundsException:Index -1 out of bounds for length 1
+BigDecimal byte[] [0, -1] ERR NumberFormatException:illegal syntax
+BigDecimal byte[] [2, 0] ERR NumberFormatException:illegal syntax
+BigDecimal byte[] [1, 1] ERR ArrayIndexOutOfBoundsException:Index 1 out of bounds for length 1
+BigDecimal byte[] [0, 2] ERR ArrayIndexOutOfBoundsException:Index 1 out of bounds for length 1
+BigDecimal byte[] [2147483647, 2] ERR NumberFormatException:illegal syntax
+BigInteger CharSequence [0, 0] OK 0
+BigInteger CharSequence [1, 0] ERR StringIndexOutOfBoundsException:Index 1 out of bounds for length 1
+BigInteger CharSequence [-1, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger CharSequence [-1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger CharSequence [0, -1] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger CharSequence [2, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger CharSequence [1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger CharSequence [0, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger CharSequence [2147483647, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger char[] [0, 0] OK 0
+BigInteger char[] [1, 0] ERR ArrayIndexOutOfBoundsException:Index 1 out of bounds for length 1
+BigInteger char[] [-1, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger char[] [-1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger char[] [0, -1] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger char[] [2, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger char[] [1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger char[] [0, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger char[] [2147483647, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger byte[] [0, 0] OK 0
+BigInteger byte[] [1, 0] ERR ArrayIndexOutOfBoundsException:Index 1 out of bounds for length 1
+BigInteger byte[] [-1, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger byte[] [-1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger byte[] [0, -1] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger byte[] [2, 0] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger byte[] [1, 1] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger byte[] [0, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+BigInteger byte[] [2147483647, 2] ERR IllegalArgumentException:offset < 0 or length > str.length
+unicode CharSequence 2 1
+unicode CharSequence 10 java.lang.NumberFormatException: illegal syntax
+unicode CharSequence 16 java.lang.NumberFormatException: illegal syntax
+unicode CharSequence 36 1
+unicode char[] 2 1
+unicode char[] 10 java.lang.NumberFormatException: illegal syntax
+unicode char[] 16 java.lang.ArrayIndexOutOfBoundsException: Index 1633 out of bounds for length 256
+unicode char[] 36 1
+unicode byte[] 2 java.lang.NumberFormatException: For input string: "Ù¡" under radix 2
+unicode byte[] 10 java.lang.NumberFormatException: illegal syntax
+unicode byte[] 16 java.lang.NumberFormatException: illegal syntax
+unicode byte[] 36 java.lang.NumberFormatException: For input string: "Ù¡" under radix 36

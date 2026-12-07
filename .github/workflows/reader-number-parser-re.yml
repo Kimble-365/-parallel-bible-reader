@@ -1,0 +1,36 @@
+name: ReaderNumberParserRE compatibility review
+on:
+  push:
+    branches: ['project/parallel-reader']
+    paths: ['experiments/reader-number-parser-re/**', '.github/workflows/reader-number-parser-re.yml']
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['8', '17', '21']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Fetch immutable differential reference (not a runtime dependency)
+        run: curl -fsSL --retry 2 --max-time 60 https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.15.3/jackson-core-2.15.3.jar -o "$RUNNER_TEMP/jackson-core.jar"
+      - name: Verify originals, build, and run independent and differential tests
+        run: python experiments/reader-number-parser-re/build.py --oracle "$RUNNER_TEMP/jackson-core.jar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ReaderNumberParserRE-java-${{ matrix.java }}-review
+          path: |
+            experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.0.jar
+            experiments/reader-number-parser-re/build/validation.json
+          retention-days: 30
+          if-no-files-found: error

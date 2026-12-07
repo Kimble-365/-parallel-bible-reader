@@ -1,0 +1,53 @@
+{
+  "files": [
+    {
+      "path": "notices/FastDoubleParser-522be16-MIT-LICENSE.txt",
+      "bytes": 1090,
+      "sha256": "5f7260e2124be5a560d2c5ec1824475f76bb02dcb352b7f4848a1d702948007c"
+    },
+    {
+      "path": "notices/apk-originals/FastDoubleParser-LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "notices/apk-originals/FastDoubleParser-NOTICE",
+      "bytes": 1704,
+      "sha256": "2ab080dba155f30307a3ad98a6b0ab6526fd1f6745de92436ad54dba8a7940f9"
+    },
+    {
+      "path": "notices/apk-originals/annotation-LICENSE.txt",
+      "bytes": 10175,
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "notices/apk-originals/bigint-LICENSE",
+      "bytes": 1274,
+      "sha256": "800a2a1fa6141763161e6d9ea5ceb283152ef3695dad10cee7243b63b9986c9f"
+    },
+    {
+      "path": "notices/apk-originals/lifecycle-common-LICENSE.txt",
+      "bytes": 10175,
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+    },
+    {
+      "path": "notices/jackson-core-2.15.3-NOTICE.txt",
+      "bytes": 1227,
+      "sha256": "0a0042db627fe915c6a1d9ef74927af5081446063e8888494be6718d692dd2b8"
+    }
+  ],
+  "apk_sha256": "e0418e908c379103daff9d766d7b477115da697df3cfd68fbc0698933253ae58",
+  "apk_code_commit": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
+  "original_apk_notice_origin": "editor-notes/research/android-apk-evidence-20261207/manifest.json in Parallel Bible Reader",
+  "mit_source": {
+    "repository": "wrandelshofer/FastDoubleParser",
+    "commit": "522be16e145f43308c43b23094e31d5efcaa580e",
+    "path": "LICENSE",
+    "git_blob_sha1": "b952bb9235d4d7456b38d5ba41bac408c4fb1803"
+  },
+  "oracle": {
+    "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.15.3/jackson-core-2.15.3.jar",
+    "sha256": "51fab7aad51ed588482edc507fd542747936c5094d1ab76ed21ddb63b96b610d"
+  },
+  "source_jar_sha256": "31cb17527c55716c59fb0a10736b1b29306b4db0de8476e1ab6e54f85fe4ff55"
+}

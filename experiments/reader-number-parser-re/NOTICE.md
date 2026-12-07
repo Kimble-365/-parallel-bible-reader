@@ -1,0 +1,9 @@
+# ReaderNumberParserRE 0.1.0
+
+New namespace: org.kimble365.reader.re.numbers. The new compatibility facade uses Java standard numeric conversion and newly written input/grammar adaptation code. It does not contain upstream FastDoubleParser algorithms or tables and does not link to Jackson/FastDoubleParser at runtime. New files follow this repository's MIT licence (LICENSE).
+
+The shaded FastDoubleParser classes from Jackson-core 2.15.3 are a separately fetched, hash-pinned differential test oracle. Their original identities, terms and copyright holders are preserved, not renamed away. The original JAR is not included in the successor JAR or downloadable source package.
+
+notices/apk-originals preserves the five actual Android APK notice files unchanged: FastDoubleParser-LICENSE (Apache-2.0 text), FastDoubleParser-NOTICE (MIT attribution and upstream links), bigint-LICENSE (BSD-2-Clause), and both AndroidX Apache-2.0 texts. The Jackson original source NOTICE and the exact MIT text at FastDoubleParser revision 522be16e145f43308c43b23094e31d5efcaa580e are included as additional provenance, not replacements for the APK originals. Their hashes and origins are recorded in notices/provenance.json.
+
+This new implementation does not retroactively resolve the old APK's inconsistent notice packaging or any other component's source/distribution duties. It is not a relabelled claim of ownership of upstream code. No formal independent-team clean-room certification, performance parity or Android integration validation is asserted.

@@ -1,0 +1,55 @@
+# ReaderNumberParserRE 0.1.0
+
+A separately named, behavior-based Java successor to the four public FastDoubleParser parser facades shaded in Jackson-core 2.15.3. Examiner 0.1.0 was used for fingerprinting, confidence-tagged evidence storage and specification synthesis. Original parser implementation source/decompiler listings were not copied. This is not a relabelled upstream build and not an organizational clean-room certification.
+
+## API mapping
+
+| Original shaded class | New class in `org.kimble365.reader.re.numbers` |
+|---|---|
+| JavaDoubleParser | DoubleParserRE |
+| JavaFloatParser | FloatParserRE |
+| JavaBigDecimalParser | DecimalParserRE |
+| JavaBigIntegerParser | IntegerParserRE |
+
+All 30 public parsing overloads are represented: CharSequence, char[] and byte[]; whole input and offset/length; BigInteger radix overloads. Method names/return types stay parseDouble, parseFloat, parseBigDecimal, parseBigInteger. Renaming requires source-level import/adapter changes; this is **not binary drop-in replacement** for already compiled Jackson classes. The reader's current dependencies and APK remain unchanged.
+
+The runtime depends only on the Java standard library. The implementation uses standard numeric conversion plus newly written grammar/input adaptation. Classes target Java 8 bytecode; CI checks Java 8, 17 and 21. Android/D8/device integration is not claimed. Source/readable notices are bundled; see NOTICE.md and notices/provenance.json.
+
+## Compatibility boundaries
+
+The oracle is the shaded reference actually associated with the APK's Jackson 2.15.3 identity, not every newer/older standalone FastDoubleParser release. Reference JAR SHA-256: `51fab7aad51ed588482edc507fd542747936c5094d1ab76ed21ddb63b96b610d`.
+
+- Differential tests compare IEEE raw double/float bits (signed zero and NaN included), exact BigInteger values, BigDecimal unscaled value **and scale**, and exception classes. Exception message text is not a general compatibility contract; selected stable error messages have independent regression assertions.
+- The original radix16 bulk path sometimes accepts malformed input (for example `1234567.` becomes `1234566e` hexadecimal). RE intentionally rejects non-hex input. Those differences are counted separately, never presented as identical behavior. New parser consumers must accept this stricter grammar.
+- The original CharSequence BigInteger fallback for radices other than10/16 uses length as an end index, unlike char[]/byte[] and the other APIs. RE explicitly preserves that observed quirk. For ordinary offset/length semantics use the array overloads or slice a CharSequence first and use its whole-input overload. It is documented, tested, and not silently 'fixed'.
+- BigDecimal exponent magnitudes above Integer.MAX_VALUE are rejected as observed even if a newer JDK would represent the resulting scale. Some original empty-input/invalid-bounds/type-specific exceptions are retained. Extreme memory/size limits, adversarial CharSequence mutation, identical allocations and performance are not established.
+- No fast-path algorithm or speed equivalence is asserted. This wrapper may allocate strings and run slower. It has not been substituted into the reader.
+
+Local Java21 verification: 473937 comparisons across30 overloads, 471195 matching results/exceptions, 2742 intentional stricter malformed-hex rejections, zero unexplained mismatches; 1015 independent checks including concurrency, without the reference JAR. Random seed5391692 is fixed. CI results are recorded in the project progress report rather than assumed here.
+
+## Build and test
+
+Requires Python3 and a JDK (Java8 or newer). A runtime with the jdk.compiler module can also compile through `java com.sun.tools.javac.Main` when no javac launcher is on PATH.
+
+```sh
+python build.py
+# Builds and runs independent tests without upstream code or network access.
+
+curl -fL https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.15.3/jackson-core-2.15.3.jar -o /tmp/jackson-core-2.15.3.jar
+python build.py --oracle /tmp/jackson-core-2.15.3.jar
+# Refuses a reference JAR with a different SHA-256.
+```
+
+Outputs: build/ReaderNumberParserRE-0.1.0.jar and build/validation.json. Original notice hashes are verified before compilation and the reference JAR is never bundled. Build JAR entries have fixed ZIP timestamps. Compiler/runtime versions can produce different class bytes; no cross-compiler byte-identical claim.
+
+Example:
+
+```java
+import org.kimble365.reader.re.numbers.DoubleParserRE;
+import org.kimble365.reader.re.numbers.DecimalParserRE;
+// 3.0 and BigDecimal with scale4:
+double value = DoubleParserRE.parseDouble("0x1.8p1");
+java.math.BigDecimal exact = DecimalParserRE.parseBigDecimal("1.2300");
+```
+
+Examiner outputs, coverage checklist, finding ledger, probes and specification are under spec/. The original tool is privately owned Kimble-365/E-REVELATION at commit798fe90cdc0a8c680ba7051458c21bad8be31ada; its implementation is not redistributed here. The JSON evidence export can be inspected without access to the tool. A SQLite evidence DB is included in the downloadable work package, not required by the runtime.

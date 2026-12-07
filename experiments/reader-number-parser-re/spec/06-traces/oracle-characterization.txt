@@ -1,0 +1,172 @@
+Double		ERR	java.lang.NumberFormatException:illegal syntax
+Double	MA==	OK	bits:0
+Double	LTA=	OK	bits:8000000000000000
+Double	KzA=	OK	bits:0
+Double	IDEg	OK	bits:3ff0000000000000
+Double	CTEK	OK	bits:3ff0000000000000
+Double	TmFO	OK	bits:7ff8000000000000
+Double	K05hTg==	OK	bits:7ff8000000000000
+Double	LU5hTg==	OK	bits:7ff8000000000000
+Double	SW5maW5pdHk=	OK	bits:7ff0000000000000
+Double	K0luZmluaXR5	OK	bits:7ff0000000000000
+Double	LUluZmluaXR5	OK	bits:fff0000000000000
+Double	MWY=	OK	bits:3ff0000000000000
+Double	MWQ=	OK	bits:3ff0000000000000
+Double	MHgxLjhwMQ==	OK	bits:4008000000000000
+Double	MV8wMDA=	ERR	java.lang.NumberFormatException:illegal syntax
+Double	2aE=	ERR	java.lang.NumberFormatException:illegal syntax
+Double	77yR77yS	ERR	java.lang.NumberFormatException:illegal syntax
+Double	MQA=	OK	bits:3ff0000000000000
+Double	ADE=	OK	bits:3ff0000000000000
+Double	MWUyMTQ3NDgzNjQ4	OK	bits:7ff0000000000000
+Double	MGUyMTQ3NDgzNjQ4	OK	bits:0
+Double	MWUtMjE0NzQ4MzY0OA==	OK	bits:0
+Double	MGUtMjE0NzQ4MzY0OA==	OK	bits:0
+Double	LTEuMjM0NTY3ODkwMTIzNDU2Nzg5ZS0yMDA=	OK	bits:966e3d71f622be95
+Double	ZmY=	ERR	java.lang.NumberFormatException:illegal syntax
+Double	K2Zm	ERR	java.lang.NumberFormatException:illegal syntax
+Double	LWZm	ERR	java.lang.NumberFormatException:illegal syntax
+Double slice [-1, 1] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+Double slice [0, -1] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+Double slice [2, 0] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+Double slice [1, 1] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+Double slice [0, 2] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+Double slice [2147483647, 2] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+Float		ERR	java.lang.NumberFormatException:illegal syntax
+Float	MA==	OK	bits:0
+Float	LTA=	OK	bits:80000000
+Float	KzA=	OK	bits:0
+Float	IDEg	OK	bits:3f800000
+Float	CTEK	OK	bits:3f800000
+Float	TmFO	OK	bits:7fc00000
+Float	K05hTg==	OK	bits:7fc00000
+Float	LU5hTg==	OK	bits:7fc00000
+Float	SW5maW5pdHk=	OK	bits:7f800000
+Float	K0luZmluaXR5	OK	bits:7f800000
+Float	LUluZmluaXR5	OK	bits:ff800000
+Float	MWY=	OK	bits:3f800000
+Float	MWQ=	OK	bits:3f800000
+Float	MHgxLjhwMQ==	OK	bits:40400000
+Float	MV8wMDA=	ERR	java.lang.NumberFormatException:illegal syntax
+Float	2aE=	ERR	java.lang.NumberFormatException:illegal syntax
+Float	77yR77yS	ERR	java.lang.NumberFormatException:illegal syntax
+Float	MQA=	OK	bits:3f800000
+Float	ADE=	OK	bits:3f800000
+Float	MWUyMTQ3NDgzNjQ4	OK	bits:7f800000
+Float	MGUyMTQ3NDgzNjQ4	OK	bits:0
+Float	MWUtMjE0NzQ4MzY0OA==	OK	bits:0
+Float	MGUtMjE0NzQ4MzY0OA==	OK	bits:0
+Float	LTEuMjM0NTY3ODkwMTIzNDU2Nzg5ZS0yMDA=	OK	bits:80000000
+Float	ZmY=	ERR	java.lang.NumberFormatException:illegal syntax
+Float	K2Zm	ERR	java.lang.NumberFormatException:illegal syntax
+Float	LWZm	ERR	java.lang.NumberFormatException:illegal syntax
+Float slice [-1, 1] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+Float slice [0, -1] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+Float slice [2, 0] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+Float slice [1, 1] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+Float slice [0, 2] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+Float slice [2147483647, 2] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+BigDecimal		ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	MA==	OK	0
+BigDecimal	LTA=	OK	0
+BigDecimal	KzA=	OK	0
+BigDecimal	IDEg	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	CTEK	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	TmFO	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	K05hTg==	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	LU5hTg==	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	SW5maW5pdHk=	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	K0luZmluaXR5	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	LUluZmluaXR5	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	MWY=	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	MWQ=	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	MHgxLjhwMQ==	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	MV8wMDA=	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	2aE=	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	77yR77yS	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	MQA=	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	ADE=	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	MWUyMTQ3NDgzNjQ4	ERR	java.lang.NumberFormatException:value exceeds limits
+BigDecimal	MGUyMTQ3NDgzNjQ4	ERR	java.lang.NumberFormatException:value exceeds limits
+BigDecimal	MWUtMjE0NzQ4MzY0OA==	ERR	java.lang.NumberFormatException:value exceeds limits
+BigDecimal	MGUtMjE0NzQ4MzY0OA==	ERR	java.lang.NumberFormatException:value exceeds limits
+BigDecimal	LTEuMjM0NTY3ODkwMTIzNDU2Nzg5ZS0yMDA=	OK	-1.234567890123456789E-200
+BigDecimal	ZmY=	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	K2Zm	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal	LWZm	ERR	java.lang.NumberFormatException:illegal syntax
+BigDecimal slice [-1, 1] ERR java.lang.StringIndexOutOfBoundsException:Index -1 out of bounds for length 1
+BigDecimal slice [0, -1] ERR java.lang.NumberFormatException:illegal syntax
+BigDecimal slice [2, 0] ERR java.lang.NumberFormatException:illegal syntax
+BigDecimal slice [1, 1] ERR java.lang.StringIndexOutOfBoundsException:Index 1 out of bounds for length 1
+BigDecimal slice [0, 2] ERR java.lang.StringIndexOutOfBoundsException:Index 1 out of bounds for length 1
+BigDecimal slice [2147483647, 2] ERR java.lang.NumberFormatException:illegal syntax
+BigInteger		ERR	java.lang.StringIndexOutOfBoundsException:Index 0 out of bounds for length 0
+BigInteger	MA==	OK	0
+BigInteger	LTA=	OK	0
+BigInteger	KzA=	OK	0
+BigInteger	IDEg	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	CTEK	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	TmFO	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	K05hTg==	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	LU5hTg==	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	SW5maW5pdHk=	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	K0luZmluaXR5	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	LUluZmluaXR5	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	MWY=	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	MWQ=	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	MHgxLjhwMQ==	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	MV8wMDA=	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	2aE=	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	77yR77yS	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	MQA=	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	ADE=	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	MWUyMTQ3NDgzNjQ4	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	MGUyMTQ3NDgzNjQ4	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	MWUtMjE0NzQ4MzY0OA==	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	MGUtMjE0NzQ4MzY0OA==	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	LTEuMjM0NTY3ODkwMTIzNDU2Nzg5ZS0yMDA=	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	ZmY=	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	K2Zm	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger	LWZm	ERR	java.lang.NumberFormatException:illegal syntax
+BigInteger slice [-1, 1] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+BigInteger slice [0, -1] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+BigInteger slice [2, 0] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+BigInteger slice [1, 1] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+BigInteger slice [0, 2] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+BigInteger slice [2147483647, 2] ERR java.lang.IllegalArgumentException:offset < 0 or length > str.length
+radix -1 10 ERR java.lang.NumberFormatException:Radix out of range
+radix -1 ff ERR java.lang.NumberFormatException:Radix out of range
+radix -1 ١ ERR java.lang.NumberFormatException:Radix out of range
+radix -1  ERR java.lang.StringIndexOutOfBoundsException:Index 0 out of bounds for length 0
+radix 0 10 ERR java.lang.NumberFormatException:Radix out of range
+radix 0 ff ERR java.lang.NumberFormatException:Radix out of range
+radix 0 ١ ERR java.lang.NumberFormatException:Radix out of range
+radix 0  ERR java.lang.StringIndexOutOfBoundsException:Index 0 out of bounds for length 0
+radix 1 10 ERR java.lang.NumberFormatException:Radix out of range
+radix 1 ff ERR java.lang.NumberFormatException:Radix out of range
+radix 1 ١ ERR java.lang.NumberFormatException:Radix out of range
+radix 1  ERR java.lang.StringIndexOutOfBoundsException:Index 0 out of bounds for length 0
+radix 2 10 OK 2
+radix 2 ff ERR java.lang.NumberFormatException:For input string: "ff" under radix 2
+radix 2 ١ OK 1
+radix 2  ERR java.lang.StringIndexOutOfBoundsException:Index 0 out of bounds for length 0
+radix 8 10 OK 8
+radix 8 ff ERR java.lang.NumberFormatException:For input string: "ff" under radix 8
+radix 8 ١ OK 1
+radix 8  ERR java.lang.StringIndexOutOfBoundsException:Index 0 out of bounds for length 0
+radix 10 10 OK 10
+radix 10 ff ERR java.lang.NumberFormatException:illegal syntax
+radix 10 ١ ERR java.lang.NumberFormatException:illegal syntax
+radix 10  ERR java.lang.StringIndexOutOfBoundsException:Index 0 out of bounds for length 0
+radix 16 10 OK 16
+radix 16 ff OK 255
+radix 16 ١ ERR java.lang.NumberFormatException:illegal syntax
+radix 16  ERR java.lang.StringIndexOutOfBoundsException:Index 0 out of bounds for length 0
+radix 36 10 OK 36
+radix 36 ff OK 555
+radix 36 ١ OK 1
+radix 36  ERR java.lang.StringIndexOutOfBoundsException:Index 0 out of bounds for length 0
+radix 37 10 ERR java.lang.NumberFormatException:Radix out of range
+radix 37 ff ERR java.lang.NumberFormatException:Radix out of range
+radix 37 ١ ERR java.lang.NumberFormatException:Radix out of range
+radix 37  ERR java.lang.StringIndexOutOfBoundsException:Index 0 out of bounds for length 0

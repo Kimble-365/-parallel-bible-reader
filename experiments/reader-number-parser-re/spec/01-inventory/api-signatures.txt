@@ -1,0 +1,46 @@
+Compiled from "JavaDoubleParser.java"
+public class com.fasterxml.jackson.core.io.doubleparser.JavaDoubleParser {
+  public static double parseDouble(java.lang.CharSequence) throws java.lang.NumberFormatException;
+  public static double parseDouble(java.lang.CharSequence, int, int) throws java.lang.NumberFormatException;
+  public static double parseDouble(byte[]) throws java.lang.NumberFormatException;
+  public static double parseDouble(byte[], int, int) throws java.lang.NumberFormatException;
+  public static double parseDouble(char[]) throws java.lang.NumberFormatException;
+  public static double parseDouble(char[], int, int) throws java.lang.NumberFormatException;
+  static {};
+}
+Compiled from "JavaFloatParser.java"
+public class com.fasterxml.jackson.core.io.doubleparser.JavaFloatParser {
+  public static float parseFloat(java.lang.CharSequence) throws java.lang.NumberFormatException;
+  public static float parseFloat(java.lang.CharSequence, int, int) throws java.lang.NumberFormatException;
+  public static float parseFloat(byte[]) throws java.lang.NumberFormatException;
+  public static float parseFloat(byte[], int, int) throws java.lang.NumberFormatException;
+  public static float parseFloat(char[]) throws java.lang.NumberFormatException;
+  public static float parseFloat(char[], int, int) throws java.lang.NumberFormatException;
+  static {};
+}
+Compiled from "JavaBigDecimalParser.java"
+public class com.fasterxml.jackson.core.io.doubleparser.JavaBigDecimalParser {
+  public static java.math.BigDecimal parseBigDecimal(java.lang.CharSequence) throws java.lang.NumberFormatException;
+  public static java.math.BigDecimal parseBigDecimal(java.lang.CharSequence, int, int) throws java.lang.NumberFormatException;
+  public static java.math.BigDecimal parseBigDecimal(byte[]) throws java.lang.NumberFormatException;
+  public static java.math.BigDecimal parseBigDecimal(byte[], int, int) throws java.lang.NumberFormatException;
+  public static java.math.BigDecimal parseBigDecimal(char[]) throws java.lang.NumberFormatException;
+  public static java.math.BigDecimal parseBigDecimal(char[], int, int) throws java.lang.NumberFormatException;
+  static {};
+}
+Compiled from "JavaBigIntegerParser.java"
+public class com.fasterxml.jackson.core.io.doubleparser.JavaBigIntegerParser {
+  public static java.math.BigInteger parseBigInteger(java.lang.CharSequence);
+  public static java.math.BigInteger parseBigInteger(java.lang.CharSequence, int);
+  public static java.math.BigInteger parseBigInteger(java.lang.CharSequence, int, int);
+  public static java.math.BigInteger parseBigInteger(java.lang.CharSequence, int, int, int);
+  public static java.math.BigInteger parseBigInteger(byte[]);
+  public static java.math.BigInteger parseBigInteger(byte[], int);
+  public static java.math.BigInteger parseBigInteger(byte[], int, int);
+  public static java.math.BigInteger parseBigInteger(byte[], int, int, int);
+  public static java.math.BigInteger parseBigInteger(char[]);
+  public static java.math.BigInteger parseBigInteger(char[], int);
+  public static java.math.BigInteger parseBigInteger(char[], int, int);
+  public static java.math.BigInteger parseBigInteger(char[], int, int, int);
+  static {};
+}

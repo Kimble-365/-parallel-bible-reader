@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "run_id": "8e3ec03fa2cb",
+    "ts": 1796667857.9566178,
+    "phase": "characterization",
+    "subject": "01-inventory/examiner-fingerprint.json",
+    "predicate": "observed_artifact",
+    "object": "{\"bytes\": 178, \"sha256\": \"1a8e40554ce32cfc3277b4104b7eb43fe34ffc1ccb7227abdd561439ddc1af02\"}",
+    "confidence": "CONFIRMED",
+    "source_tool": "Examiner0.1.0 and Java21 oracle harness",
+    "source_ref": "01-inventory/examiner-fingerprint.json"
+  },
+  {
+    "id": 2,
+    "run_id": "8e3ec03fa2cb",
+    "ts": 1796667857.9578173,
+    "phase": "characterization",
+    "subject": "06-traces/oracle-characterization.txt",
+    "predicate": "observed_artifact",
+    "object": "{\"bytes\": 10587, \"sha256\": \"69966a900792bace75c133776a76f343f2301901d10c6eb9c935ac95a10f5947\"}",
+    "confidence": "CONFIRMED",
+    "source_tool": "Examiner0.1.0 and Java21 oracle harness",
+    "source_ref": "06-traces/oracle-characterization.txt"
+  },
+  {
+    "id": 3,
+    "run_id": "8e3ec03fa2cb",
+    "ts": 1796667857.9594023,
+    "phase": "characterization",
+    "subject": "06-traces/oracle-edges.txt",
+    "predicate": "observed_artifact",
+    "object": "{\"bytes\": 9590, \"sha256\": \"0dd2f949c523c889f10dcbd7994c5da66addfca35e4f6672a7a1f26bb329f6c8\"}",
+    "confidence": "CONFIRMED",
+    "source_tool": "Examiner0.1.0 and Java21 oracle harness",
+    "source_ref": "06-traces/oracle-edges.txt"
+  },
+  {
+    "id": 4,
+    "run_id": "8e3ec03fa2cb",
+    "ts": 1796667857.9613788,
+    "phase": "characterization",
+    "subject": "07-clone-spec.md",
+    "predicate": "observed_artifact",
+    "object": "{\"bytes\": 2359, \"sha256\": \"19410305004a5ef0ac2300e5cd4bf3155f2dcd553c28604018f973f25e5abd80\"}",
+    "confidence": "CONFIRMED",
+    "source_tool": "Examiner0.1.0 and Java21 oracle harness",
+    "source_ref": "07-clone-spec.md"
+  },
+  {
+    "id": 5,
+    "run_id": "8e3ec03fa2cb",
+    "ts": 1796667857.963286,
+    "phase": "synthesis",
+    "subject": "performance",
+    "predicate": "benchmark_equivalence",
+    "object": "\"No measurement; no speed claim\"",
+    "confidence": "GAP",
+    "source_tool": "examiner",
+    "source_ref": null
+  },
+  {
+    "id": 6,
+    "run_id": "8e3ec03fa2cb",
+    "ts": 1796668389.6750863,
+    "phase": "differential-validation",
+    "subject": "06-traces/hex-invalid-character-probe.txt",
+    "predicate": "verified_artifact",
+    "object": "{\"bytes\": 2241, \"sha256\": \"1b81bb36d960856f89c41ee2eeb780e91c4038c9c2cea9d08faa197187784346\"}",
+    "confidence": "CONFIRMED",
+    "source_tool": "Java21 runtime probes and RE comparison",
+    "source_ref": "06-traces/hex-invalid-character-probe.txt"
+  },
+  {
+    "id": 7,
+    "run_id": "8e3ec03fa2cb",
+    "ts": 1796668389.6773036,
+    "phase": "differential-validation",
+    "subject": "06-traces/hex-byte-domain.txt",
+    "predicate": "verified_artifact",
+    "object": "{\"bytes\": 7073, \"sha256\": \"6f04c6db71288cbd919934d4ef7b4f419e27fc094459acbd6468b9224bb5f29d\"}",
+    "confidence": "CONFIRMED",
+    "source_tool": "Java21 runtime probes and RE comparison",
+    "source_ref": "06-traces/hex-byte-domain.txt"
+  },
+  {
+    "id": 8,
+    "run_id": "8e3ec03fa2cb",
+    "ts": 1796668389.6795363,
+    "phase": "differential-validation",
+    "subject": "06-traces/final-build-test-log.txt",
+    "predicate": "verified_artifact",
+    "object": "{\"bytes\": 1009, \"sha256\": \"2f9271d74e55ad1f72e6dfa36063e17f3b3e1646e26408af483f519b37e1de67\"}",
+    "confidence": "CONFIRMED",
+    "source_tool": "Java21 runtime probes and RE comparison",
+    "source_ref": "06-traces/final-build-test-log.txt"
+  },
+  {
+    "id": 9,
+    "run_id": "8e3ec03fa2cb",
+    "ts": 1796668389.6814466,
+    "phase": "differential-validation",
+    "subject": "finding-ledger.md",
+    "predicate": "verified_artifact",
+    "object": "{\"bytes\": 1830, \"sha256\": \"40e62312fd7be291e68aa0594db75753bda26305855dfe359f1c0727f80a03e1\"}",
+    "confidence": "CONFIRMED",
+    "source_tool": "Java21 runtime probes and RE comparison",
+    "source_ref": "finding-ledger.md"
+  }
+]

@@ -1,0 +1,5 @@
+build/
+reference/
+__pycache__/
+*.class
+spec/examiner-evidence.db

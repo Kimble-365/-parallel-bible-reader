@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from rk2012_canon import verify_manifest, AFFECTED
 
 
 def read(path):
@@ -20,6 +21,8 @@ def main(root):
     assert manifest['format'] == 'oneway-rich-text-package/1'
     assert manifest['offset_unit'] == 'unicode-code-point'
     assert len(manifest['books']) == 66
+    verify_manifest(manifest)
+    assert read(rich_base / 'index.json.gz') == manifest
     assert manifest['rights']['publication_authorization']['status'].startswith('User-attested')
     hashes = read(base / 'SHA256SUMS.json')
     for name, expected in hashes.items():
@@ -34,6 +37,12 @@ def main(root):
         data = json.loads(raw)
         assert len(data['verses']) == book['verses']
         assert data['book'] == book['code']
+        assert data['source_book'] == book['source_book']
+        if book['code'] in AFFECTED:
+            chapters, count = AFFECTED[book['code']]
+            assert len(data['verses']) == count
+            assert {int(r['ref'].split()[1].split(':')[0]) for r in data['verses']} == set(range(1, chapters + 1))
+            assert data['verses'][0]['ref'] == book['source_book'] + ' 1:1'
         for row in data['verses']:
             assert row['ref'].split()[0] == book['source_book']
             text = row['text']; last = 0

@@ -54,6 +54,16 @@ for (const file of ['catalog.js', 'reference-manifest.js', 'offline-library.js']
   const entry = BibleCatalog.editions.find(e => e.id === id);
   assert.ok(entry && entry.available && !entry.private_local);
   assert.equal(entry.books, 66);
+  const correctChapters = {ISA: [66, 1291], JER: [52, 1364], LAM: [5, 154]};
+  for (const [book, [last]] of Object.entries(correctChapters)) {
+    assert.deepEqual(entry.positions.filter(([code]) => code === book).map(([, n]) => n),
+      Array.from({length:last}, (_, i) => i + 1));
+    const stale = `${BibleCatalog.version}|${id}|${book}`;
+    stores.get('texts').set(stale, [[1, 1, 'obsolete mislabeled pack']]);
+    stores.get('metadata').set(stale, {id, book, revision:BibleCatalog.version});
+    await assert.rejects(ReaderOffline.loadBook(book, [id], {savedOnly:true}), /not saved/);
+  }
+  assert.ok(!(await ReaderOffline.list()).some(x => x.id === id));
   const expected = JSON.parse(fs.readFileSync(path.join(root, 'texts/rk2012-v001/bible.json'), 'utf8')).verses;
   let count = 0;
   for (const code of entry.book_codes) {
@@ -64,6 +74,12 @@ for (const file of ['catalog.js', 'reference-manifest.js', 'offline-library.js']
     const loaded = await ReaderOffline.loadBook(code, [id]);
     const wanted = expected.filter(r => r.book === code).map(r => [r.chapter, r.verse, r.text, null, null]);
     assert.deepEqual(loaded.editions[id], wanted);
+    if (correctChapters[code]) {
+      const [last, verses] = correctChapters[code];
+      assert.equal(loaded.editions[id].length, verses);
+      assert.deepEqual(loaded.editions[id][0].slice(0, 2), [1, 1]);
+      assert.equal(loaded.editions[id].at(-1)[0], last);
+    }
     count += wanted.length;
   }
   assert.equal(count, 31102);
@@ -73,7 +89,13 @@ for (const file of ['catalog.js', 'reference-manifest.js', 'offline-library.js']
   for (const code of entry.book_codes) {
     const saved = await ReaderOffline.loadBook(code, [id], {savedOnly: true});
     assert.ok(saved.editions[id].length > 0);
+    if (correctChapters[code]) {
+      assert.equal(saved.editions[id].length, correctChapters[code][1]);
+      assert.deepEqual(stores.get('texts').get(`${BibleCatalog.version}|${id}|${code}`),
+        [[1, 1, 'obsolete mislabeled pack']]);
+    }
   }
   assert.equal(networkCalls, beforeOffline);
+  assert.equal((await ReaderOffline.list()).filter(x => x.id === id).length, 66);
   console.log('PASS public RK2012: 66 hash-checked books, 31102 exact verses, all prior text data unchanged, offline save and saved-only reload without network');
 })().catch(error => { console.error(error); process.exitCode = 1; });

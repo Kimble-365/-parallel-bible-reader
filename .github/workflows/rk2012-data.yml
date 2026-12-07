@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
     paths: ['texts/rk2012-v001/**', 'releases/v1.30/**', 'tools/verify_rk2012.py', 'tools/test-rk2012-import.cjs', 'tools/test-rk2012-public.cjs', '.github/workflows/rk2012-data.yml']
+  pull_request:
+    branches: [main]
+    paths: ['texts/rk2012-v001/**', 'releases/v1.30/**', 'tools/*rk2012*', '.github/workflows/rk2012-data.yml']
   workflow_dispatch:
 permissions:
   contents: read

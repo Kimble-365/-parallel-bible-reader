@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-07",
+  "source_commit": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
+  "audit_code_commit": "0fd160184654d3f4195e70fb5dbf832a2a443dd3",
+  "download_fix": {
+    "direct_github_redirect": "API 302 succeeds; workspace proxy CONNECT to Azure artifact storage returns 403",
+    "file_reference": "A fresh provider link returns 200. Its se=2026-12-07T18:05:59Z expired before the observed 18:07:38Z retry, which returned 403. No permission change or platform-block bypass.",
+    "verified_workspace_download_bytes": 490626027,
+    "outer_sha256": "7ea0c539f613130d3ec4a0a37d240ede2d08257d56606fa2e334a3572eda157f",
+    "durable_path": "Read-only Actions job fetches the immutable artifact with gh api each run, validates outer and inner SHA-256, never reuses expiring signed links."
+  },
+  "actual_package": {
+    "sha256": "e0418e908c379103daff9d766d7b477115da697df3cfd68fbc0698933253ae58",
+    "bytes": 490311531,
+    "members": 933,
+    "defined_dex_classes": 9445,
+    "dex_files": 10,
+    "version_markers": 50,
+    "original_notice_files": 5,
+    "native_needed": [
+      "libandroid.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so",
+      "libc.so"
+    ]
+  },
+  "applicability": [
+    {
+      "component": "Android system libraries",
+      "status": "dynamic platform dependency",
+      "evidence": "Only app Rust .so is packaged; DT_NEEDED names libandroid,libdl,liblog,libm,libc. Platform binaries are not copied as separate .so entries. This does not exclude statically linked NDK/runtime code."
+    },
+    {
+      "component": "AndroidX, Material, Kotlin coroutines, Tauri Android bridges, Jackson",
+      "status": "actual DEX code present",
+      "evidence": "Defined class table distinguishes shipped definitions from mere descriptor references. Preserve actual marker values; arch.core core-runtime marker contains a Gradle task description and is not a version."
+    },
+    {
+      "component": "Jackson core/databind/datatype-json-org",
+      "status": "2.15.3 identity recovered",
+      "evidence": "classes.dex PackageVersion <clinit> at offsets 3307500,3532564,3976204 contains group/artifact/version 2.15.3 passed to VersionUtil.parseVersion. Original locked tauri 2.12.5 Android Gradle source declares these same Jackson versions. Core sources JAR SHA is pinned in research evidence manifest."
+    },
+    {
+      "component": "FastDoubleParser/bigint",
+      "status": "retained original notices; licence reconciliation open",
+      "evidence": "Actual FastDoubleParser-NOTICE says MIT at upstream 522be16e145f43308c43b23094e31d5efcaa580e, but actual FastDoubleParser-LICENSE is Apache-2.0. Jackson 2.15.3 original source NOTICE independently states shaded FastDoubleParser MIT. bigint actual BSD-2-Clause text names Copyright 2022 Tim Buktu; NOTICE refers to 2020. Preserve both, do not silently relabel or replace."
+    },
+    {
+      "component": "MPL candidates",
+      "status": "source/notice availability remains required conservatively",
+      "evidence": "All five locked MPL candidates are in the measured Android normal graph. No named defined symbols found by nm for cssparser,cssparser_macros,dtoa_short,option_ext,selectors; this does not prove inlined/generated/stripped/embedded content absent. Existing original archives/notices remain preserved; no automatic exemption or public clearance."
+    },
+    {
+      "component": "SDK/build tools",
+      "status": "actual package settings established; provenance drift found",
+      "evidence": "Actual manifest compile/target 37, min24; workflow installed platform35; original tauri 2.12.5 Android library source declares compile36/min21; APK app metadata declares Android Gradle Plugin9.3.1. Installed SDK is not proof of effective app SDK. Toolchain/SDK presence is not itself redistribution of entire SDK."
+    }
+  ],
+  "review_result": "Android shipped-component assessment completed with explicit unresolved distribution findings; NOT a complete legal/distribution clearance.",
+  "open_distribution_requirements": [
+    "Reconcile exact shaded FastDoubleParser source and MIT/Apache notice material without changing original bytes or rights.",
+    "Capture complete effective Maven/Gradle dependency/source provenance, including malformed/missing version markers and generated/desugared code.",
+    "Integrate applicable Java/Gradle notices into locally readable native product notices, preserving original attributions.",
+    "Finish applicable MPL durable corresponding-source availability and SDK conditions; retained 36-case register remains open across all platforms."
+  ],
+  "validation": {
+    "local_unit_tests": 6,
+    "existing_package_inspector_tests": 7,
+    "actual_apk_local_inspection": "success; exact outer and inner hashes match; 9445 defined classes, five original notice hashes verified",
+    "ci_run": 47887220192,
+    "ci_job": 146867449252,
+    "ci_result": "success; actual logs read; original APK downloaded, both hashes verified, six fixtures pass, actual readelf/nm/DEX/aapt2 inspection succeeds",
+    "earlier_audit_run": 47886571464,
+    "earlier_result": "failed on valid R8 hyphenated descriptor; parser corrected and fixture included; superseded by successful run",
+    "project_run": 47887220043,
+    "project_job": 146867534475,
+    "project_result": "success; actual logs read; browser/source regressions, baseline/116 editions/four columns/quiz/fonts/Notes/verse actions/media/prayer pass; package rebuild skipped by input scope"
+  },
+  "public_release_approved": false,
+  "native_gui_tested": false,
+  "corpus_or_user_stores_changed": false,
+  "next_milestone": "2.0-native-android-notice-provenance-and-distribution-remediation"
+}

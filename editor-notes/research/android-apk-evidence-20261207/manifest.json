@@ -1,0 +1,46 @@
+{
+  "apk_notices": [
+    {
+      "path": "FastDoubleParser-LICENSE",
+      "origin_apk_path": "META-INF/FastDoubleParser-LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "FastDoubleParser-NOTICE",
+      "origin_apk_path": "META-INF/FastDoubleParser-NOTICE",
+      "sha256": "2ab080dba155f30307a3ad98a6b0ab6526fd1f6745de92436ad54dba8a7940f9",
+      "bytes": 1704
+    },
+    {
+      "path": "bigint-LICENSE",
+      "origin_apk_path": "META-INF/bigint-LICENSE",
+      "sha256": "800a2a1fa6141763161e6d9ea5ceb283152ef3695dad10cee7243b63b9986c9f",
+      "bytes": 1274
+    },
+    {
+      "path": "annotation-LICENSE.txt",
+      "origin_apk_path": "META-INF/androidx/annotation/annotation/LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+      "bytes": 10175
+    },
+    {
+      "path": "lifecycle-common-LICENSE.txt",
+      "origin_apk_path": "META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt",
+      "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+      "bytes": 10175
+    }
+  ],
+  "source_archives": [
+    {
+      "url": "https://static.crates.io/crates/tauri/tauri-2.12.5.crate",
+      "sha256": "5fb0244332cfb9cee7e2a568bf5da29a36ed8fdbd717f6f47a66b6b7b358c072",
+      "member": "mobile/android/build.gradle.kts"
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.15.3/jackson-core-2.15.3-sources.jar",
+      "sha256": "31cb17527c55716c59fb0a10736b1b29306b4db0de8476e1ab6e54f85fe4ff55",
+      "member": "META-INF/jackson-core-NOTICE"
+    }
+  ]
+}

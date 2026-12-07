@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-07",
+  "source_commit": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
+  "guard_commit": "b7f15e25d219348ffb452adad0bb684455050f1c",
+  "artifact_id": 15552405305,
+  "artifact_expired": false,
+  "artifact_bytes": 490626027,
+  "artifact_sha256": "7ea0c539f613130d3ec4a0a37d240ede2d08257d56606fa2e334a3572eda157f",
+  "local_tests": {
+    "command": "python tools/local/test_inspect_native_package_20.py",
+    "passed": 7,
+    "seconds": 0.006
+  },
+  "download": {
+    "provider_reference_returned": true,
+    "workspace_http_status": 403,
+    "bytes_inspected": false,
+    "cause": "unknown"
+  },
+  "milestone_complete": false,
+  "release_ready": false
+}

@@ -1,19 +1,16 @@
 {
   "version": 1,
-  "status": "running",
-  "owner": "reader-shipped-components-20261207-k",
+  "status": "idle",
+  "owner": null,
   "branch": "project/parallel-reader",
   "next_milestone": "2.0-native-shipped-component-and-sdk-notice-applicability",
   "last_run": {
-    "owner": "reader-android-apk-verification-20261201",
-    "milestone": "2.0-native-android-diagnostic-run-result-and-apk-verification",
-    "code_commit": "1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9",
-    "native_run": 46767415965,
-    "android_job": 143071975080,
-    "project_run": 46767580706,
-    "verification": "Actual compiler logs and APK/static ARM64 inspection pass. Four shell fixtures and seven inspector fixtures pass; full project browser/source logs pass. No GUI/physical device/public release claim.",
-    "report": "change-logs/reports/android-apk-verified-20261201.json",
-    "release_ready": false
+    "owner": "reader-shipped-components-20261207-k",
+    "milestone": "2.0-native-shipped-component-and-sdk-notice-applicability",
+    "status": "blocked",
+    "verification": "GitHub guard write recovered. Seven local package-inspector fixtures pass. APK artifact metadata matches prior immutable identity and is not expired; provider download reference returned, but actual workspace HTTP download returned 403. No actual APK component/SDK assessment completed.",
+    "release_ready": false,
+    "report": "change-logs/reports/native-artifact-access-20261207.json"
   },
   "rule": "Acquire by expected-head fast-forward lease; never overwrite an active owner or treat elapsed time as completion. Only the owner releases.",
   "milestone": "2.0-native-android-diagnostic-run-result-and-apk-verification",
@@ -34,7 +31,7 @@
     "report": "change-logs/reports/android-apk-verified-20261201.json",
     "release_ready": false
   },
-  "expected_head": "20266d48a763426c3e3e7663da757be8a36503af",
+  "expected_head": "b7f15e25d219348ffb452adad0bb684455050f1c",
   "recovered_run": {
     "owner": "reader-native-local-notices-20261128",
     "reason": "User explicitly released interrupted guard on 2026-11-29"

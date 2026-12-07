@@ -405,3 +405,8 @@ native GUI/physical-device export/clipboard/share and durable source availabilit
 All outputs remain review builds; signing/public/physical iPad release and overall
 2.0 readiness are not established. No corpus/lock/app/store/canonical-feed change,
 merge/deploy/access/formal approval. Release only reader-android-apk-verification-20261201.
+
+
+## 2026-12-07 — Guard storage recovered; artifact access blocker
+
+Expected-head fast-forward guard acquisition succeeds again at b7f15e25d219348ffb452adad0bb684455050f1c. Seven existing local package-inspector fixtures pass (0.006 seconds). Actual Android artifact 15552405305 remains unexpired, 490626027 bytes, digest sha256:7ea0c539f613130d3ec4a0a37d240ede2d08257d56606fa2e334a3572eda157f, source 1f7f1ee6fcaaa948ed33dd1802f43e4462c4e8f9. The provider returned a download reference, but its actual workspace HTTP download returned 403 with additional network access; normal sandbox cannot reach proxy port 8080. No cause for the 403 is established. No APK bytes were inspected this run; shipped/generated component and SDK notice applicability remains the next unfinished milestone. No rebuild/dispatch, corpus/app/store change, merge or deployment. Release only reader-shipped-components-20261207-k. Report: change-logs/reports/native-artifact-access-20261207.json.

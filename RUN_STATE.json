@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "status": "idle",
-  "owner": null,
+  "status": "running",
+  "owner": "reader-apk-access-review-20261207",
   "branch": "project/parallel-reader",
   "next_milestone": "2.0-native-shipped-component-and-sdk-notice-applicability",
   "last_run": {
@@ -31,7 +31,7 @@
     "report": "change-logs/reports/android-apk-verified-20261201.json",
     "release_ready": false
   },
-  "expected_head": "b7f15e25d219348ffb452adad0bb684455050f1c",
+  "expected_head": "a3a440d4ce3530689a9ebc06deae184c16e4d4de",
   "recovered_run": {
     "owner": "reader-native-local-notices-20261128",
     "reason": "User explicitly released interrupted guard on 2026-11-29"

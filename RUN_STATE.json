@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "status": "idle",
-  "owner": null,
+  "status": "running",
+  "owner": "reader-fastdoubleparser-re-20261207",
   "branch": "project/parallel-reader",
   "next_milestone": "2.0-native-android-notice-provenance-and-distribution-remediation",
   "last_run": {
@@ -34,7 +34,7 @@
     "report": "change-logs/reports/android-components-assessment-20261207.json",
     "release_ready": false
   },
-  "expected_head": "0fd160184654d3f4195e70fb5dbf832a2a443dd3",
+  "expected_head": "da7de2903b5fec9f3c357971fb8a541334e60be6",
   "recovered_run": {
     "owner": "reader-native-local-notices-20261128",
     "reason": "User explicitly released interrupted guard on 2026-11-29"

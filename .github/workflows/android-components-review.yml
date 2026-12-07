@@ -1,0 +1,45 @@
+name: Android immutable APK component review
+on:
+  push:
+    branches: ['project/parallel-reader']
+    paths: ['tools/inspect_android_components.py', 'tests/test_android_components.py', '.github/workflows/android-components-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test fail-closed inspection
+        run: python -m unittest discover -s tests -p test_android_components.py
+      - name: Download existing immutable artifact without rebuilding
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Kimble-365/-parallel-bible-reader/actions/artifacts/15552405305/zip > "$RUNNER_TEMP/review.zip"
+          echo '7ea0c539f613130d3ec4a0a37d240ede2d08257d56606fa2e334a3572eda157f  '"$RUNNER_TEMP/review.zip" | sha256sum --check
+          python - <<'PY'
+          import os,zipfile
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          with zipfile.ZipFile(root/'review.zip') as archive:
+              names=[n for n in archive.namelist() if n.endswith('.apk')]
+              assert len(names)==1,names
+              (root/'review.apk').write_bytes(archive.read(names[0]))
+          PY
+      - name: Inspect actual native links, DEX packages and original notices
+        run: |
+          aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -1)
+          test -n "$aapt2"
+          python tools/inspect_android_components.py "$RUNNER_TEMP/review.apk" --aapt2 "$aapt2" --out "$RUNNER_TEMP/android-components.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-immutable-component-evidence
+          path: ${{ runner.temp }}/android-components.json
+          retention-days: 30
+          if-no-files-found: error

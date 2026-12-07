@@ -3,3 +3,5 @@ reference/
 __pycache__/
 *.class
 spec/examiner-evidence.db
+benchmark/deps/
+benchmark/classes/

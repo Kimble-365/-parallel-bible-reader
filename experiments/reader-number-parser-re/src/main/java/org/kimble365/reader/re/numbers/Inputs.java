@@ -26,6 +26,10 @@ final class Inputs {
         // BigDecimal observes its source incrementally rather than prechecking bounds.
         int end = offset + length;
         if (!strict && (length <= 0 || end < offset)) return "";
+        if (value instanceof String && offset >= 0 && length >= 0
+                && offset <= ((String) value).length() - length) {
+            return ((String) value).substring(offset, offset + length);
+        }
         if (strict && value instanceof byte[]) return new String((byte[]) value, offset, length, StandardCharsets.ISO_8859_1);
         if (value instanceof char[]) {
             if (strict) return new String((char[]) value, offset, length);

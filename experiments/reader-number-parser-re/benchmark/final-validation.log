@@ -1,0 +1,13 @@
+warning: [options] bootstrap class path not set in conjunction with -source 8
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+4 warnings
+warning: [options] bootstrap class path not set in conjunction with -source 8
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+4 warnings
+{"independent_checks":1021,"failures":0}
+{"checks":474093,"overloads":30,"failures":0,"intentional_strict_hex_differences":2742,"intentional_valid_hex_fixes":0,"seed":5391692}
+{"jar": "/workspace/parser-opt/build/ReaderNumberParserRE-0.1.1.jar", "sha256": "a46ff9862d498af3acb0f8f9cf0ff3185c76c601b4ed24841413cd8ceedfb757", "bytes": 23308}

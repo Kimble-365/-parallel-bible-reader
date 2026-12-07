@@ -1,4 +1,4 @@
-# ReaderNumberParserRE 0.1.0
+# ReaderNumberParserRE 0.1.1
 
 New namespace: org.kimble365.reader.re.numbers. The new compatibility facade uses Java standard numeric conversion and newly written input/grammar adaptation code. It does not contain upstream FastDoubleParser algorithms or tables and does not link to Jackson/FastDoubleParser at runtime. New files follow this repository's MIT licence (LICENSE).
 

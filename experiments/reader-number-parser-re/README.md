@@ -1,6 +1,6 @@
-# ReaderNumberParserRE 0.1.0
+# ReaderNumberParserRE 0.1.1
 
-A separately named, behavior-based Java successor to the four public FastDoubleParser parser facades shaded in Jackson-core 2.15.3. Examiner 0.1.0 was used for fingerprinting, confidence-tagged evidence storage and specification synthesis. Original parser implementation source/decompiler listings were not copied. This is not a relabelled upstream build and not an organizational clean-room certification.
+A separately named, behavior-based Java successor to the four public FastDoubleParser parser facades shaded in Jackson-core 2.15.3. Examiner 0.1.1 was used for fingerprinting, confidence-tagged evidence storage and specification synthesis. Original parser implementation source/decompiler listings were not copied. This is not a relabelled upstream build and not an organizational clean-room certification.
 
 ## API mapping
 
@@ -26,7 +26,7 @@ The oracle is the shaded reference actually associated with the APK's Jackson 2.
 - BigDecimal exponent magnitudes above Integer.MAX_VALUE are rejected as observed even if a newer JDK would represent the resulting scale. Some original empty-input/invalid-bounds/type-specific exceptions are retained. Extreme memory/size limits, adversarial CharSequence mutation, identical allocations and performance are not established.
 - No fast-path algorithm or speed equivalence is asserted. This wrapper may allocate strings and run slower. It has not been substituted into the reader.
 
-Local Java21 verification: 474093 comparisons across30 overloads; matching results/exceptions and intentional differences are counted separately, with zero unexplained mismatches on the measured Java21 run; 1017 independent checks including concurrency, without the reference JAR. Random seed5391692 is fixed. CI results are recorded in the project progress report rather than assumed here.
+Current Java21 verification: 474093 comparisons across30 overloads; matching results/exceptions and intentional differences are counted separately, with zero unexplained mismatches on the measured Java21 run; 1021 independent checks including concurrency, without the reference JAR. Random seed5391692 is fixed. CI results are recorded in the project progress report rather than assumed here.
 
 ## Build and test
 
@@ -41,7 +41,7 @@ python build.py --oracle /tmp/jackson-core-2.15.3.jar
 # Refuses a reference JAR with a different SHA-256.
 ```
 
-Outputs: build/ReaderNumberParserRE-0.1.0.jar and build/validation.json. Original notice hashes are verified before compilation and the reference JAR is never bundled. Build JAR entries have fixed ZIP timestamps. Compiler/runtime versions can produce different class bytes; no cross-compiler byte-identical claim.
+Outputs: build/ReaderNumberParserRE-0.1.1.jar and build/validation.json. Original notice hashes are verified before compilation and the reference JAR is never bundled. Build JAR entries have fixed ZIP timestamps. Compiler/runtime versions can produce different class bytes; no cross-compiler byte-identical claim.
 
 Example:
 
@@ -54,3 +54,7 @@ java.math.BigDecimal exact = DecimalParserRE.parseBigDecimal("1.2300");
 ```
 
 Examiner outputs, coverage checklist, finding ledger, probes and specification are under spec/. The original tool is privately owned Kimble-365/E-REVELATION at commit798fe90cdc0a8c680ba7051458c21bad8be31ada; its implementation is not redistributed here. The JSON evidence export can be inspected without access to the tool. A SQLite evidence DB is included in the downloadable work package, not required by the runtime.
+
+## 0.1.1 allocation optimizations
+
+Valid String inputs reuse the original String (whole input) or substring directly, avoiding StringBuilder/copy chains. BigDecimal's ASCII grammar and exponent bound are validated in one allocation-free pass; conversion still delegates to Java BigDecimal. Syntax errors retain priority over an overflowing exponent. No floating conversion algorithm or rounding is changed. See benchmark/README.md for measured speed/allocation results and limitations. Historical Examiner0.1.0 observations remain under spec/.

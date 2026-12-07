@@ -1,0 +1,50 @@
+[
+  {
+    "workload": "decimalChars",
+    "baseline_ns": 212.01537503201703,
+    "optimized_ns": 114.69124176481735,
+    "original_ns": 84.84748116455202,
+    "speedup": 1.8485751114873255,
+    "baseline_B_op": 565.0014599155652,
+    "optimized_B_op": 277.0007901997965,
+    "allocation_reduction_fraction": 0.5097343814984266,
+    "baseline_error_ns": 12.725603789717438,
+    "optimized_error_ns": 6.158251880354035
+  },
+  {
+    "workload": "decimalSlice",
+    "baseline_ns": 213.0333712844722,
+    "optimized_ns": 90.05909820570164,
+    "original_ns": 97.06358888024702,
+    "speedup": 2.365484171270383,
+    "baseline_B_op": 565.0014676427866,
+    "optimized_B_op": 217.00062209981678,
+    "allocation_reduction_fraction": 0.615929100139945,
+    "baseline_error_ns": 10.315559719687622,
+    "optimized_error_ns": 3.704311413917668
+  },
+  {
+    "workload": "decimalString",
+    "baseline_ns": 208.29332813806542,
+    "optimized_ns": 83.811594400234,
+    "original_ns": 92.63918190254432,
+    "speedup": 2.485256719295676,
+    "baseline_B_op": 565.0014376984967,
+    "optimized_B_op": 159.00057927039748,
+    "allocation_reduction_fraction": 0.718583761630629,
+    "baseline_error_ns": 12.113151192201691,
+    "optimized_error_ns": 3.3386374462700004
+  },
+  {
+    "workload": "doubleString",
+    "baseline_ns": 144.72787500418318,
+    "optimized_ns": 104.27575733079345,
+    "original_ns": 42.38737513610563,
+    "speedup": 1.3879340578180954,
+    "baseline_B_op": 350.0010004190816,
+    "optimized_B_op": 232.00071961089617,
+    "allocation_reduction_fraction": 0.3371426957834267,
+    "baseline_error_ns": 12.394354932135778,
+    "optimized_error_ns": 5.06665078248162
+  }
+]

@@ -30,7 +30,7 @@ jobs:
         with:
           name: ReaderNumberParserRE-java-${{ matrix.java }}-review
           path: |
-            experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.0.jar
+            experiments/reader-number-parser-re/build/ReaderNumberParserRE-0.1.1.jar
             experiments/reader-number-parser-re/build/validation.json
           retention-days: 30
           if-no-files-found: error

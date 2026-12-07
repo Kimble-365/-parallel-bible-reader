@@ -1,0 +1,1401 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-1-deb13u2-Debian
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms256m -Xmx256m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: benchmark.ParserBenchmark.decimalChars
+# Parameters: (implementation = baseline)
+
+# Run progress: 0.00% complete, ETA 00:03:12
+# Fork: 1 of 2
+# Warmup Iteration   1: 517.685 ns/op
+# Warmup Iteration   2: 206.108 ns/op
+# Warmup Iteration   3: 207.835 ns/op
+Iteration   1: 212.044 ns/op
+                 gc.alloc.rate:      2540.212 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            17.000 ms
+
+Iteration   2: 232.476 ns/op
+                 gc.alloc.rate:      2317.083 MB/sec
+                 gc.alloc.rate.norm: 565.002 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            39.000 ms
+
+Iteration   3: 202.778 ns/op
+                 gc.alloc.rate:      2656.531 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   4: 211.783 ns/op
+                 gc.alloc.rate:      2543.604 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   5: 213.182 ns/op
+                 gc.alloc.rate:      2526.861 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            17.000 ms
+
+
+# Run progress: 4.17% complete, ETA 00:03:11
+# Fork: 2 of 2
+# Warmup Iteration   1: 289.274 ns/op
+# Warmup Iteration   2: 206.725 ns/op
+# Warmup Iteration   3: 198.757 ns/op
+Iteration   1: 216.451 ns/op
+                 gc.alloc.rate:      2488.628 MB/sec
+                 gc.alloc.rate.norm: 565.002 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   2: 202.923 ns/op
+                 gc.alloc.rate:      2654.611 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           18.000 counts
+                 gc.time:            17.000 ms
+
+Iteration   3: 210.129 ns/op
+                 gc.alloc.rate:      2563.663 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            16.000 ms
+
+Iteration   4: 211.483 ns/op
+                 gc.alloc.rate:      2547.193 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   5: 206.906 ns/op
+                 gc.alloc.rate:      2603.340 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            16.000 ms
+
+
+
+Result "benchmark.ParserBenchmark.decimalChars":
+  212.015 ±(99.9%) 12.726 ns/op [Average]
+  (min, avg, max) = (202.778, 212.015, 232.476), stdev = 8.417
+  CI (99.9%): [199.290, 224.741] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalChars:gc.alloc.rate":
+  2544.173 ±(99.9%) 145.782 MB/sec [Average]
+  (min, avg, max) = (2317.083, 2544.173, 2656.531), stdev = 96.426
+  CI (99.9%): [2398.391, 2689.955] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalChars:gc.alloc.rate.norm":
+  565.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (565.001, 565.001, 565.002), stdev = 0.001
+  CI (99.9%): [565.001, 565.002] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalChars:gc.count":
+  167.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (16.000, 16.700, 18.000), stdev = 0.675
+  CI (99.9%): [167.000, 167.000] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalChars:gc.time":
+  174.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (12.000, 17.400, 39.000), stdev = 7.834
+  CI (99.9%): [174.000, 174.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-1-deb13u2-Debian
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms256m -Xmx256m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: benchmark.ParserBenchmark.decimalChars
+# Parameters: (implementation = optimized)
+
+# Run progress: 8.33% complete, ETA 00:03:02
+# Fork: 1 of 2
+# Warmup Iteration   1: 129.105 ns/op
+# Warmup Iteration   2: 116.123 ns/op
+# Warmup Iteration   3: 119.129 ns/op
+Iteration   1: 119.416 ns/op
+                 gc.alloc.rate:      2210.414 MB/sec
+                 gc.alloc.rate.norm: 277.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   2: 120.396 ns/op
+                 gc.alloc.rate:      2193.323 MB/sec
+                 gc.alloc.rate.norm: 277.001 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            15.000 ms
+
+Iteration   3: 114.467 ns/op
+                 gc.alloc.rate:      2307.032 MB/sec
+                 gc.alloc.rate.norm: 277.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            11.000 ms
+
+Iteration   4: 116.618 ns/op
+                 gc.alloc.rate:      2264.677 MB/sec
+                 gc.alloc.rate.norm: 277.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            11.000 ms
+
+Iteration   5: 117.020 ns/op
+                 gc.alloc.rate:      2256.899 MB/sec
+                 gc.alloc.rate.norm: 277.001 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            12.000 ms
+
+
+# Run progress: 12.50% complete, ETA 00:02:54
+# Fork: 2 of 2
+# Warmup Iteration   1: 143.381 ns/op
+# Warmup Iteration   2: 112.554 ns/op
+# Warmup Iteration   3: 117.677 ns/op
+Iteration   1: 116.902 ns/op
+                 gc.alloc.rate:      2258.862 MB/sec
+                 gc.alloc.rate.norm: 277.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   2: 112.443 ns/op
+                 gc.alloc.rate:      2348.670 MB/sec
+                 gc.alloc.rate.norm: 277.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   3: 111.865 ns/op
+                 gc.alloc.rate:      2360.838 MB/sec
+                 gc.alloc.rate.norm: 277.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   4: 109.110 ns/op
+                 gc.alloc.rate:      2420.518 MB/sec
+                 gc.alloc.rate.norm: 277.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   5: 108.675 ns/op
+                 gc.alloc.rate:      2430.136 MB/sec
+                 gc.alloc.rate.norm: 277.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            11.000 ms
+
+
+
+Result "benchmark.ParserBenchmark.decimalChars":
+  114.691 ±(99.9%) 6.158 ns/op [Average]
+  (min, avg, max) = (108.675, 114.691, 120.396), stdev = 4.073
+  CI (99.9%): [108.533, 120.849] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalChars:gc.alloc.rate":
+  2305.137 ±(99.9%) 124.996 MB/sec [Average]
+  (min, avg, max) = (2193.323, 2305.137, 2430.136), stdev = 82.677
+  CI (99.9%): [2180.141, 2430.133] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalChars:gc.alloc.rate.norm":
+  277.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (277.001, 277.001, 277.001), stdev = 0.001
+  CI (99.9%): [277.001, 277.001] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalChars:gc.count":
+  152.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (14.000, 15.200, 16.000), stdev = 0.789
+  CI (99.9%): [152.000, 152.000] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalChars:gc.time":
+  124.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (11.000, 12.400, 15.000), stdev = 1.350
+  CI (99.9%): [124.000, 124.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-1-deb13u2-Debian
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms256m -Xmx256m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: benchmark.ParserBenchmark.decimalChars
+# Parameters: (implementation = original)
+
+# Run progress: 16.67% complete, ETA 00:02:45
+# Fork: 1 of 2
+# Warmup Iteration   1: 101.937 ns/op
+# Warmup Iteration   2: 82.354 ns/op
+# Warmup Iteration   3: 90.649 ns/op
+Iteration   1: 84.932 ns/op
+                 gc.alloc.rate:      3154.237 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           20.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   2: 82.363 ns/op
+                 gc.alloc.rate:      3251.047 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           22.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   3: 85.312 ns/op
+                 gc.alloc.rate:      3139.880 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           21.000 counts
+                 gc.time:            21.000 ms
+
+Iteration   4: 83.961 ns/op
+                 gc.alloc.rate:      3190.122 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           21.000 counts
+                 gc.time:            21.000 ms
+
+Iteration   5: 84.752 ns/op
+                 gc.alloc.rate:      3160.477 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           20.000 counts
+                 gc.time:            19.000 ms
+
+
+# Run progress: 20.83% complete, ETA 00:02:37
+# Fork: 2 of 2
+# Warmup Iteration   1: 101.410 ns/op
+# Warmup Iteration   2: 83.611 ns/op
+# Warmup Iteration   3: 82.031 ns/op
+Iteration   1: 87.022 ns/op
+                 gc.alloc.rate:      3078.400 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           21.000 counts
+                 gc.time:            15.000 ms
+
+Iteration   2: 82.227 ns/op
+                 gc.alloc.rate:      3257.062 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           21.000 counts
+                 gc.time:            16.000 ms
+
+Iteration   3: 85.345 ns/op
+                 gc.alloc.rate:      3139.244 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           21.000 counts
+                 gc.time:            16.000 ms
+
+Iteration   4: 83.328 ns/op
+                 gc.alloc.rate:      3215.098 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           21.000 counts
+                 gc.time:            17.000 ms
+
+Iteration   5: 89.233 ns/op
+                 gc.alloc.rate:      3002.316 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           20.000 counts
+                 gc.time:            19.000 ms
+
+
+
+Result "benchmark.ParserBenchmark.decimalChars":
+  84.847 ±(99.9%) 3.210 ns/op [Average]
+  (min, avg, max) = (82.227, 84.847, 89.233), stdev = 2.123
+  CI (99.9%): [81.637, 88.058] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalChars:gc.alloc.rate":
+  3158.788 ±(99.9%) 117.141 MB/sec [Average]
+  (min, avg, max) = (3002.316, 3158.788, 3257.062), stdev = 77.482
+  CI (99.9%): [3041.647, 3275.930] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalChars:gc.alloc.rate.norm":
+  281.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (281.001, 281.001, 281.001), stdev = 0.001
+  CI (99.9%): [281.001, 281.001] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalChars:gc.count":
+  208.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (20.000, 20.800, 22.000), stdev = 0.632
+  CI (99.9%): [208.000, 208.000] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalChars:gc.time":
+  170.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (13.000, 17.000, 21.000), stdev = 2.944
+  CI (99.9%): [170.000, 170.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-1-deb13u2-Debian
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms256m -Xmx256m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: benchmark.ParserBenchmark.decimalSlice
+# Parameters: (implementation = baseline)
+
+# Run progress: 25.00% complete, ETA 00:02:29
+# Fork: 1 of 2
+# Warmup Iteration   1: 317.746 ns/op
+# Warmup Iteration   2: 204.642 ns/op
+# Warmup Iteration   3: 208.886 ns/op
+Iteration   1: 222.593 ns/op
+                 gc.alloc.rate:      2419.904 MB/sec
+                 gc.alloc.rate.norm: 565.002 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   2: 211.246 ns/op
+                 gc.alloc.rate:      2549.781 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            17.000 ms
+
+Iteration   3: 213.608 ns/op
+                 gc.alloc.rate:      2521.704 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            15.000 ms
+
+Iteration   4: 214.135 ns/op
+                 gc.alloc.rate:      2515.640 MB/sec
+                 gc.alloc.rate.norm: 565.002 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   5: 205.601 ns/op
+                 gc.alloc.rate:      2619.062 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            14.000 ms
+
+
+# Run progress: 29.17% complete, ETA 00:02:20
+# Fork: 2 of 2
+# Warmup Iteration   1: 303.746 ns/op
+# Warmup Iteration   2: 206.977 ns/op
+# Warmup Iteration   3: 206.232 ns/op
+Iteration   1: 209.766 ns/op
+                 gc.alloc.rate:      2567.918 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   2: 202.994 ns/op
+                 gc.alloc.rate:      2653.430 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           18.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   3: 214.147 ns/op
+                 gc.alloc.rate:      2515.457 MB/sec
+                 gc.alloc.rate.norm: 565.002 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   4: 210.941 ns/op
+                 gc.alloc.rate:      2553.791 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   5: 225.304 ns/op
+                 gc.alloc.rate:      2390.842 MB/sec
+                 gc.alloc.rate.norm: 565.002 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            13.000 ms
+
+
+
+Result "benchmark.ParserBenchmark.decimalSlice":
+  213.033 ±(99.9%) 10.316 ns/op [Average]
+  (min, avg, max) = (202.994, 213.033, 225.304), stdev = 6.823
+  CI (99.9%): [202.718, 223.349] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalSlice:gc.alloc.rate":
+  2530.753 ±(99.9%) 120.874 MB/sec [Average]
+  (min, avg, max) = (2390.842, 2530.753, 2653.430), stdev = 79.951
+  CI (99.9%): [2409.879, 2651.627] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalSlice:gc.alloc.rate.norm":
+  565.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (565.001, 565.001, 565.002), stdev = 0.001
+  CI (99.9%): [565.001, 565.002] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalSlice:gc.count":
+  167.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (16.000, 16.700, 18.000), stdev = 0.675
+  CI (99.9%): [167.000, 167.000] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalSlice:gc.time":
+  140.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (13.000, 14.000, 17.000), stdev = 1.247
+  CI (99.9%): [140.000, 140.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-1-deb13u2-Debian
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms256m -Xmx256m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: benchmark.ParserBenchmark.decimalSlice
+# Parameters: (implementation = optimized)
+
+# Run progress: 33.33% complete, ETA 00:02:12
+# Fork: 1 of 2
+# Warmup Iteration   1: 119.497 ns/op
+# Warmup Iteration   2: 98.064 ns/op
+# Warmup Iteration   3: 93.599 ns/op
+Iteration   1: 90.037 ns/op
+                 gc.alloc.rate:      2297.801 MB/sec
+                 gc.alloc.rate.norm: 217.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            16.000 ms
+
+Iteration   2: 95.405 ns/op
+                 gc.alloc.rate:      2168.420 MB/sec
+                 gc.alloc.rate.norm: 217.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   3: 88.430 ns/op
+                 gc.alloc.rate:      2337.423 MB/sec
+                 gc.alloc.rate.norm: 217.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            11.000 ms
+
+Iteration   4: 88.534 ns/op
+                 gc.alloc.rate:      2335.861 MB/sec
+                 gc.alloc.rate.norm: 217.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   5: 88.524 ns/op
+                 gc.alloc.rate:      2336.134 MB/sec
+                 gc.alloc.rate.norm: 217.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            13.000 ms
+
+
+# Run progress: 37.50% complete, ETA 00:02:04
+# Fork: 2 of 2
+# Warmup Iteration   1: 103.229 ns/op
+# Warmup Iteration   2: 89.685 ns/op
+# Warmup Iteration   3: 86.303 ns/op
+Iteration   1: 88.872 ns/op
+                 gc.alloc.rate:      2327.873 MB/sec
+                 gc.alloc.rate.norm: 217.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            16.000 ms
+
+Iteration   2: 87.504 ns/op
+                 gc.alloc.rate:      2364.207 MB/sec
+                 gc.alloc.rate.norm: 217.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   3: 92.828 ns/op
+                 gc.alloc.rate:      2228.837 MB/sec
+                 gc.alloc.rate.norm: 217.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   4: 89.121 ns/op
+                 gc.alloc.rate:      2321.481 MB/sec
+                 gc.alloc.rate.norm: 217.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   5: 91.335 ns/op
+                 gc.alloc.rate:      2265.224 MB/sec
+                 gc.alloc.rate.norm: 217.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            15.000 ms
+
+
+
+Result "benchmark.ParserBenchmark.decimalSlice":
+  90.059 ±(99.9%) 3.704 ns/op [Average]
+  (min, avg, max) = (87.504, 90.059, 95.405), stdev = 2.450
+  CI (99.9%): [86.355, 93.763] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalSlice:gc.alloc.rate":
+  2298.326 ±(99.9%) 91.432 MB/sec [Average]
+  (min, avg, max) = (2168.420, 2298.326, 2364.207), stdev = 60.477
+  CI (99.9%): [2206.894, 2389.758] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalSlice:gc.alloc.rate.norm":
+  217.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (217.001, 217.001, 217.001), stdev = 0.001
+  CI (99.9%): [217.001, 217.001] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalSlice:gc.count":
+  151.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (15.000, 15.100, 16.000), stdev = 0.316
+  CI (99.9%): [151.000, 151.000] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalSlice:gc.time":
+  138.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (11.000, 13.800, 16.000), stdev = 1.619
+  CI (99.9%): [138.000, 138.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-1-deb13u2-Debian
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms256m -Xmx256m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: benchmark.ParserBenchmark.decimalSlice
+# Parameters: (implementation = original)
+
+# Run progress: 41.67% complete, ETA 00:01:55
+# Fork: 1 of 2
+# Warmup Iteration   1: 125.153 ns/op
+# Warmup Iteration   2: 96.683 ns/op
+# Warmup Iteration   3: 97.358 ns/op
+Iteration   1: 91.385 ns/op
+                 gc.alloc.rate:      2931.552 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           19.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   2: 90.832 ns/op
+                 gc.alloc.rate:      2941.810 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           20.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   3: 90.762 ns/op
+                 gc.alloc.rate:      2951.688 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           19.000 counts
+                 gc.time:            25.000 ms
+
+Iteration   4: 90.180 ns/op
+                 gc.alloc.rate:      2970.964 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           20.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   5: 92.011 ns/op
+                 gc.alloc.rate:      2911.571 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           19.000 counts
+                 gc.time:            15.000 ms
+
+
+# Run progress: 45.83% complete, ETA 00:01:47
+# Fork: 2 of 2
+# Warmup Iteration   1: 128.220 ns/op
+# Warmup Iteration   2: 98.645 ns/op
+# Warmup Iteration   3: 98.232 ns/op
+Iteration   1: 111.861 ns/op
+                 gc.alloc.rate:      2395.051 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            20.000 ms
+
+Iteration   2: 105.539 ns/op
+                 gc.alloc.rate:      2538.357 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            15.000 ms
+
+Iteration   3: 97.164 ns/op
+                 gc.alloc.rate:      2757.112 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           18.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   4: 95.813 ns/op
+                 gc.alloc.rate:      2795.932 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           18.000 counts
+                 gc.time:            15.000 ms
+
+Iteration   5: 105.088 ns/op
+                 gc.alloc.rate:      2549.391 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            18.000 ms
+
+
+
+Result "benchmark.ParserBenchmark.decimalSlice":
+  97.064 ±(99.9%) 11.716 ns/op [Average]
+  (min, avg, max) = (90.180, 97.064, 111.861), stdev = 7.749
+  CI (99.9%): [85.348, 108.779] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalSlice:gc.alloc.rate":
+  2774.343 ±(99.9%) 315.774 MB/sec [Average]
+  (min, avg, max) = (2395.051, 2774.343, 2970.964), stdev = 208.865
+  CI (99.9%): [2458.569, 3090.117] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalSlice:gc.alloc.rate.norm":
+  281.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (281.001, 281.001, 281.001), stdev = 0.001
+  CI (99.9%): [281.001, 281.001] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalSlice:gc.count":
+  183.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (16.000, 18.300, 20.000), stdev = 1.337
+  CI (99.9%): [183.000, 183.000] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalSlice:gc.time":
+  164.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (12.000, 16.400, 25.000), stdev = 3.978
+  CI (99.9%): [164.000, 164.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-1-deb13u2-Debian
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms256m -Xmx256m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: benchmark.ParserBenchmark.decimalString
+# Parameters: (implementation = baseline)
+
+# Run progress: 50.00% complete, ETA 00:01:39
+# Fork: 1 of 2
+# Warmup Iteration   1: 302.221 ns/op
+# Warmup Iteration   2: 196.494 ns/op
+# Warmup Iteration   3: 209.471 ns/op
+Iteration   1: 209.101 ns/op
+                 gc.alloc.rate:      2575.914 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   2: 217.084 ns/op
+                 gc.alloc.rate:      2480.483 MB/sec
+                 gc.alloc.rate.norm: 565.002 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   3: 208.825 ns/op
+                 gc.alloc.rate:      2578.571 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            16.000 ms
+
+Iteration   4: 220.481 ns/op
+                 gc.alloc.rate:      2440.503 MB/sec
+                 gc.alloc.rate.norm: 565.002 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            16.000 ms
+
+Iteration   5: 214.190 ns/op
+                 gc.alloc.rate:      2514.733 MB/sec
+                 gc.alloc.rate.norm: 565.002 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            15.000 ms
+
+
+# Run progress: 54.17% complete, ETA 00:01:31
+# Fork: 2 of 2
+# Warmup Iteration   1: 303.097 ns/op
+# Warmup Iteration   2: 201.629 ns/op
+# Warmup Iteration   3: 207.719 ns/op
+Iteration   1: 203.999 ns/op
+                 gc.alloc.rate:      2640.524 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   2: 199.469 ns/op
+                 gc.alloc.rate:      2700.315 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           18.000 counts
+                 gc.time:            17.000 ms
+
+Iteration   3: 195.737 ns/op
+                 gc.alloc.rate:      2752.125 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           18.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   4: 212.456 ns/op
+                 gc.alloc.rate:      2535.430 MB/sec
+                 gc.alloc.rate.norm: 565.002 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            15.000 ms
+
+Iteration   5: 201.590 ns/op
+                 gc.alloc.rate:      2672.206 MB/sec
+                 gc.alloc.rate.norm: 565.001 B/op
+                 gc.count:           17.000 counts
+                 gc.time:            14.000 ms
+
+
+
+Result "benchmark.ParserBenchmark.decimalString":
+  208.293 ±(99.9%) 12.113 ns/op [Average]
+  (min, avg, max) = (195.737, 208.293, 220.481), stdev = 8.012
+  CI (99.9%): [196.180, 220.406] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalString:gc.alloc.rate":
+  2589.080 ±(99.9%) 152.083 MB/sec [Average]
+  (min, avg, max) = (2440.503, 2589.080, 2752.125), stdev = 100.593
+  CI (99.9%): [2436.998, 2741.163] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalString:gc.alloc.rate.norm":
+  565.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (565.001, 565.001, 565.002), stdev = 0.001
+  CI (99.9%): [565.001, 565.002] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalString:gc.count":
+  170.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (16.000, 17.000, 18.000), stdev = 0.667
+  CI (99.9%): [170.000, 170.000] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalString:gc.time":
+  146.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (12.000, 14.600, 17.000), stdev = 1.506
+  CI (99.9%): [146.000, 146.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-1-deb13u2-Debian
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms256m -Xmx256m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: benchmark.ParserBenchmark.decimalString
+# Parameters: (implementation = optimized)
+
+# Run progress: 58.33% complete, ETA 00:01:22
+# Fork: 1 of 2
+# Warmup Iteration   1: 99.530 ns/op
+# Warmup Iteration   2: 84.631 ns/op
+# Warmup Iteration   3: 82.838 ns/op
+Iteration   1: 82.911 ns/op
+                 gc.alloc.rate:      1828.327 MB/sec
+                 gc.alloc.rate.norm: 159.001 B/op
+                 gc.count:           12.000 counts
+                 gc.time:            11.000 ms
+
+Iteration   2: 81.443 ns/op
+                 gc.alloc.rate:      1861.289 MB/sec
+                 gc.alloc.rate.norm: 159.001 B/op
+                 gc.count:           13.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   3: 84.412 ns/op
+                 gc.alloc.rate:      1795.843 MB/sec
+                 gc.alloc.rate.norm: 159.001 B/op
+                 gc.count:           11.000 counts
+                 gc.time:            11.000 ms
+
+Iteration   4: 88.642 ns/op
+                 gc.alloc.rate:      1710.182 MB/sec
+                 gc.alloc.rate.norm: 159.001 B/op
+                 gc.count:           12.000 counts
+                 gc.time:            9.000 ms
+
+Iteration   5: 84.311 ns/op
+                 gc.alloc.rate:      1797.989 MB/sec
+                 gc.alloc.rate.norm: 159.001 B/op
+                 gc.count:           12.000 counts
+                 gc.time:            12.000 ms
+
+
+# Run progress: 62.50% complete, ETA 00:01:14
+# Fork: 2 of 2
+# Warmup Iteration   1: 90.910 ns/op
+# Warmup Iteration   2: 83.929 ns/op
+# Warmup Iteration   3: 81.864 ns/op
+Iteration   1: 85.163 ns/op
+                 gc.alloc.rate:      1779.844 MB/sec
+                 gc.alloc.rate.norm: 159.001 B/op
+                 gc.count:           12.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   2: 82.296 ns/op
+                 gc.alloc.rate:      1842.000 MB/sec
+                 gc.alloc.rate.norm: 159.001 B/op
+                 gc.count:           12.000 counts
+                 gc.time:            9.000 ms
+
+Iteration   3: 82.100 ns/op
+                 gc.alloc.rate:      1846.436 MB/sec
+                 gc.alloc.rate.norm: 159.001 B/op
+                 gc.count:           12.000 counts
+                 gc.time:            9.000 ms
+
+Iteration   4: 81.663 ns/op
+                 gc.alloc.rate:      1856.291 MB/sec
+                 gc.alloc.rate.norm: 159.001 B/op
+                 gc.count:           13.000 counts
+                 gc.time:            10.000 ms
+
+Iteration   5: 85.174 ns/op
+                 gc.alloc.rate:      1779.774 MB/sec
+                 gc.alloc.rate.norm: 159.001 B/op
+                 gc.count:           11.000 counts
+                 gc.time:            7.000 ms
+
+
+
+Result "benchmark.ParserBenchmark.decimalString":
+  83.812 ±(99.9%) 3.339 ns/op [Average]
+  (min, avg, max) = (81.443, 83.812, 88.642), stdev = 2.208
+  CI (99.9%): [80.473, 87.150] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalString:gc.alloc.rate":
+  1809.798 ±(99.9%) 70.538 MB/sec [Average]
+  (min, avg, max) = (1710.182, 1809.798, 1861.289), stdev = 46.657
+  CI (99.9%): [1739.259, 1880.336] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalString:gc.alloc.rate.norm":
+  159.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (159.001, 159.001, 159.001), stdev = 0.001
+  CI (99.9%): [159.001, 159.001] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalString:gc.count":
+  120.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (11.000, 12.000, 13.000), stdev = 0.667
+  CI (99.9%): [120.000, 120.000] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalString:gc.time":
+  94.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (7.000, 9.400, 12.000), stdev = 1.578
+  CI (99.9%): [94.000, 94.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-1-deb13u2-Debian
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms256m -Xmx256m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: benchmark.ParserBenchmark.decimalString
+# Parameters: (implementation = original)
+
+# Run progress: 66.67% complete, ETA 00:01:06
+# Fork: 1 of 2
+# Warmup Iteration   1: 121.574 ns/op
+# Warmup Iteration   2: 97.272 ns/op
+# Warmup Iteration   3: 95.078 ns/op
+Iteration   1: 91.716 ns/op
+                 gc.alloc.rate:      2920.842 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           19.000 counts
+                 gc.time:            16.000 ms
+
+Iteration   2: 95.181 ns/op
+                 gc.alloc.rate:      2814.096 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           18.000 counts
+                 gc.time:            27.000 ms
+
+Iteration   3: 89.046 ns/op
+                 gc.alloc.rate:      3007.479 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           20.000 counts
+                 gc.time:            17.000 ms
+
+Iteration   4: 92.054 ns/op
+                 gc.alloc.rate:      2909.717 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           19.000 counts
+                 gc.time:            15.000 ms
+
+Iteration   5: 91.410 ns/op
+                 gc.alloc.rate:      2929.957 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           20.000 counts
+                 gc.time:            18.000 ms
+
+
+# Run progress: 70.83% complete, ETA 00:00:57
+# Fork: 2 of 2
+# Warmup Iteration   1: 134.226 ns/op
+# Warmup Iteration   2: 96.752 ns/op
+# Warmup Iteration   3: 97.437 ns/op
+Iteration   1: 98.097 ns/op
+                 gc.alloc.rate:      2729.723 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           18.000 counts
+                 gc.time:            20.000 ms
+
+Iteration   2: 92.477 ns/op
+                 gc.alloc.rate:      2896.929 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           19.000 counts
+                 gc.time:            16.000 ms
+
+Iteration   3: 92.672 ns/op
+                 gc.alloc.rate:      2890.332 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           19.000 counts
+                 gc.time:            15.000 ms
+
+Iteration   4: 91.291 ns/op
+                 gc.alloc.rate:      2934.763 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           19.000 counts
+                 gc.time:            20.000 ms
+
+Iteration   5: 92.447 ns/op
+                 gc.alloc.rate:      2895.842 MB/sec
+                 gc.alloc.rate.norm: 281.001 B/op
+                 gc.count:           19.000 counts
+                 gc.time:            17.000 ms
+
+
+
+Result "benchmark.ParserBenchmark.decimalString":
+  92.639 ±(99.9%) 3.695 ns/op [Average]
+  (min, avg, max) = (89.046, 92.639, 98.097), stdev = 2.444
+  CI (99.9%): [88.945, 96.334] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalString:gc.alloc.rate":
+  2892.968 ±(99.9%) 112.896 MB/sec [Average]
+  (min, avg, max) = (2729.723, 2892.968, 3007.479), stdev = 74.674
+  CI (99.9%): [2780.072, 3005.865] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalString:gc.alloc.rate.norm":
+  281.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (281.001, 281.001, 281.001), stdev = 0.001
+  CI (99.9%): [281.001, 281.001] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalString:gc.count":
+  190.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (18.000, 19.000, 20.000), stdev = 0.667
+  CI (99.9%): [190.000, 190.000] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.decimalString:gc.time":
+  181.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (15.000, 18.100, 27.000), stdev = 3.604
+  CI (99.9%): [181.000, 181.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-1-deb13u2-Debian
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms256m -Xmx256m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: benchmark.ParserBenchmark.doubleString
+# Parameters: (implementation = baseline)
+
+# Run progress: 75.00% complete, ETA 00:00:49
+# Fork: 1 of 2
+# Warmup Iteration   1: 151.420 ns/op
+# Warmup Iteration   2: 140.681 ns/op
+# Warmup Iteration   3: 137.002 ns/op
+Iteration   1: 137.816 ns/op
+                 gc.alloc.rate:      2419.850 MB/sec
+                 gc.alloc.rate.norm: 350.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            10.000 ms
+
+Iteration   2: 136.327 ns/op
+                 gc.alloc.rate:      2446.575 MB/sec
+                 gc.alloc.rate.norm: 350.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   3: 158.319 ns/op
+                 gc.alloc.rate:      2107.387 MB/sec
+                 gc.alloc.rate.norm: 350.001 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            16.000 ms
+
+Iteration   4: 150.164 ns/op
+                 gc.alloc.rate:      2221.134 MB/sec
+                 gc.alloc.rate.norm: 350.001 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            15.000 ms
+
+Iteration   5: 150.978 ns/op
+                 gc.alloc.rate:      2208.751 MB/sec
+                 gc.alloc.rate.norm: 350.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            14.000 ms
+
+
+# Run progress: 79.17% complete, ETA 00:00:41
+# Fork: 2 of 2
+# Warmup Iteration   1: 169.607 ns/op
+# Warmup Iteration   2: 144.887 ns/op
+# Warmup Iteration   3: 143.579 ns/op
+Iteration   1: 142.554 ns/op
+                 gc.alloc.rate:      2340.757 MB/sec
+                 gc.alloc.rate.norm: 350.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            9.000 ms
+
+Iteration   2: 155.152 ns/op
+                 gc.alloc.rate:      2150.608 MB/sec
+                 gc.alloc.rate.norm: 350.001 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   3: 141.016 ns/op
+                 gc.alloc.rate:      2366.274 MB/sec
+                 gc.alloc.rate.norm: 350.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   4: 138.128 ns/op
+                 gc.alloc.rate:      2415.722 MB/sec
+                 gc.alloc.rate.norm: 350.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   5: 136.824 ns/op
+                 gc.alloc.rate:      2438.660 MB/sec
+                 gc.alloc.rate.norm: 350.001 B/op
+                 gc.count:           16.000 counts
+                 gc.time:            11.000 ms
+
+
+
+Result "benchmark.ParserBenchmark.doubleString":
+  144.728 ±(99.9%) 12.394 ns/op [Average]
+  (min, avg, max) = (136.327, 144.728, 158.319), stdev = 8.198
+  CI (99.9%): [132.334, 157.122] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.doubleString:gc.alloc.rate":
+  2311.572 ±(99.9%) 193.313 MB/sec [Average]
+  (min, avg, max) = (2107.387, 2311.572, 2446.575), stdev = 127.865
+  CI (99.9%): [2118.259, 2504.885] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.doubleString:gc.alloc.rate.norm":
+  350.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (350.001, 350.001, 350.001), stdev = 0.001
+  CI (99.9%): [350.001, 350.001] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.doubleString:gc.count":
+  152.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (14.000, 15.200, 16.000), stdev = 0.919
+  CI (99.9%): [152.000, 152.000] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.doubleString:gc.time":
+  125.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (9.000, 12.500, 16.000), stdev = 2.173
+  CI (99.9%): [125.000, 125.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-1-deb13u2-Debian
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms256m -Xmx256m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: benchmark.ParserBenchmark.doubleString
+# Parameters: (implementation = optimized)
+
+# Run progress: 83.33% complete, ETA 00:00:33
+# Fork: 1 of 2
+# Warmup Iteration   1: 118.964 ns/op
+# Warmup Iteration   2: 102.169 ns/op
+# Warmup Iteration   3: 103.023 ns/op
+Iteration   1: 98.668 ns/op
+                 gc.alloc.rate:      2241.401 MB/sec
+                 gc.alloc.rate.norm: 232.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   2: 105.041 ns/op
+                 gc.alloc.rate:      2105.182 MB/sec
+                 gc.alloc.rate.norm: 232.001 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   3: 105.573 ns/op
+                 gc.alloc.rate:      2094.655 MB/sec
+                 gc.alloc.rate.norm: 232.001 B/op
+                 gc.count:           13.000 counts
+                 gc.time:            11.000 ms
+
+Iteration   4: 106.016 ns/op
+                 gc.alloc.rate:      2086.436 MB/sec
+                 gc.alloc.rate.norm: 232.001 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            11.000 ms
+
+Iteration   5: 111.130 ns/op
+                 gc.alloc.rate:      1989.993 MB/sec
+                 gc.alloc.rate.norm: 232.001 B/op
+                 gc.count:           13.000 counts
+                 gc.time:            14.000 ms
+
+
+# Run progress: 87.50% complete, ETA 00:00:24
+# Fork: 2 of 2
+# Warmup Iteration   1: 134.324 ns/op
+# Warmup Iteration   2: 106.637 ns/op
+# Warmup Iteration   3: 101.371 ns/op
+Iteration   1: 101.418 ns/op
+                 gc.alloc.rate:      2181.030 MB/sec
+                 gc.alloc.rate.norm: 232.001 B/op
+                 gc.count:           15.000 counts
+                 gc.time:            10.000 ms
+
+Iteration   2: 103.317 ns/op
+                 gc.alloc.rate:      2140.829 MB/sec
+                 gc.alloc.rate.norm: 232.001 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            13.000 ms
+
+Iteration   3: 101.846 ns/op
+                 gc.alloc.rate:      2171.526 MB/sec
+                 gc.alloc.rate.norm: 232.001 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            10.000 ms
+
+Iteration   4: 105.780 ns/op
+                 gc.alloc.rate:      2091.014 MB/sec
+                 gc.alloc.rate.norm: 232.001 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            9.000 ms
+
+Iteration   5: 103.967 ns/op
+                 gc.alloc.rate:      2127.531 MB/sec
+                 gc.alloc.rate.norm: 232.001 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            12.000 ms
+
+
+
+Result "benchmark.ParserBenchmark.doubleString":
+  104.276 ±(99.9%) 5.067 ns/op [Average]
+  (min, avg, max) = (98.668, 104.276, 111.130), stdev = 3.351
+  CI (99.9%): [99.209, 109.342] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.doubleString:gc.alloc.rate":
+  2122.960 ±(99.9%) 102.355 MB/sec [Average]
+  (min, avg, max) = (1989.993, 2122.960, 2241.401), stdev = 67.701
+  CI (99.9%): [2020.605, 2225.315] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.doubleString:gc.alloc.rate.norm":
+  232.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (232.001, 232.001, 232.001), stdev = 0.001
+  CI (99.9%): [232.001, 232.001] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.doubleString:gc.count":
+  140.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (13.000, 14.000, 15.000), stdev = 0.667
+  CI (99.9%): [140.000, 140.000] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.doubleString:gc.time":
+  117.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (9.000, 11.700, 14.000), stdev = 1.767
+  CI (99.9%): [117.000, 117.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-1-deb13u2-Debian
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms256m -Xmx256m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: benchmark.ParserBenchmark.doubleString
+# Parameters: (implementation = original)
+
+# Run progress: 91.67% complete, ETA 00:00:16
+# Fork: 1 of 2
+# Warmup Iteration   1: 45.359 ns/op
+# Warmup Iteration   2: 42.953 ns/op
+# Warmup Iteration   3: 47.349 ns/op
+Iteration   1: 41.322 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 43.482 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 45.532 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 40.120 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 42.730 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 95.83% complete, ETA 00:00:08
+# Fork: 2 of 2
+# Warmup Iteration   1: 43.716 ns/op
+# Warmup Iteration   2: 41.884 ns/op
+# Warmup Iteration   3: 41.860 ns/op
+Iteration   1: 40.811 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 41.963 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 41.773 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 42.902 ns/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 43.239 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "benchmark.ParserBenchmark.doubleString":
+  42.387 ±(99.9%) 2.337 ns/op [Average]
+  (min, avg, max) = (40.120, 42.387, 45.532), stdev = 1.546
+  CI (99.9%): [40.050, 44.725] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.doubleString:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.006, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.007, 0.007] (assumes normal distribution)
+
+Secondary result "benchmark.ParserBenchmark.doubleString:gc.alloc.rate.norm":
+  ≈ 10⁻⁴ B/op
+
+Secondary result "benchmark.ParserBenchmark.doubleString:gc.count":
+  ≈ 0 counts
+
+
+# Run complete. Total time: 00:03:18
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                         (implementation)  Mode  Cnt     Score     Error   Units
+ParserBenchmark.decimalChars                              baseline  avgt   10   212.015 ±  12.726   ns/op
+ParserBenchmark.decimalChars:gc.alloc.rate                baseline  avgt   10  2544.173 ± 145.782  MB/sec
+ParserBenchmark.decimalChars:gc.alloc.rate.norm           baseline  avgt   10   565.001 ±   0.001    B/op
+ParserBenchmark.decimalChars:gc.count                     baseline  avgt   10   167.000            counts
+ParserBenchmark.decimalChars:gc.time                      baseline  avgt   10   174.000                ms
+ParserBenchmark.decimalChars                             optimized  avgt   10   114.691 ±   6.158   ns/op
+ParserBenchmark.decimalChars:gc.alloc.rate               optimized  avgt   10  2305.137 ± 124.996  MB/sec
+ParserBenchmark.decimalChars:gc.alloc.rate.norm          optimized  avgt   10   277.001 ±   0.001    B/op
+ParserBenchmark.decimalChars:gc.count                    optimized  avgt   10   152.000            counts
+ParserBenchmark.decimalChars:gc.time                     optimized  avgt   10   124.000                ms
+ParserBenchmark.decimalChars                              original  avgt   10    84.847 ±   3.210   ns/op
+ParserBenchmark.decimalChars:gc.alloc.rate                original  avgt   10  3158.788 ± 117.141  MB/sec
+ParserBenchmark.decimalChars:gc.alloc.rate.norm           original  avgt   10   281.001 ±   0.001    B/op
+ParserBenchmark.decimalChars:gc.count                     original  avgt   10   208.000            counts
+ParserBenchmark.decimalChars:gc.time                      original  avgt   10   170.000                ms
+ParserBenchmark.decimalSlice                              baseline  avgt   10   213.033 ±  10.316   ns/op
+ParserBenchmark.decimalSlice:gc.alloc.rate                baseline  avgt   10  2530.753 ± 120.874  MB/sec
+ParserBenchmark.decimalSlice:gc.alloc.rate.norm           baseline  avgt   10   565.001 ±   0.001    B/op
+ParserBenchmark.decimalSlice:gc.count                     baseline  avgt   10   167.000            counts
+ParserBenchmark.decimalSlice:gc.time                      baseline  avgt   10   140.000                ms
+ParserBenchmark.decimalSlice                             optimized  avgt   10    90.059 ±   3.704   ns/op
+ParserBenchmark.decimalSlice:gc.alloc.rate               optimized  avgt   10  2298.326 ±  91.432  MB/sec
+ParserBenchmark.decimalSlice:gc.alloc.rate.norm          optimized  avgt   10   217.001 ±   0.001    B/op
+ParserBenchmark.decimalSlice:gc.count                    optimized  avgt   10   151.000            counts
+ParserBenchmark.decimalSlice:gc.time                     optimized  avgt   10   138.000                ms
+ParserBenchmark.decimalSlice                              original  avgt   10    97.064 ±  11.716   ns/op
+ParserBenchmark.decimalSlice:gc.alloc.rate                original  avgt   10  2774.343 ± 315.774  MB/sec
+ParserBenchmark.decimalSlice:gc.alloc.rate.norm           original  avgt   10   281.001 ±   0.001    B/op
+ParserBenchmark.decimalSlice:gc.count                     original  avgt   10   183.000            counts
+ParserBenchmark.decimalSlice:gc.time                      original  avgt   10   164.000                ms
+ParserBenchmark.decimalString                             baseline  avgt   10   208.293 ±  12.113   ns/op
+ParserBenchmark.decimalString:gc.alloc.rate               baseline  avgt   10  2589.080 ± 152.083  MB/sec
+ParserBenchmark.decimalString:gc.alloc.rate.norm          baseline  avgt   10   565.001 ±   0.001    B/op
+ParserBenchmark.decimalString:gc.count                    baseline  avgt   10   170.000            counts
+ParserBenchmark.decimalString:gc.time                     baseline  avgt   10   146.000                ms
+ParserBenchmark.decimalString                            optimized  avgt   10    83.812 ±   3.339   ns/op
+ParserBenchmark.decimalString:gc.alloc.rate              optimized  avgt   10  1809.798 ±  70.538  MB/sec
+ParserBenchmark.decimalString:gc.alloc.rate.norm         optimized  avgt   10   159.001 ±   0.001    B/op
+ParserBenchmark.decimalString:gc.count                   optimized  avgt   10   120.000            counts
+ParserBenchmark.decimalString:gc.time                    optimized  avgt   10    94.000                ms
+ParserBenchmark.decimalString                             original  avgt   10    92.639 ±   3.695   ns/op
+ParserBenchmark.decimalString:gc.alloc.rate               original  avgt   10  2892.968 ± 112.896  MB/sec
+ParserBenchmark.decimalString:gc.alloc.rate.norm          original  avgt   10   281.001 ±   0.001    B/op
+ParserBenchmark.decimalString:gc.count                    original  avgt   10   190.000            counts
+ParserBenchmark.decimalString:gc.time                     original  avgt   10   181.000                ms
+ParserBenchmark.doubleString                              baseline  avgt   10   144.728 ±  12.394   ns/op
+ParserBenchmark.doubleString:gc.alloc.rate                baseline  avgt   10  2311.572 ± 193.313  MB/sec
+ParserBenchmark.doubleString:gc.alloc.rate.norm           baseline  avgt   10   350.001 ±   0.001    B/op
+ParserBenchmark.doubleString:gc.count                     baseline  avgt   10   152.000            counts
+ParserBenchmark.doubleString:gc.time                      baseline  avgt   10   125.000                ms
+ParserBenchmark.doubleString                             optimized  avgt   10   104.276 ±   5.067   ns/op
+ParserBenchmark.doubleString:gc.alloc.rate               optimized  avgt   10  2122.960 ± 102.355  MB/sec
+ParserBenchmark.doubleString:gc.alloc.rate.norm          optimized  avgt   10   232.001 ±   0.001    B/op
+ParserBenchmark.doubleString:gc.count                    optimized  avgt   10   140.000            counts
+ParserBenchmark.doubleString:gc.time                     optimized  avgt   10   117.000                ms
+ParserBenchmark.doubleString                              original  avgt   10    42.387 ±   2.337   ns/op
+ParserBenchmark.doubleString:gc.alloc.rate                original  avgt   10     0.007 ±   0.001  MB/sec
+ParserBenchmark.doubleString:gc.alloc.rate.norm           original  avgt   10    ≈ 10⁻⁴              B/op
+ParserBenchmark.doubleString:gc.count                     original  avgt   10       ≈ 0            counts
+
+Benchmark result is saved to /workspace/parser-opt/benchmark/results.json

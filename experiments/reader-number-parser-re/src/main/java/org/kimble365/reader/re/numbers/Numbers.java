@@ -2,11 +2,9 @@ package org.kimble365.reader.re.numbers;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.util.regex.Pattern;
 
 /** New compatibility layer using the Java runtime's numeric conversion. */
 final class Numbers {
-    private static final Pattern DECIMAL = Pattern.compile("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?");
     private Numbers() {}
     static double doubleValue(Object value, int offset, int length) {
         String text = Inputs.text(value, offset, length, true);
@@ -20,17 +18,35 @@ final class Numbers {
     }
     static BigDecimal decimalValue(Object value, int offset, int length) {
         String text = Inputs.text(value, offset, length, false);
-        if (!DECIMAL.matcher(text).matches()) throw Inputs.syntax();
-        int exponentAt = Math.max(text.indexOf('e'), text.indexOf('E'));
-        if (exponentAt >= 0) {
-            String exponent = text.substring(exponentAt + 1);
-            BigInteger magnitude = new BigInteger(exponent).abs();
-            if (magnitude.compareTo(BigInteger.valueOf(Integer.MAX_VALUE)) > 0) {
-                throw new NumberFormatException("value exceeds limits");
-            }
-        }
+        validateDecimal(text);
         try { return new BigDecimal(text); }
         catch (NumberFormatException e) { throw new NumberFormatException("value exceeds limits"); }
+    }
+    /** ASCII grammar and exponent bound in one pass, without Matcher/BigInteger allocation. */
+    private static void validateDecimal(String text) {
+        int n = text.length(), i = 0, digits = 0;
+        if (i < n && (text.charAt(i) == '+' || text.charAt(i) == '-')) i++;
+        while (i < n && text.charAt(i) >= '0' && text.charAt(i) <= '9') { i++; digits++; }
+        if (i < n && text.charAt(i) == '.') {
+            i++;
+            while (i < n && text.charAt(i) >= '0' && text.charAt(i) <= '9') { i++; digits++; }
+        }
+        if (digits == 0) throw Inputs.syntax();
+        boolean overflow = false;
+        if (i < n && (text.charAt(i) == 'e' || text.charAt(i) == 'E')) {
+            i++;
+            if (i < n && (text.charAt(i) == '+' || text.charAt(i) == '-')) i++;
+            int start = i, exponent = 0;
+            while (i < n && text.charAt(i) >= '0' && text.charAt(i) <= '9') {
+                int digit = text.charAt(i++) - '0';
+                if (exponent > (Integer.MAX_VALUE - digit) / 10) overflow = true;
+                else if (!overflow) exponent = exponent * 10 + digit;
+            }
+            if (i == start) throw Inputs.syntax();
+        }
+        // Syntax wins over an earlier overflow, matching the original regex gate.
+        if (i != n) throw Inputs.syntax();
+        if (overflow) throw new NumberFormatException("value exceeds limits");
     }
     static BigInteger integerValue(Object value, int offset, int length, int radix) {
         Inputs.bounds(value, offset, length);

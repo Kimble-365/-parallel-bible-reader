@@ -1,0 +1,61 @@
+{
+  "mode": "offline-file-backed-HTTP-double",
+  "actual_network": false,
+  "actual_browser": false,
+  "version": "1.27",
+  "files": 2221,
+  "bytes": 629951723,
+  "legacy_files": 685,
+  "legacy_omissions": [],
+  "additional_files": 1536,
+  "preflight_and_inventory_seconds": 2.41,
+  "full_offline_hash_simulation_seconds": 3.296,
+  "unit_tests": 43,
+  "unit_optimized_python_tests": 43,
+  "pinned_main_head": "c58d79b607e826eee4e9c3bd897ad6eee16f179d",
+  "project_base": "bfd3bbed91de50b9c8512d3de48fdea82da22295",
+  "input_archive_sha256": "9edd157ba4abeac5271ccc74eff9e97d23833ea3abe269041ab4008dfa5eb130",
+  "browser_blocker": "Traceback (most recent call last):\n  File \"/workspace/pbr-release-fix/tests/root_route.py\", line 10, in <module>\n    s=ThreadingHTTPServer(('127.0.0.1',0),H);Thread(target=s.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{s.server_port}'\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py\", line 453, in __init__\n    self.socket = socket.socket(self.address_family,\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py\", line 233, in __init__\n    _socket.socket.__init__(self, family, type, proto, fileno)\nPermissionError: [Errno 1] Operation not permitted\n",
+  "local_branch": "codex/release-verification-fix-20261208",
+  "remote_changed": false,
+  "actions_started": false,
+  "merged": false,
+  "deployed": false,
+  "preview_history_job_preserved": true,
+  "workflow_permissions": {
+    "contents": "read"
+  },
+  "workflow_triggers_unchanged": true,
+  "root_and_user_stores_changed": false,
+  "shared_run_guard_changed": false,
+  "input_package_bytes": 10868,
+  "main_fix_already_present": false,
+  "project_root_release": "1.27",
+  "main_root_release": "1.33",
+  "main_workflow_previous_override": "1.30",
+  "verified_scope": "Local source/configuration checks and offline verifier execution; not live Pages/browser confirmation",
+  "fixture_sources": {
+    "main-c58-index.html": {
+      "commit": "c58d79b607e826eee4e9c3bd897ad6eee16f179d",
+      "sha256": "bd598584e43bd39294dd75b7ca4d3795bb0a7d1e312afcf2b9351f5e7a0f6f09",
+      "bytes": 895
+    },
+    "main-c58-reader-preview.yml": {
+      "commit": "c58d79b607e826eee4e9c3bd897ad6eee16f179d",
+      "sha256": "3d16cd5bab05dfe2443090b2f0917a2b6509a8357ecf4e19f149b29dc6bf9847",
+      "bytes": 7413
+    }
+  },
+  "followup": {
+    "request": "Retry browser verification and push correction to GitHub",
+    "target_branch": "codex/release-verification-fix-20261208",
+    "local_browser_retry": "Failed before app execution: socket.socket PermissionError [Errno 1] Operation not permitted",
+    "ci_workflow": ".github/workflows/release-verification-review.yml",
+    "ci_permissions": {
+      "contents": "read"
+    },
+    "ci_result": "pending",
+    "remote_push": "pending",
+    "live_pages_checked": false
+  }
+}

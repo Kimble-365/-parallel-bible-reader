@@ -1,0 +1,72 @@
+name: Release verification development review
+on:
+  push:
+    branches: ['codex/release-verification-fix-20261208']
+    paths:
+      - '.github/workflows/release-verification-review.yml'
+      - '.github/workflows/reader-preview.yml'
+      - 'tests/release_version.py'
+      - 'tests/public_release_115.py'
+      - 'tests/test_release_version*.py'
+      - 'tests/fixtures/release-version/**'
+      - 'tests/root_route.py'
+      - 'index.html'
+      - 'legacy/index.html'
+      - 'releases/v1.27/**'
+permissions:
+  contents: read
+concurrency:
+  group: release-verification-review-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source guards before browser installation
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_release_version*.py'
+          python -O -m unittest discover -s tests -p 'test_release_version*.py'
+          python tests/public_release_115.py --preflight
+      - name: Install Chromium test tools
+        run: |
+          set -euo pipefail
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          browser_path=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          sudo ln -sf "$browser_path" /usr/bin/chromium
+      - name: Verify actual root routing and archived reader in Chromium
+        env:
+          PYTHONOPTIMIZE: '0'
+          REVIEW_DIR: ${{ runner.temp }}/release-verification-review
+        run: |
+          set -euo pipefail
+          mkdir -p "$REVIEW_DIR"
+          python - <<'PY' | tee "$REVIEW_DIR/browser-identity.json"
+          import hashlib,importlib.metadata,json,subprocess
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+              version=browser.version
+              browser.close()
+          files=['tests/root_route.py','tests/release_version.py','tests/public_release_115.py','.github/workflows/reader-preview.yml']
+          print(json.dumps({'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'playwright':importlib.metadata.version('playwright'),'chromium':version,'source_sha256':{name:hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in files}},indent=2))
+          PY
+          python tests/root_route.py 2>&1 | tee "$REVIEW_DIR/root-route.log"
+      - name: Retain browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-verification-browser-review
+          path: ${{ runner.temp }}/release-verification-review/
+          if-no-files-found: warn
+          retention-days: 14

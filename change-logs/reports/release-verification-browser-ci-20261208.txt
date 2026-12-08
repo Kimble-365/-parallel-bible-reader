@@ -1,0 +1,18 @@
+Ran 43 tests in 0.160s
+OK
+Ran 43 tests in 0.146s
+OK
+PASS: published release preflight is consistent: v1.27; 2221 files queued
+PASS: main URL opens numbered reader with query/hash/theme intact; archived original 27-edition reader still loads shared root text assets
+
+{
+  "source_commit": "ab574b7b576c7eca73ba3b18a8b60ae2571d6d5a",
+  "playwright": "1.62.0",
+  "chromium": "151.0.7922.34",
+  "source_sha256": {
+    "tests/root_route.py": "0a7ad2f0b137b034638463395b1182504dbf715de8c1d217ba85a8ea0e83bab4",
+    "tests/release_version.py": "2b7bba183aac593bd4bd2d8e3630eca19500e22ae4214d8624769b68a30eee07",
+    "tests/public_release_115.py": "48f1a9721695d99b34aa782956ccb0576ce61f50562591393737793f1ba73a4d",
+    ".github/workflows/reader-preview.yml": "72ce8bc69f44b4c05c7620b9bbe9d6b6cdf757c5d117c22327135db6e0a457b0"
+  }
+}

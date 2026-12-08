@@ -57,3 +57,16 @@ app execution at socket.socket with PermissionError:[Errno1]Operation not permit
 No expanded execution approval is fabricated. Live Pages verification, Actions,
 merge and deployment were not performed. The other native/lexicon project work
 remains separate and is not declared complete by this correction.
+
+## Follow-up: explicit push and browser retry authorization
+
+User subsequently requested browser retry and GitHub push. Local retry again
+failed at socket creation, before app execution. A branch-scoped read-only review
+workflow was added; codeab574b7b576c7eca73ba3b18a8b60ae2571d6d5a was pushed with
+an expected-head fast-forward on codex/release-verification-fix-20261208.
+Run48047715475/job147413087903 passes with actual logs inspected:43+43tests,
+2221-file preflight, actual Chromium root/legacy pass. Chromium151.0.7922.34 and
+Playwright1.62.0 identities plus exact source SHA256 values are in the CI report.
+No actual live Pages comparison or deployment occurred; main/project refs and
+the independent lexicon guard remain unchanged. The earlier no-push/no-CI notes
+describe the original local preparation phase, not this authorized follow-up.

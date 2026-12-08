@@ -17,8 +17,8 @@
   "input_archive_sha256": "9edd157ba4abeac5271ccc74eff9e97d23833ea3abe269041ab4008dfa5eb130",
   "browser_blocker": "Traceback (most recent call last):\n  File \"/workspace/pbr-release-fix/tests/root_route.py\", line 10, in <module>\n    s=ThreadingHTTPServer(('127.0.0.1',0),H);Thread(target=s.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{s.server_port}'\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py\", line 453, in __init__\n    self.socket = socket.socket(self.address_family,\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py\", line 233, in __init__\n    _socket.socket.__init__(self, family, type, proto, fileno)\nPermissionError: [Errno 1] Operation not permitted\n",
   "local_branch": "codex/release-verification-fix-20261208",
-  "remote_changed": false,
-  "actions_started": false,
+  "remote_changed": true,
+  "actions_started": true,
   "merged": false,
   "deployed": false,
   "preview_history_job_preserved": true,
@@ -54,8 +54,15 @@
     "ci_permissions": {
       "contents": "read"
     },
-    "ci_result": "pending",
-    "remote_push": "pending",
-    "live_pages_checked": false
-  }
+    "ci_result": "success",
+    "remote_push": "verified expected-head fast-forward",
+    "live_pages_checked": false,
+    "ci_run": 48047715475,
+    "ci_job": 147413087903,
+    "ci_report": "change-logs/reports/release-verification-browser-ci-20261208.json"
+  },
+  "browser_verified": true,
+  "browser_validation_source": "GitHub Actions Chromium run48047715475, not the blocked local sandbox",
+  "remote_branch": "codex/release-verification-fix-20261208",
+  "remote_source_commit": "ab574b7b576c7eca73ba3b18a8b60ae2571d6d5a"
 }

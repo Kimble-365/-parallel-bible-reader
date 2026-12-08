@@ -1,0 +1,46 @@
+{
+  "source_commit": "ab574b7b576c7eca73ba3b18a8b60ae2571d6d5a",
+  "source_tree": "132de47bd5ebe78bb93f4e78f256a6c06e0afc90",
+  "run_id": 48047715475,
+  "job_id": 147413087903,
+  "url": "https://github.com/Kimble-365/-parallel-bible-reader/actions/runs/48047715475",
+  "conclusion": "success",
+  "actual_job_logs_read": true,
+  "job_log_sha256": "cf138c597ac50beeb75ec25f93706c43cc986a798e1531d207a1a9b66dc61342",
+  "playwright": "1.62.0",
+  "chromium": "151.0.7922.34",
+  "source_sha256": {
+    "tests/root_route.py": "0a7ad2f0b137b034638463395b1182504dbf715de8c1d217ba85a8ea0e83bab4",
+    "tests/release_version.py": "2b7bba183aac593bd4bd2d8e3630eca19500e22ae4214d8624769b68a30eee07",
+    "tests/public_release_115.py": "48f1a9721695d99b34aa782956ccb0576ce61f50562591393737793f1ba73a4d",
+    ".github/workflows/reader-preview.yml": "72ce8bc69f44b4c05c7620b9bbe9d6b6cdf757c5d117c22327135db6e0a457b0"
+  },
+  "normal_tests": 43,
+  "optimized_tests": 43,
+  "preflight_version": "1.27",
+  "preflight_files": 2221,
+  "actual_browser_verified": true,
+  "browser_scope": "Actual root redirect, query/hash/theme preservation, shared Bible data and original 27-edition archive in Chromium",
+  "live_pages_checked": false,
+  "artifact": {
+    "id": 16161758082,
+    "name": "release-verification-browser-review",
+    "size_in_bytes": 746,
+    "url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16161758082",
+    "archive_download_url": "https://api.github.com/repos/Kimble-365/-parallel-bible-reader/actions/artifacts/16161758082/zip",
+    "expired": false,
+    "created_at": "2026-12-08T11:15:28Z",
+    "expires_at": "2026-12-22T11:15:27Z",
+    "updated_at": "2026-12-08T11:15:28Z",
+    "digest": "sha256:cd7f814238158c49269399bc146e5e5577e1c57b3d6d50bf9e22c9fe5bc65034",
+    "workflow_run": {
+      "id": 48047715475,
+      "repository_id": 1429613748,
+      "head_repository_id": 1429613748,
+      "head_branch": "codex/release-verification-fix-20261208",
+      "head_sha": "ab574b7b576c7eca73ba3b18a8b60ae2571d6d5a"
+    }
+  },
+  "artifact_downloaded_locally": false,
+  "log_excerpt_path": "change-logs/reports/release-verification-browser-ci-20261208.txt"
+}

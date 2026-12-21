@@ -1,13 +1,8 @@
 {
-  "status": "idle",
-  "last_owner": "concordance-genesis-reader-regression",
-  "expected_head": "bce3a9776e048b8ac3bb71cc05e61a8703231e73",
-  "released_at": "2026-12-21T01:06:23.199Z",
-  "completed_milestone": "Preserved Genesis pack mobile/offline regression",
-  "report": "davarqadosh/reports/CONCORDANCE_GENESIS_REGRESSION.json",
-  "result": "390/1280px; exact chapter1 source text, stable lookup, one qere, corruption, Greek export coexistence, desktop offline reload; no new approvals",
-  "backup": "Eight files restored locally; 4138495-byte private Library ZIP confirmed; native remote binary restoration/retention unverified",
-  "next": "Full maintained-release/other-book regression remains separate; supported remote recovery transport; continue licensed occurrence coverage",
-  "source_reimports": 0,
-  "paid_ci_runs_started": 0
+  "status": "active",
+  "owner": "concordance-upstream-verse-reader",
+  "expected_head": "4e02258c44c1cfe9d1829addcbfdc0097e2cc86a",
+  "started_at": "2026-12-21T01:49:30.805Z",
+  "milestone": "Original-source single-verse export support with explicit research scopes",
+  "policy": "Preserve legacy exports, no cross-view sense adoption, no corpus rebuild or paid CI"
 }

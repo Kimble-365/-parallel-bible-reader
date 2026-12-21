@@ -1,0 +1,11 @@
+{
+  "maintained_study_dialog": "passed",
+  "real_export_words": 8,
+  "candidates": 8,
+  "stored_reviewed_labels": 0,
+  "direct_segment_assignments": 0,
+  "invalid_import_retains_previous_view": true,
+  "source_markup_inert": true,
+  "page_errors": [],
+  "scope": "Optional viewer and minimal maintained-reader bridge harness; full corpus packs, physical devices and production deployment not tested"
+}

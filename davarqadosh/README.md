@@ -49,3 +49,13 @@ The standalone reader and maintained reader Study menu can open a local `davarqa
 This optional view is separate from the legacy Hebrew pack display: no Greek occurrence is guessed from an older display, and no existing pack or corpus is rebuilt. Dictionary HTML is shown as inert source text. Invalid identities, languages, references or segment scope reject the import and retain the prior valid view. A supplied hash does not establish authorship.
 
 Use the export produced by TheWay `DavarQadosh/tools/export_concordance.py`; the Mat 1:1 pilot and its source payloads are retained in the private recovery artifacts. Source data is not embedded into this reader change. Run `node tests/davarqadosh/concordance_viewer.cjs` for integrity and scope tests. Optional browser verification requires Playwright and an existing Chromium installation.
+
+### Preserved Genesis regression
+
+`concordance_genesis_regression.py` reuses a test pack created from the preserved Genesis SQLite payload (SHA-256 `6781919e8fbb57733caaf06f17774a9c2cb3bd8cb6d0bf0ffba0e28c26275340`). It does not import the source corpus. The 1,533-verse, 20,629-word pack is in the private recovery artifacts, outside Git history.
+
+```sh
+python tests/davarqadosh/concordance_genesis_regression.py --site /path/to/reader-site --export /path/to/concordance.json --report /tmp/genesis-regression.json
+```
+
+The site uses the existing reader files, restored `packs/GEN.wlexpack` and its manifest, and the one-book library manifest. Chromium checks cover exact chapter 1 display text, stable lookup, RTL, keyboard/touch at 390/1280 px, one qere selection, corrupt-pack rejection, coexistence with the Greek export, and desktop offline reload/reopening of a local JSON export. This does not claim whole-corpus, parallel-sidecar, physical-device, or full maintained-release regression coverage. Long source IDs wrap and the optional viewer script is cached with the versioned offline shell.

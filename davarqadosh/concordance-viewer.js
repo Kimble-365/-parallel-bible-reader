@@ -43,7 +43,8 @@
   return {data,counts,sources};
  }
  function mount(host){
-  const doc=host.ownerDocument,el=(tag,value)=>{const n=doc.createElement(tag);if(value!==undefined)n.textContent=String(value);return n};
+  host.style.overflowWrap='anywhere';host.style.minWidth='0';
+  const doc=host.ownerDocument,el=(tag,value)=>{const n=doc.createElement(tag);if(value!==undefined)n.textContent=String(value);if(tag==='pre'){n.style.whiteSpace='pre-wrap';n.style.overflowWrap='anywhere'}return n};
   const heading=el('h2','Verse concordance'),input=el('input'),label=el('label','Open a concordance JSON export '),status=el('p'),output=el('div');
   input.type='file';input.accept='.json,application/json';label.append(input);status.setAttribute('role','status');
   const notice=el('p','Local export files stay in this browser. Stored candidate/review labels are reported as supplied; opening a file does not establish authorship or independent approval.');

@@ -1,8 +1,17 @@
 {
-  "status": "active",
-  "owner": "concordance-original-candidate-reader",
-  "expected_head": "4c36dedbb991165bd671aee4825302de5ac02fb9",
-  "started_at": "2026-12-21T02:57:24.321Z",
-  "milestone": "Explicit pending original-context candidates in single-verse reader",
-  "policy": "Preserve all old formats; candidates never imply approval; no deployment or paid CI"
+  "status": "idle",
+  "last_owner": "concordance-original-candidate-reader",
+  "expected_head": "867be204a34e9ba5c9dc796b22134c0cbf86674e",
+  "released_at": "2026-12-21T03:04:22.312Z",
+  "completed_milestone": "Original candidate-aware single-verse reader",
+  "report": "davarqadosh/reports/ORIGINAL_CANDIDATE_VIEWER_REPORT.json",
+  "validation": "Four formats; 32 candidate rejection cases; candidate/derived separation and word-specific rationales; Chromium390/1280; preserved Genesis and candidate export desktop offline",
+  "original_candidate_links": 8,
+  "editorial_senses": 7,
+  "related_derived_drafts_not_adopted": 8,
+  "independent_approvals": 0,
+  "new_contextual_decisions": 0,
+  "backup": "Seven-file remote byte-exact restoration through Library source text; native ZIP download/retention unverified",
+  "next": "Further source-backed contextual research and exact lexical gaps; full release/device gates and whole-stream/book sharding separate",
+  "paid_ci_runs_started": 0
 }

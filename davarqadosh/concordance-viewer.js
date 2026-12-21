@@ -75,7 +75,45 @@
   if(used.size!==entries.size)fail('unreferenced component dictionary entry');
   Object.assign(model,{componentEntries:entries,componentCounts:{parents,units,linked,unparsed,missing,incomplete}});return model;
  }
+ function validateCandidates(root){
+  const data=root.source_verse,layer=root.candidate_layer,policy=root.policy;
+  if(data?.format!=='davarqadosh-upstream-component-verse/1'||root.verse_reference!==data.verse_reference||layer?.format!=='davarqadosh-original-editorial-candidate-layer/1'||!policy||!['candidate_links_are_not_independent_approvals','source_and_derived_occurrence_ids_remain_distinct','source_verse_review_state_unchanged','whole_occurrence_candidates_do_not_fill_segments','dictionary_primary_rank_unknown'].every(k=>policy[k]===true))fail('candidate wrapper scope');
+  const model=validateComponents(data),input=layer.inputs,editor=layer.editorial_source;
+  if(!['registry_sha256','whole_overlay_sha256','candidate_sha256','dossier_sha256'].every(k=>/^[a-f0-9]{64}$/.test(input?.[k]))||input.registry_sha256!==data.inputs.registry_sha256||input.whole_overlay_sha256!==data.inputs.overlay_sha256||editor?.id!=='editorial-dossier:'+input.dossier_sha256||editor.sha256!==input.dossier_sha256||!text(editor.edition)||editor.status!=='candidate'||editor.independent_approvals!==0||!Array.isArray(layer.dictionary_entries)||!Array.isArray(layer.senses)||!Array.isArray(layer.occurrence_links)||!layer.original_contexts||typeof layer.original_contexts!=='object'||Array.isArray(layer.original_contexts))fail('candidate inputs/provenance');
+  const entries=new Map(),senses=new Map(),links=new Map(),ids=new Set(),usedEntries=new Set(),usedSenses=new Set(),words=new Map(data.occurrences.map(w=>[w.id,w]));
+  for(const e of layer.dictionary_entries){
+   const source=model.entries.get(e.entry_key),ev=e.evidence;
+   if(!source||entries.has(e.entry_key)||e.id!==source.id||e.source_id!==source.source_id||JSON.stringify(e.publisher_fields)!==JSON.stringify(source.publisher_fields)||e.contextual_adoption!==false||e.primary_sense_rank!==null||!ev||ev.entry_key!==e.entry_key||ev.source_id!==e.source_id||ev.publisher_brief_gloss!==e.publisher_fields[6]||['line','byte_start','byte_end','raw_line_sha256'].some(k=>ev[k]!==source[k]))fail('candidate dictionary evidence');
+   entries.set(e.entry_key,e);
+  }
+  for(const sense of layer.senses){if(!sense||senses.has(sense.id)||!text(sense.sense_key)||!text(sense.definition)||!entries.has(sense.entry_key)||sense.id!==editor.edition+':sense:'+sense.entry_key+':'+sense.sense_key||sense.primary_rank!==null||sense.status!=='candidate')fail('candidate sense identity/rank/review');senses.set(sense.id,sense)}
+  const contexts=new Map(),contextIds=new Set();
+  function rawFields(w,ref){
+   if(!w||!text(w.raw_fields_json))fail('candidate context raw fields');let fields;try{fields=JSON.parse(w.raw_fields_json)}catch{fail('candidate context JSON')}
+   const src=model.sources.get(w.source_id);
+   if(!src||w.source_id!=='stepbible-tagnt-original:'+src.sha256||w.id!==w.source_id+':'+w.source_word_id||w.source_word_id!==w.word_reference+'='+w.word_type||!w.word_reference.startsWith(ref+'#')||w.verse_reference!==ref||!Array.isArray(fields)||fields.length!==17||fields[0]!==w.source_word_id||fields[1]!==w.form_field||fields[3]!==w.lexical_grammar_field||fields[5]!==w.editions||fields[7]!==w.spelling_variants||fields[9]!==w.publisher_submeaning||!Number.isInteger(w.line)||w.line<1||!Number.isInteger(w.byte_start)||w.byte_start<0||!Number.isInteger(w.byte_end)||w.byte_end<=w.byte_start||!/^[a-f0-9]{64}$/.test(w.raw_line_sha256)||w.verification!=='publisher_annotation_pending_independent_review')fail('candidate context identity/provenance');return fields;
+  }
+  function sameWord(snapshot,w){return rawFields(snapshot,w.verse_reference)&&Object.entries(snapshot).every(([k,v])=>k==='raw_fields_json'?JSON.stringify(JSON.parse(v))===JSON.stringify(w.publisher_fields):v===w[k])}
+  for(const [ref,rows]of Object.entries(layer.original_contexts)){
+   if(!text(ref)||!Array.isArray(rows)||!rows.length)fail('candidate context coverage');
+   for(const w of rows){rawFields(w,ref);if(contextIds.has(w.id))fail('duplicate candidate context occurrence');contextIds.add(w.id)}contexts.set(ref,rows);
+  }
+  const target=contexts.get(data.verse_reference);
+  if(!target||target.length!==data.occurrences.length||target.some((w,i)=>!sameWord(w,data.occurrences[i])))fail('candidate target context differs');
+  for(const l of layer.occurrence_links){
+   const w=words.get(l?.word_id),sense=senses.get(l?.sense_id),d=l?.decision,e=entries.get(l?.entry_key);
+   if(!w||!sense||!e||links.has(w.id)||ids.has(l.id)||l.id!==w.id+':'+editor.edition||l.entry_key!==w.dictionary_link.entry_key||sense.entry_key!==l.entry_key||l.status!=='candidate'||l.scope!=='whole_occurrence'||l.reviewer!==null||l.review_reference!==null||l.surface_spans!==null||!d||d.status!=='candidate'||d.scope!=='whole_occurrence'||d.reviewer!==null||d.review_reference!==null||d.surface_spans!==null||d.approval_transferred!==false||d.entry_key!==l.entry_key||d.sense_key!==sense.sense_key||d.definition!==sense.definition||!sameWord(d.original_word,w)||!text(d.rationale)||!text(d.alternatives_and_limits)||!text(d.publisher_quote)||!e.publisher_fields[7].includes(d.publisher_quote)||!Array.isArray(d.context_refs)||!d.context_refs.length||d.context_refs.some(ref=>!contexts.has(ref)))fail('candidate occurrence/sense/evidence alignment');
+   if(JSON.stringify(d.dictionary_evidence)!==JSON.stringify(e.evidence)){
+    const ev=d.dictionary_evidence;if(!ev||Object.keys(e.evidence).length!==Object.keys(ev).length||Object.keys(e.evidence).some(k=>ev[k]!==e.evidence[k]))fail('candidate decision dictionary evidence');
+   }
+   if(d.related_derived_occurrence_id!==null&&!w.cross_view_research.some(v=>v.derived_occurrence.id===d.related_derived_occurrence_id&&v.adopted_for_original_occurrence===false))fail('candidate related-view crosswalk');
+   links.set(w.id,l);ids.add(l.id);usedEntries.add(e.entry_key);usedSenses.add(sense.id);
+  }
+  if(links.size!==words.size||usedEntries.size!==entries.size||usedSenses.size!==senses.size)fail('candidate coverage/orphan inventory');
+  Object.assign(model,{candidateRoot:root,candidateEntries:entries,candidateSenses:senses,candidateLinks:links,candidateCounts:{words:words.size,links:links.size,senses:senses.size,independentApprovals:0,contextVerses:contexts.size}});return model;
+ }
  function validate(data){
+  if(data?.format==='davarqadosh-original-candidate-concordance/1')return validateCandidates(data);
   if(data?.format==='davarqadosh-upstream-component-verse/1')return validateComponents(data);
   if(data?.format==='davarqadosh-upstream-verse-concordance/1')return validateOriginal(data);
   if(data?.format!==FORMAT||!text(data.verse?.verse_key)||!Array.isArray(data.occurrences)||!Array.isArray(data.sources)||!/^[a-f0-9]{64}$/.test(data.database_sha256))fail('format or source identity');
@@ -127,6 +165,7 @@
    const {data,counts,sources,entries}=model,fragment=doc.createDocumentFragment();
    fragment.append(el('h3',data.verse_reference+' — original source'),el('p',`${counts.words} original publisher word rows · ${counts.sourceLinks} exact dictionary links · ${counts.missing} missing exact keys · ${counts.composite} composite/unparsed tags · ${counts.incomplete} incomplete entries.`),el('p',`${counts.unreviewedWords} original word senses unreviewed · 0 adopted contextual assignments · ${counts.relatedAssignments} related-view research attachments, not adopted.`));
    if(model.componentCounts){const c=model.componentCounts;fragment.append(el('p',`${c.units} publisher annotation units across ${c.parents} words · ${c.linked} exact component dictionary links · ${c.missing} missing component keys · ${c.incomplete} incomplete component entries · ${c.unparsed} unparsed fields.`),el('p','Annotation-field offsets only. Field order is not asserted as Greek morpheme order; no Greek surface spans or contextual senses are assigned.'))}
+   if(model.candidateCounts){const c=model.candidateCounts;fragment.append(el('p',`${c.links} original-occurrence candidates · ${c.senses} editorial senses · 0 independently approved meanings.`),el('p','Pending editorial proposals are distinct from source inventory and unadopted derived-view drafts. Dictionary primary rank remains unknown.'));const editorial=el('details');editorial.append(el('summary','Editorial provenance and original context snapshots'),el('pre',JSON.stringify({editorial_source:model.candidateRoot.candidate_layer.editorial_source,contexts:model.candidateRoot.candidate_layer.original_contexts},null,2)));fragment.append(editorial)}
    const provenance=el('details');provenance.append(el('summary','Input identities and sources'),el('pre',JSON.stringify(data.inputs,null,2)));fragment.append(provenance);
    for(const w of data.occurrences){
     const item=el('details'),title=el('summary',w.surface_text||w.form_field);title.lang='grc';title.dir='ltr';item.append(title,el('p',w.id),el('p','Publisher word reference: '+w.source_word_id),el('p','Original lexical / morphology field: '+w.lexical_grammar_field),el('p','Publisher word class: '+w.word_type+' · Editions: '+w.editions));
@@ -142,7 +181,8 @@
       const e=model.componentEntries.get(u.entry_key);if(e){const inventory=el('details');inventory.append(el('summary','Component dictionary inventory — '+e.entry_key+' · '+e.headword),el('p','Publisher dictionary record; no occurrence sense or primary ranking adopted.'),el('pre',e.publisher_fields[7]),el('p',e.id));link(inventory,e.source_id,sources);unit.append(inventory)}else unit.append(el('p',u.status+' — unresolved component dictionary link.'));section.append(unit)}
      item.append(section);
     }
-    item.append(el('h4','Original-occurrence contextual meaning'),el('p','Unreviewed. No contextual sense has been adopted for this original-source word.'));
+    item.append(el('h4','Original-occurrence contextual meaning'),el('p',model.candidateCounts?'Unreviewed. The pending proposal below is not independently approved.':'Unreviewed. No contextual sense has been adopted for this original-source word.'));
+    if(model.candidateCounts){const l=model.candidateLinks.get(w.id),sense=model.candidateSenses.get(l.sense_id),d=l.decision,section=el('section');section.append(el('h4','Original candidate — pending independent review'),el('p',sense.definition),el('p',d.rationale),el('p','Alternatives and limits: '+d.alternatives_and_limits),el('p','Entry: '+l.entry_key+' · Sense: '+sense.id),el('p','Scope: whole occurrence. No segment meaning or surface span assigned.'),el('p','Exact dictionary excerpt: '+d.publisher_quote),el('p','Context references: '+d.context_refs.join(', ')),el('p',d.reuse_notice||'Editorial proposal; no review transfer.'));item.append(section)}
     if(w.cross_view_research.length){
      const related=el('details');related.append(el('summary','Related derived-view research — not adopted'));
      for(const v of w.cross_view_research){related.append(el('p','Separate occurrence: '+v.derived_occurrence.id),el('p','Exact source-identity crosswalk; it does not transfer contextual approval.'));
@@ -151,7 +191,7 @@
     }
     fragment.append(item);
    }
-   output.replaceChildren(fragment);status.textContent='Original-source verse opened. Publisher links checked; senses remain unreviewed. Related-view drafts are not adopted.';
+   output.replaceChildren(fragment);status.textContent=model.candidateCounts?'Candidate-aware verse opened. Original proposals remain pending; derived-view drafts are separate; no independent approval asserted.':'Original-source verse opened. Publisher links checked; senses remain unreviewed. Related-view drafts are not adopted.';
   }
   function render(model){
    if(model.kind==='upstream')return renderOriginal(model);

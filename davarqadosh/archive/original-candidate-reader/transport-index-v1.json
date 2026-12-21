@@ -1,0 +1,17 @@
+{
+  "archive_bytes": 24565,
+  "archive_name": "DavarQadosh-000001.zip",
+  "archive_sha256": "37d866cad2c1dd6eaa40c71b3a3ef1c8b6d4178f34019f619c7763cbf11176f3",
+  "format": "davarqadosh-archive-text-transport/1",
+  "original_zip_unchanged": true,
+  "parts": [
+    {
+      "bytes": 33038,
+      "chunk_bytes": 24565,
+      "chunk_sha256": "37d866cad2c1dd6eaa40c71b3a3ef1c8b6d4178f34019f619c7763cbf11176f3",
+      "name": "archive-text-000001.json",
+      "part": 1,
+      "sha256": "fc77f0924951f6dd451dd28f8c9aee763afee71f1982767626f606b302c6e01c"
+    }
+  ]
+}

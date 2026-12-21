@@ -7,7 +7,9 @@ import argparse,json,hashlib
 
 
 def run(site,export,upstream=None):
-    upstream_count=len(json.loads(Path(upstream).read_text())['occurrences']) if upstream else None
+    upstream_data=json.loads(Path(upstream).read_text()) if upstream else None
+    upstream_count=len(upstream_data.get('source_verse',upstream_data)['occurrences']) if upstream else None
+    candidate_format=bool(upstream_data and upstream_data.get('format')=='davarqadosh-original-candidate-concordance/1')
     site=Path(site).resolve();results=[]
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(site),**kwargs)
@@ -36,6 +38,7 @@ def run(site,export,upstream=None):
                     page.locator('#concordance-export input').set_input_files(upstream)
                     page.wait_for_function("n=>document.getElementById('concordance-export').textContent.includes(n+' original publisher word rows')",arg=upstream_count)
                     assert '0 adopted contextual assignments' in page.locator('#concordance-export').text_content()
+                    if candidate_format: assert page.locator('#concordance-export').text_content().count('Original candidate — pending independent review')==upstream_count
                 first.click();assert 'Gen.1.1:1:0' in page.locator('#study').inner_text()
                 result=page.evaluate('''async()=>{const m=DavarQadosh.book.manifest,r=await fetch('packs/GEN.wlexpack'),b=new Uint8Array(await r.arrayBuffer());b[120]^=1;try{await LexicalPackReader.open(b,m);return 'accepted'}catch(e){return e.message}}''')
                 assert 'checksum' in result.lower()
@@ -55,9 +58,10 @@ def run(site,export,upstream=None):
                         page.locator('#concordance-export input').set_input_files(upstream)
                         page.wait_for_function("n=>document.getElementById('concordance-export').textContent.includes(n+' original publisher word rows')",arg=upstream_count)
                         assert '0 adopted contextual assignments' in page.locator('#concordance-export').text_content()
+                        if candidate_format: assert page.locator('#concordance-export').text_content().count('Original candidate — pending independent review')==upstream_count
                     ctx.set_offline(False)
                 assert not errors,errors
-                results.append({'width':width,'keyboard_or_touch':True,'exact_source_projection':True,'stable_word_lookup':True,'corrupt_pack_rejected':True,'greek_export_coexists':True,'original_source_export_coexists':bool(upstream),'original_source_word_rows':upstream_count,'offline_reload_and_local_export':width==1280,'page_errors':errors})
+                results.append({'width':width,'keyboard_or_touch':True,'exact_source_projection':True,'stable_word_lookup':True,'corrupt_pack_rejected':True,'greek_export_coexists':True,'original_source_export_coexists':bool(upstream),'original_source_word_rows':upstream_count,'candidate_format_checked':candidate_format,'offline_reload_and_local_export':width==1280,'page_errors':errors})
                 ctx.close()
             browser.close()
     finally:server.shutdown()

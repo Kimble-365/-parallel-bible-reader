@@ -1,0 +1,43 @@
+{
+  "scope": "Preserved-database Genesis reader test pack plus mobile/offline fixes",
+  "files_restored": 8,
+  "local_byte_exact_restore": true,
+  "zip_bytes": 4138495,
+  "zip_sha256": "7ad1f26d36658ef403abd4d8a8a192975194d09b1c60d91214db418c7bc5100f",
+  "hard_maximum_zip_bytes": 10000000,
+  "native_binary_remote_restore_verified": false,
+  "retention_duration": "unknown",
+  "uploads": {
+    "zip": {
+      "page_id": "page_c9ab1ffe2d0c8191abea0f6e508e40c2",
+      "reference": "library-file:fde1_bGliZmlsZV9saDVKbkR4OGgydWlYQlJDZjREUDln_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+      "file_name": "DavarQadosh-000001-1a6da1f7212b4dcfbc0a2124f09be77e.zip",
+      "mime_type": "application/zip",
+      "byte_size": 4138495,
+      "sha256": "7ad1f26d36658ef403abd4d8a8a192975194d09b1c60d91214db418c7bc5100f",
+      "file_access_confirmed": true,
+      "is_image": false,
+      "markdown": "[Genesis reader regression — preserved-database test pack and fixes](library-file:fde1_bGliZmlsZV9saDVKbkR4OGgydWlYQlJDZjREUDln_FileDrive_ecb2768321f48191be50aa65b84fbe47)",
+      "inserted": false,
+      "next_step": "Read the Page and use edit_page with its fresh guards to insert markdown."
+    },
+    "index": {
+      "page_id": "page_c9ab1ffe2d0c8191abea0f6e508e40c2",
+      "reference": "library-file:fde1_bGliZmlsZV84WVgya3FHa1dXeVNNQUF6amg5MlV3_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+      "file_name": "backup-index-1a35c28148ba49b6883916db1fb45772.json",
+      "mime_type": "application/json",
+      "byte_size": 3029,
+      "sha256": "f3303dd6b7af0a7eca0b8be5f3d328237314a3fd9e817e3bbf1049f7a7b27d5a",
+      "file_access_confirmed": true,
+      "is_image": false,
+      "markdown": "[Genesis reader regression — versioned recovery hash index](library-file:fde1_bGliZmlsZV84WVgya3FHa1dXeVNNQUF6amg5MlV3_FileDrive_ecb2768321f48191be50aa65b84fbe47)",
+      "inserted": false,
+      "next_step": "Read the Page and use edit_page with its fresh guards to insert markdown."
+    }
+  },
+  "restore_tool_reference": "library-file:fde1_bGliZmlsZV8xX1dTN2xNYnNnTjhLdWdnNmpyZHVn_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+  "restore_tool_sha256": "5119410d2c0c1ee3b76114657e10d46a0e7b6982a7f71685306814181dcd8715",
+  "source_database_sha256": "6781919e8fbb57733caaf06f17774a9c2cb3bd8cb6d0bf0ffba0e28c26275340",
+  "reader_baseline": "2922be2d6288f26584f1ff7ef79211ce2b8bd32d",
+  "paid_ci_runs_started": 0
+}

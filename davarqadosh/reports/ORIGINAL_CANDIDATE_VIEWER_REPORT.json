@@ -1,0 +1,138 @@
+{
+  "format": "davarqadosh-candidate-reader-validation/1",
+  "formats_supported": [
+    "davarqadosh-verse-concordance/1",
+    "davarqadosh-upstream-verse-concordance/1",
+    "davarqadosh-upstream-component-verse/1",
+    "davarqadosh-original-candidate-concordance/1"
+  ],
+  "node_suites_passed": 4,
+  "candidate_rejection_cases": 32,
+  "existing_component_rejection_cases": 26,
+  "existing_explicit_unresolved_component_cases": 3,
+  "coverage_recomputed": true,
+  "source_word_rows": 8,
+  "original_candidate_links": 8,
+  "editorial_senses": 7,
+  "related_derived_drafts_not_adopted": 8,
+  "independent_approvals": 0,
+  "new_contextual_decisions": 0,
+  "new_source_words": 0,
+  "source_review_state_unchanged": true,
+  "shared_son_sense_preserved_with_separate_rationales": true,
+  "browser": {
+    "checks": [
+      {
+        "width": 390,
+        "derived_and_original_formats": true,
+        "original_adopted_senses": 0,
+        "unadopted_related_drafts": 8,
+        "literal_alternate_versification": true,
+        "bad_adoption_retains_previous_view": true,
+        "source_markup_inert": true,
+        "expanded_details_fit_width": true,
+        "real_missing_and_composite_examples": true,
+        "publisher_components_explicit": true,
+        "bad_component_span_retains_view": true,
+        "component_markup_inert": true,
+        "original_candidates_separate_from_derived_drafts": true,
+        "original_rationales_match_word_positions": true,
+        "bad_candidate_review_retains_view": true,
+        "candidate_markup_inert": true,
+        "page_errors": []
+      },
+      {
+        "width": 1280,
+        "derived_and_original_formats": true,
+        "original_adopted_senses": 0,
+        "unadopted_related_drafts": 8,
+        "literal_alternate_versification": true,
+        "bad_adoption_retains_previous_view": true,
+        "source_markup_inert": true,
+        "expanded_details_fit_width": true,
+        "real_missing_and_composite_examples": true,
+        "publisher_components_explicit": true,
+        "bad_component_span_retains_view": true,
+        "component_markup_inert": true,
+        "original_candidates_separate_from_derived_drafts": true,
+        "original_rationales_match_word_positions": true,
+        "bad_candidate_review_retains_view": true,
+        "candidate_markup_inert": true,
+        "page_errors": []
+      }
+    ],
+    "scope": "Minimal maintained Study-dialog harness at 390/1280px; full maintained release, physical devices, whole-stream browsing and book-shard integration not asserted"
+  },
+  "genesis": {
+    "genesis_manifest": {
+      "book": "GEN",
+      "build_fingerprint": "a3955a70d88ffd4ee52efabbcbf7bd45e683d2eee3f95e872cbce7c1992e1473",
+      "codec": "deflate",
+      "content_status": "source_annotations_research_pending",
+      "coverage": {
+        "fully_verified": 0,
+        "ingested": 20629,
+        "manuscript_checked": 0,
+        "morphologically_analyzed": 20629,
+        "semantically_reviewed": 0,
+        "translations_checked": 0
+      },
+      "format": "wlexpack",
+      "license": "CC-BY-4.0 (OSHB annotations); private research additions retain separate source terms",
+      "packed_bytes": 4157351,
+      "packed_sha256": "0c72cf4802607fd4bdec71b6ac403d79f2d6d15d50d772e9f6caaddaeb6ffb65",
+      "payload": "book.sqlite",
+      "schema_version": 1,
+      "source_revision": "3d15126fb1ef74867fc1434be1942e837932691f",
+      "source_sha256": "0526e5c9a5fb4d907847645f954ed3d1268fa69decbd872056cedd2668d86449",
+      "sqlite_bytes": 23666688,
+      "sqlite_sha256": "6781919e8fbb57733caaf06f17774a9c2cb3bd8cb6d0bf0ffba0e28c26275340",
+      "url": "GEN.wlexpack",
+      "verses": 1533,
+      "version": 1
+    },
+    "checks": [
+      {
+        "width": 390,
+        "keyboard_or_touch": true,
+        "exact_source_projection": true,
+        "stable_word_lookup": true,
+        "corrupt_pack_rejected": true,
+        "greek_export_coexists": true,
+        "original_source_export_coexists": true,
+        "original_source_word_rows": 8,
+        "candidate_format_checked": true,
+        "offline_reload_and_local_export": false,
+        "page_errors": []
+      },
+      {
+        "width": 1280,
+        "keyboard_or_touch": true,
+        "exact_source_projection": true,
+        "stable_word_lookup": true,
+        "corrupt_pack_rejected": true,
+        "greek_export_coexists": true,
+        "original_source_export_coexists": true,
+        "original_source_word_rows": 8,
+        "candidate_format_checked": true,
+        "offline_reload_and_local_export": true,
+        "page_errors": []
+      }
+    ],
+    "scope": "Full preserved Genesis pack plus derived and optional original-source single-verse exports; not 39-book/physical-device/parallel-sidecar/full maintained-release regression",
+    "paid_ci_runs_started": 0,
+    "source_reimports": 0,
+    "independent_approvals": 0
+  },
+  "candidate_example_sha256": "00150144a7c67e0919347bdfd4beb3bc59aeda5fbdc11214de4e65637754d316",
+  "exporter_commit": "6d55bb9c01c281f5ebe0ea1e05208b5af393023b",
+  "paid_ci_runs_started": 0,
+  "deployment_performed": false,
+  "full_stream_regenerated": false,
+  "limitations": [
+    "Structural validation does not authenticate supplied files or establish semantic truth",
+    "Original candidates are pending independent review; derived drafts stay separate",
+    "No full maintained release or physical-device certification",
+    "Whole-stream browsing and book-shard integration remain unfinished"
+  ]
+}

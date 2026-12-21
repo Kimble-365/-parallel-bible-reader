@@ -1,0 +1,64 @@
+{
+  "genesis_manifest": {
+    "book": "GEN",
+    "build_fingerprint": "a3955a70d88ffd4ee52efabbcbf7bd45e683d2eee3f95e872cbce7c1992e1473",
+    "codec": "deflate",
+    "content_status": "source_annotations_research_pending",
+    "coverage": {
+      "fully_verified": 0,
+      "ingested": 20629,
+      "manuscript_checked": 0,
+      "morphologically_analyzed": 20629,
+      "semantically_reviewed": 0,
+      "translations_checked": 0
+    },
+    "format": "wlexpack",
+    "license": "CC-BY-4.0 (OSHB annotations); private research additions retain separate source terms",
+    "packed_bytes": 4157351,
+    "packed_sha256": "0c72cf4802607fd4bdec71b6ac403d79f2d6d15d50d772e9f6caaddaeb6ffb65",
+    "payload": "book.sqlite",
+    "schema_version": 1,
+    "source_revision": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "source_sha256": "0526e5c9a5fb4d907847645f954ed3d1268fa69decbd872056cedd2668d86449",
+    "sqlite_bytes": 23666688,
+    "sqlite_sha256": "6781919e8fbb57733caaf06f17774a9c2cb3bd8cb6d0bf0ffba0e28c26275340",
+    "url": "GEN.wlexpack",
+    "verses": 1533,
+    "version": 1
+  },
+  "checks": [
+    {
+      "width": 390,
+      "keyboard_or_touch": true,
+      "exact_source_projection": true,
+      "stable_word_lookup": true,
+      "corrupt_pack_rejected": true,
+      "greek_export_coexists": true,
+      "offline_reload_and_local_export": false,
+      "page_errors": []
+    },
+    {
+      "width": 1280,
+      "keyboard_or_touch": true,
+      "exact_source_projection": true,
+      "stable_word_lookup": true,
+      "corrupt_pack_rejected": true,
+      "greek_export_coexists": true,
+      "offline_reload_and_local_export": true,
+      "page_errors": []
+    }
+  ],
+  "scope": "Full preserved Genesis pack plus Mat1.1 export; not 39-book/physical-device/parallel-sidecar/full maintained-release regression",
+  "paid_ci_runs_started": 0,
+  "source_reimports": 0,
+  "independent_approvals": 0,
+  "reader_baseline": "2922be2d6288f26584f1ff7ef79211ce2b8bd32d",
+  "tested_display_scope": "Genesis chapter 1 exact DOM text projection, first occurrence, and one qere selection; entire 1533-verse Genesis database loaded, not every word independently reviewed",
+  "fixes": [
+    "Wrap long IDs and hashes in viewer host and source preformatted text",
+    "Cache concordance-viewer.js in versioned offline shell"
+  ],
+  "existing_database_unchanged": true,
+  "node_identity_scope_tests": "passed",
+  "existing_occurrence_research_scope_test": "passed"
+}

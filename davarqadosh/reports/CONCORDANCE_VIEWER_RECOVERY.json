@@ -1,0 +1,41 @@
+{
+  "snapshot_files": 8,
+  "local_byte_exact_restore": true,
+  "zip_bytes": 17796,
+  "zip_sha256": "9f3d65ee2caf198d345844a475b0c4faaf051193bad310bd81e3e14942d11bce",
+  "hard_maximum_zip_bytes": 10000000,
+  "native_binary_remote_restore_verified": false,
+  "retention_duration": "unknown",
+  "uploads": {
+    "zip": {
+      "page_id": "page_c9ab1ffe2d0c8191abea0f6e508e40c2",
+      "reference": "library-file:fde1_bGliZmlsZV9CdkZFWUVLYWNpX05KR0d2NlA1UjdB_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+      "file_name": "DavarQadosh-000001-e8ac979f8ca1442392b66ce428edb7c0.zip",
+      "mime_type": "application/zip",
+      "byte_size": 17796,
+      "sha256": "9f3d65ee2caf198d345844a475b0c4faaf051193bad310bd81e3e14942d11bce",
+      "file_access_confirmed": true,
+      "is_image": false,
+      "markdown": "[Concordance reader viewer — bounded recovery volume](library-file:fde1_bGliZmlsZV9CdkZFWUVLYWNpX05KR0d2NlA1UjdB_FileDrive_ecb2768321f48191be50aa65b84fbe47)",
+      "inserted": false,
+      "next_step": "Read the Page and use edit_page with its fresh guards to insert markdown."
+    },
+    "index": {
+      "page_id": "page_c9ab1ffe2d0c8191abea0f6e508e40c2",
+      "reference": "library-file:fde1_bGliZmlsZV8zLTFMX3pheEo1TGVZeWQzMVd0cHhR_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+      "file_name": "backup-index-2e8e9d4d4f944b31b4f941c75b3e876b.json",
+      "mime_type": "application/json",
+      "byte_size": 2883,
+      "sha256": "999f427e37ac30ffd2442b79e824e557e43511d63dbba5c4114d64fdb194fef2",
+      "file_access_confirmed": true,
+      "is_image": false,
+      "markdown": "[Concordance reader viewer — recovery hash index](library-file:fde1_bGliZmlsZV8zLTFMX3pheEo1TGVZeWQzMVd0cHhR_FileDrive_ecb2768321f48191be50aa65b84fbe47)",
+      "inserted": false,
+      "next_step": "Read the Page and use edit_page with its fresh guards to insert markdown."
+    }
+  },
+  "restore_tool_reference": "library-file:fde1_bGliZmlsZV8xX1dTN2xNYnNnTjhLdWdnNmpyZHVn_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+  "restore_tool_sha256": "5119410d2c0c1ee3b76114657e10d46a0e7b6982a7f71685306814181dcd8715",
+  "source_checkpoint": "5257bb7a1c0b23f7cc4dc7d24bf123890e248f25",
+  "reader_baseline": "cb6f452b7559735e004d42cef1fe2cda2fe12053"
+}

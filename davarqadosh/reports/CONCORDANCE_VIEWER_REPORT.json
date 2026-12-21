@@ -1,0 +1,28 @@
+{
+  "maintained_study_dialog": "passed",
+  "real_export_words": 8,
+  "candidates": 8,
+  "stored_reviewed_labels": 0,
+  "direct_segment_assignments": 0,
+  "invalid_import_retains_previous_view": true,
+  "source_markup_inert": true,
+  "page_errors": [],
+  "scope": "Optional viewer and minimal maintained-reader bridge harness; full corpus packs, physical devices and production deployment not tested",
+  "milestone": "Optional lossless concordance viewer in standalone reader and maintained Study dialog",
+  "baseline_reader_commit": "cb6f452b7559735e004d42cef1fe2cda2fe12053",
+  "source_export_checkpoint": "5257bb7a1c0b23f7cc4dc7d24bf123890e248f25",
+  "source_export_sha256": "ba6048757b096fb58e09cd993a20c58dc5d3354f7a47c2a17a5fb21516163065",
+  "node_validation": "passed; coverage, exact link scope, eight tampering cases, stored review references, rejected proposals, real export",
+  "existing_research_scope_test": "passed",
+  "syntax_checks": "passed",
+  "corpus_rebuilds": 0,
+  "paid_ci_runs_started": 0,
+  "independent_approvals": 0,
+  "source_files_embedded_in_code": false,
+  "remaining": [
+    "Full maintained-reader/corpus regression against existing packs not rerun",
+    "Optional viewer offline loading and physical devices not tested",
+    "No production deployment",
+    "Native remote ZIP restoration and retention unverified"
+  ]
+}

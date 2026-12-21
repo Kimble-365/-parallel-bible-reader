@@ -1,0 +1,61 @@
+{
+  "local_restored_files": 9,
+  "byte_exact": true,
+  "volumes": [
+    {
+      "name": "DavarQadosh-000001.zip",
+      "bytes": 72826,
+      "sha256": "00327dca23457370d2220d582f0901bb9fdb2657cacbd1b774012a61dfab1f5d"
+    }
+  ],
+  "hard_maximum_zip_bytes": 10000000,
+  "native_zip_archive_roundtrip_verified": false,
+  "four_single_verse_json_remote_roundtrips_verified": true,
+  "retention_duration": "unknown",
+  "scope": "Reader code/test/report and two new source-gap examples; unchanged source registry, overlay, full stream and old examples not repacked",
+  "snapshot": 2,
+  "library_uploads": {
+    "DavarQadosh-000001.zip": {
+      "page_id": "page_c9ab1ffe2d0c8191abea0f6e508e40c2",
+      "reference": "library-file:fde1_bGliZmlsZV9tTm5QeXZYREVFeGF1OWpDc1Bhdk5R_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+      "file_name": "DavarQadosh-000001-ae753086905c4d12a23cbfffd6d2b308.zip",
+      "mime_type": "application/zip",
+      "byte_size": 72826,
+      "sha256": "00327dca23457370d2220d582f0901bb9fdb2657cacbd1b774012a61dfab1f5d",
+      "file_access_confirmed": true,
+      "is_image": false,
+      "markdown": "[Original-source verse reader — code and evidence recovery ZIP](library-file:fde1_bGliZmlsZV9tTm5QeXZYREVFeGF1OWpDc1Bhdk5R_FileDrive_ecb2768321f48191be50aa65b84fbe47)",
+      "inserted": false,
+      "next_step": "Read the Page and use edit_page with its fresh guards to insert markdown."
+    },
+    "backup-index.json": {
+      "page_id": "page_c9ab1ffe2d0c8191abea0f6e508e40c2",
+      "reference": "library-file:fde1_bGliZmlsZV8zaFhBVjNPdkt6N0dRSVpGSDRyQzJR_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+      "file_name": "backup-index-85727f1fe0e442588b2590940c90b46a.json",
+      "mime_type": "application/json",
+      "byte_size": 3363,
+      "sha256": "bf93aea8de8e7175830951a712cd425d66e098378c81b12abd593832100312ca",
+      "file_access_confirmed": true,
+      "is_image": false,
+      "markdown": "[Original-source verse reader — versioned recovery hash index](library-file:fde1_bGliZmlsZV8zaFhBVjNPdkt6N0dRSVpGSDRyQzJR_FileDrive_ecb2768321f48191be50aa65b84fbe47)",
+      "inserted": false,
+      "next_step": "Read the Page and use edit_page with its fresh guards to insert markdown."
+    },
+    "RESTORE_REPORT.json": {
+      "page_id": "page_c9ab1ffe2d0c8191abea0f6e508e40c2",
+      "reference": "library-file:fde1_bGliZmlsZV9PNkc4aTdCS1MtOFplbXBpTUpnTVZB_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+      "file_name": "RESTORE_REPORT-0fa50b0815fd4f7c98fa3923ddf8d0fe.json",
+      "mime_type": "application/json",
+      "byte_size": 581,
+      "sha256": "4c1b893f07b737d1577b366bd37c86f4c464629f5de562109ee8a508761dbb97",
+      "file_access_confirmed": true,
+      "is_image": false,
+      "markdown": "[Original-source verse reader — exact local restoration evidence](library-file:fde1_bGliZmlsZV9PNkc4aTdCS1MtOFplbXBpTUpnTVZB_FileDrive_ecb2768321f48191be50aa65b84fbe47)",
+      "inserted": false,
+      "next_step": "Read the Page and use edit_page with its fresh guards to insert markdown."
+    }
+  },
+  "restore_tool_reference": "library-file:fde1_bGliZmlsZV8xX1dTN2xNYnNnTjhLdWdnNmpyZHVn_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+  "source_export_checkpoint": "bb7bc66128154050ce80917ceb0d4697ffdec345",
+  "paid_ci_runs_started": 0
+}

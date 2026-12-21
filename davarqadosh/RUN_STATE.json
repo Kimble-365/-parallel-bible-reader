@@ -1,14 +1,8 @@
 {
-  "status": "idle",
-  "last_owner": "concordance-upstream-verse-reader",
-  "expected_head": "023a8f122201ad711dca5f990a9de7c5cc5755bf",
-  "released_at": "2026-12-21T02:03:46.504Z",
-  "completed_milestone": "Original-source single-verse viewer with explicit unadopted cross-view research",
-  "report": "davarqadosh/reports/UPSTREAM_VERSE_VIEWER_REPORT.json",
-  "validation": "Both formats; 8000-verse/142095-word schema compatibility; Chromium 390/1280px; Genesis coexistence and desktop offline reopening; four small JSON remote roundtrips",
-  "original_adopted_senses": 0,
-  "independent_approvals": 0,
-  "backup": "Nine increment files restored exactly locally; 72826-byte private Library ZIP confirmed; ZIP roundtrip/retention unverified. Four native example JSON files have separate exact remote source-read proof.",
-  "next": "Full maintained-release/physical-device gates remain separate; investigate publisher missing/composite tags and continue source-backed contextual review",
-  "paid_ci_runs_started": 0
+  "status": "active",
+  "owner": "concordance-component-verse-reader",
+  "expected_head": "27ae8e8b709c67059355a1f69b8d0abe575711b9",
+  "started_at": "2026-12-21T02:33:44.318Z",
+  "milestone": "Validated publisher annotation component viewer",
+  "policy": "Keep old formats, explicit unresolved senses and NULL Greek spans; no deployment or paid CI"
 }

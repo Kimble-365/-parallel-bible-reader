@@ -1,14 +1,8 @@
 {
-  "status": "idle",
-  "last_owner": "concordance-component-verse-reader",
-  "expected_head": "3e4b10349780e7ff87743a1a9ea270328356b562",
-  "released_at": "2026-12-21T02:38:47.413Z",
-  "completed_milestone": "Publisher component single-verse reader",
-  "report": "davarqadosh/reports/COMPONENT_VERSE_VIEWER_REPORT.json",
-  "validation": "Three formats; 26 component rejection cases and explicit unresolved cases; Chromium390/1280; preserved Genesis and Mat2.8 component export desktop offline",
-  "original_adopted_senses": 0,
-  "independent_approvals": 0,
-  "backup": "Seven-file remote byte-exact restoration through Library source text; native ZIP download/retention unverified",
-  "next": "Contextual review and precise lexical gaps remain; full maintained-release/physical-device gates and whole-stream/book sharding separate",
-  "paid_ci_runs_started": 0
+  "status": "active",
+  "owner": "concordance-original-candidate-reader",
+  "expected_head": "4c36dedbb991165bd671aee4825302de5ac02fb9",
+  "started_at": "2026-12-21T02:57:24.321Z",
+  "milestone": "Explicit pending original-context candidates in single-verse reader",
+  "policy": "Preserve all old formats; candidates never imply approval; no deployment or paid CI"
 }

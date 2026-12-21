@@ -42,7 +42,41 @@
   }
   return {kind:'upstream',data,counts,sources,entries,relatedStatusCounts};
  }
+ function validateComponents(data){
+  if(data.base_format!=='davarqadosh-upstream-verse-concordance/1'||!/^[a-f0-9]{64}$/.test(data.inputs?.component_sha256)||!Array.isArray(data.publisher_component_dictionary_inventory))fail('component format or input');
+  const policy=data.publisher_component_policy;
+  if(!policy||policy.annotation_offsets!=='Unicode codepoints in raw lexical/grammar field only'||policy.greek_surface_spans_assigned!==false||policy.field_order_is_surface_order!==false||policy.contextual_adoption!==false||policy.whole_word_dictionary_links_unchanged!==true)fail('component interpretation policy');
+  const model=validateOriginal(data),entries=new Map(),used=new Set(),ids=new Set();
+  for(const e of data.publisher_component_dictionary_inventory){
+   const source=model.sources.get(e.source_id),fields=e.publisher_fields;
+   if(!source||e.source_id!=='stepbible-tbesg:'+source.sha256||!/^[a-f0-9]{64}$/.test(source.sha256)||!/^G[0-9]+[A-Za-z]?$/.test(e.entry_key)||entries.has(e.entry_key)||e.id!==e.source_id+':dStrong:'+e.entry_key||!text(e.headword)||!Array.isArray(fields)||fields.length<8||fields[3]!==e.headword||!text(fields[6])||!text(fields[7])||e.contextual_adoption!==false||e.primary_sense_rank!==null||!Number.isInteger(e.line)||e.line<1||!Number.isInteger(e.byte_start)||e.byte_start<0||!Number.isInteger(e.byte_end)||e.byte_end<=e.byte_start||!/^[a-f0-9]{64}$/.test(e.raw_line_sha256))fail('component dictionary inventory');
+   const key=/^(G[0-9]+[A-Za-z]?)(?:\s|$)/.exec(fields[1]);if(!key||key[1]!==e.entry_key)fail('component dictionary namespace');
+   const whole=model.entries.get(e.entry_key);if(whole&&['id','source_id','headword','raw_line_sha256','line','byte_start','byte_end'].some(k=>whole[k]!==e[k]))fail('component dictionary differs from whole-word inventory');
+   entries.set(e.entry_key,e);
+  }
+  let parents=0,units=0,linked=0,unparsed=0,missing=0,incomplete=0;
+  for(const w of data.occurrences){
+   const a=w.publisher_annotation_components;
+   if(w.dictionary_link.status!=='composite_unparsed'){if(a!==null)fail('components on non-composite word');continue}
+   if(!a||a.raw_lexical_grammar!==w.lexical_grammar_field||!Array.isArray(a.units))fail('component parent field');
+   parents++;const fragments=a.raw_lexical_grammar.split(' + '),parsed=fragments.length>=2&&fragments.every(f=>/^(G[0-9]+[A-Za-z]?)=([A-Z0-9-]+)$/.test(f));
+   if(!parsed){if(a.parse_status!=='unparsed'||a.units.length)fail('unsupported component syntax');unparsed++;continue}
+   if(a.parse_status!=='parsed_publisher_units'||a.units.length!==fragments.length)fail('component count');
+   let start=0;
+   for(let i=0;i<fragments.length;i++){
+    const u=a.units[i],fragment=fragments[i],match=/^(G[0-9]+[A-Za-z]?)=([A-Z0-9-]+)$/.exec(fragment);
+    if(!u||u.parent_id!==w.id||u.id!==w.id+':publisher-component:'+String(i+1).padStart(4,'0')||ids.has(u.id)||u.position!==i+1||u.raw_fragment!==fragment||u.dstrong!==match[1]||u.morphology!==match[2]||u.annotation_start!==start||u.annotation_end!==start+fragment.length||u.surface_start!==null||u.surface_end!==null||u.contextual_review!=='unreviewed')fail('component identity/field offsets/review');
+    ids.add(u.id);start+=fragment.length+3;units++;
+    if(u.status==='source_link'){if(u.entry_key!==u.dstrong||!entries.has(u.entry_key))fail('component dictionary target');used.add(u.entry_key);linked++}
+    else if(['missing_exact_dStrong','incomplete_dictionary_entry'].includes(u.status)){if(u.entry_key!==null||entries.has(u.dstrong))fail('unresolved component target');if(u.status==='missing_exact_dStrong')missing++;else incomplete++}
+    else fail('component dictionary status');
+   }
+  }
+  if(used.size!==entries.size)fail('unreferenced component dictionary entry');
+  Object.assign(model,{componentEntries:entries,componentCounts:{parents,units,linked,unparsed,missing,incomplete}});return model;
+ }
  function validate(data){
+  if(data?.format==='davarqadosh-upstream-component-verse/1')return validateComponents(data);
   if(data?.format==='davarqadosh-upstream-verse-concordance/1')return validateOriginal(data);
   if(data?.format!==FORMAT||!text(data.verse?.verse_key)||!Array.isArray(data.occurrences)||!Array.isArray(data.sources)||!/^[a-f0-9]{64}$/.test(data.database_sha256))fail('format or source identity');
   if(data.occurrences.length>20000)fail('word limit');
@@ -92,6 +126,7 @@
   function renderOriginal(model){
    const {data,counts,sources,entries}=model,fragment=doc.createDocumentFragment();
    fragment.append(el('h3',data.verse_reference+' — original source'),el('p',`${counts.words} original publisher word rows · ${counts.sourceLinks} exact dictionary links · ${counts.missing} missing exact keys · ${counts.composite} composite/unparsed tags · ${counts.incomplete} incomplete entries.`),el('p',`${counts.unreviewedWords} original word senses unreviewed · 0 adopted contextual assignments · ${counts.relatedAssignments} related-view research attachments, not adopted.`));
+   if(model.componentCounts){const c=model.componentCounts;fragment.append(el('p',`${c.units} publisher annotation units across ${c.parents} words · ${c.linked} exact component dictionary links · ${c.missing} missing component keys · ${c.incomplete} incomplete component entries · ${c.unparsed} unparsed fields.`),el('p','Annotation-field offsets only. Field order is not asserted as Greek morpheme order; no Greek surface spans or contextual senses are assigned.'))}
    const provenance=el('details');provenance.append(el('summary','Input identities and sources'),el('pre',JSON.stringify(data.inputs,null,2)));fragment.append(provenance);
    for(const w of data.occurrences){
     const item=el('details'),title=el('summary',w.surface_text||w.form_field);title.lang='grc';title.dir='ltr';item.append(title,el('p',w.id),el('p','Publisher word reference: '+w.source_word_id),el('p','Original lexical / morphology field: '+w.lexical_grammar_field),el('p','Publisher word class: '+w.word_type+' · Editions: '+w.editions));
@@ -101,6 +136,12 @@
     const l=w.dictionary_link,e=entries.get(l.entry_key);
     if(e){const dictionary=el('details');dictionary.append(el('summary','Dictionary inventory — '+e.entry_key+' · '+e.headword),el('p','General dictionary record; not an adopted occurrence sense or primary ranking.'),el('pre',e.publisher_fields[7]),el('p',e.id));link(dictionary,e.source_id,sources);item.append(dictionary)}
     else item.append(el('p',l.status==='composite_unparsed'?'Composite/unparsed publisher tag — requires review. No surface segments inferred.':l.status==='missing_exact_dStrong'?'Missing exact dictionary key — unresolved.':'Incomplete dictionary entry — unresolved.'));
+    if(model.componentCounts&&w.publisher_annotation_components){
+     const a=w.publisher_annotation_components,section=el('details');section.append(el('summary','Publisher annotation units — not surface segments'),el('p','Parse status: '+a.parse_status));
+     for(const u of a.units){const unit=el('section');unit.append(el('h4','Annotation unit '+u.position+' · '+u.dstrong),el('p',u.id),el('p','Raw field fragment: '+u.raw_fragment),el('p','Morphology: '+u.morphology+' · Annotation-field codepoint offsets: '+u.annotation_start+'–'+u.annotation_end),el('p','Greek surface span unavailable. Contextual meaning unreviewed.'));
+      const e=model.componentEntries.get(u.entry_key);if(e){const inventory=el('details');inventory.append(el('summary','Component dictionary inventory — '+e.entry_key+' · '+e.headword),el('p','Publisher dictionary record; no occurrence sense or primary ranking adopted.'),el('pre',e.publisher_fields[7]),el('p',e.id));link(inventory,e.source_id,sources);unit.append(inventory)}else unit.append(el('p',u.status+' — unresolved component dictionary link.'));section.append(unit)}
+     item.append(section);
+    }
     item.append(el('h4','Original-occurrence contextual meaning'),el('p','Unreviewed. No contextual sense has been adopted for this original-source word.'));
     if(w.cross_view_research.length){
      const related=el('details');related.append(el('summary','Related derived-view research — not adopted'));

@@ -1,0 +1,69 @@
+{
+  "format": "davarqadosh-component-reader-recovery/1",
+  "scope": "Seven increment code/test/report files; prior source examples, Genesis pack and restoration tools are reused from existing recovery families",
+  "archive_bytes": 21656,
+  "archive_sha256": "b7cc95c2fb0145bc67c8b626d3210351e577a4d297c370a347ac86065ec33f4c",
+  "hard_limit_bytes": 10000000,
+  "local_restored_files": 7,
+  "remote_restored_files": 7,
+  "remote_archive_roundtrip_via_text_verified": true,
+  "all_file_sizes_and_sha256_verified": true,
+  "native_binary_zip_download_verified": false,
+  "retention_duration": "unknown",
+  "uploads": [
+    {
+      "page_id": "page_c9ab1ffe2d0c8191abea0f6e508e40c2",
+      "reference": "library-file:fde1_bGliZmlsZV9fdWFLSEdRdWk5aV9fUGw1VGRwWW13_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+      "file_name": "DavarQadosh-000001-ae9461f936624ac8874b97ff2571a526.zip",
+      "mime_type": "application/zip",
+      "byte_size": 21656,
+      "sha256": "b7cc95c2fb0145bc67c8b626d3210351e577a4d297c370a347ac86065ec33f4c",
+      "file_access_confirmed": true,
+      "is_image": false,
+      "markdown": "[Publisher component reader — DavarQadosh-000001.zip](library-file:fde1_bGliZmlsZV9fdWFLSEdRdWk5aV9fUGw1VGRwWW13_FileDrive_ecb2768321f48191be50aa65b84fbe47)",
+      "inserted": false,
+      "next_step": "Read the Page and use edit_page with its fresh guards to insert markdown."
+    },
+    {
+      "page_id": "page_c9ab1ffe2d0c8191abea0f6e508e40c2",
+      "reference": "library-file:fde1_bGliZmlsZV9yR2FqZ1lHaTdabmJ2QWxnVThIWDlR_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+      "file_name": "backup-index-7fd7a174b1f54362b7bcb65cffa447d5.json",
+      "mime_type": "application/json",
+      "byte_size": 2689,
+      "sha256": "2c588bf7746c79e60d73eb4bb65dbb925de429efc9d589eea8586f6c11b08886",
+      "file_access_confirmed": true,
+      "is_image": false,
+      "markdown": "[Publisher component reader — backup-index.json](library-file:fde1_bGliZmlsZV9yR2FqZ1lHaTdabmJ2QWxnVThIWDlR_FileDrive_ecb2768321f48191be50aa65b84fbe47)",
+      "inserted": false,
+      "next_step": "Read the Page and use edit_page with its fresh guards to insert markdown."
+    },
+    {
+      "page_id": "page_c9ab1ffe2d0c8191abea0f6e508e40c2",
+      "reference": "library-file:fde1_bGliZmlsZV9NRlppcG9xcXZ0SnFoQ0NqN1YtcjJn_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+      "file_name": "archive-text-000001-bf712fefa0754f0ebb997b160b63bd33.json",
+      "mime_type": "application/json",
+      "byte_size": 29158,
+      "sha256": "fb838101f6623d31755cfe45c1ff41d4b9d5836e2b2a68d6e3a4a623d13bf5f2",
+      "file_access_confirmed": true,
+      "is_image": false,
+      "markdown": "[Publisher component reader — archive-text-000001.json](library-file:fde1_bGliZmlsZV9NRlppcG9xcXZ0SnFoQ0NqN1YtcjJn_FileDrive_ecb2768321f48191be50aa65b84fbe47)",
+      "inserted": false,
+      "next_step": "Read the Page and use edit_page with its fresh guards to insert markdown."
+    },
+    {
+      "page_id": "page_c9ab1ffe2d0c8191abea0f6e508e40c2",
+      "reference": "library-file:fde1_bGliZmlsZV9uYlFTTHRjUFNod2N4Tko2aC1ab0lR_FileDrive_ecb2768321f48191be50aa65b84fbe47",
+      "file_name": "transport-index-v1-4eadb3faa3564bed92efa68a86fe2da8.json",
+      "mime_type": "application/json",
+      "byte_size": 559,
+      "sha256": "5479ad42c677a91cc14662eb397876ce746113fa2334731e41cbc4874cf8da83",
+      "file_access_confirmed": true,
+      "is_image": false,
+      "markdown": "[Publisher component reader — transport-index-v1.json](library-file:fde1_bGliZmlsZV9uYlFTTHRjUFNod2N4Tko2aC1ab0lR_FileDrive_ecb2768321f48191be50aa65b84fbe47)",
+      "inserted": false,
+      "next_step": "Read the Page and use edit_page with its fresh guards to insert markdown."
+    }
+  ],
+  "restoration_tools": "TheWay DavarQadosh/tools/backup_volumes.py and archive_text_transport.py; preserved in earlier recovery families",
+  "paid_ci_runs_started": 0
+}

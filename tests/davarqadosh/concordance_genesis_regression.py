@@ -7,6 +7,7 @@ import argparse,json,hashlib
 
 
 def run(site,export,upstream=None):
+    upstream_count=len(json.loads(Path(upstream).read_text())['occurrences']) if upstream else None
     site=Path(site).resolve();results=[]
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(site),**kwargs)
@@ -33,7 +34,7 @@ def run(site,export,upstream=None):
                 assert '0 with stored reviewed labels' in page.locator('#concordance-export').text_content()
                 if upstream:
                     page.locator('#concordance-export input').set_input_files(upstream)
-                    page.wait_for_function("document.getElementById('concordance-export').textContent.includes('8 original publisher word rows')")
+                    page.wait_for_function("n=>document.getElementById('concordance-export').textContent.includes(n+' original publisher word rows')",arg=upstream_count)
                     assert '0 adopted contextual assignments' in page.locator('#concordance-export').text_content()
                 first.click();assert 'Gen.1.1:1:0' in page.locator('#study').inner_text()
                 result=page.evaluate('''async()=>{const m=DavarQadosh.book.manifest,r=await fetch('packs/GEN.wlexpack'),b=new Uint8Array(await r.arrayBuffer());b[120]^=1;try{await LexicalPackReader.open(b,m);return 'accepted'}catch(e){return e.message}}''')
@@ -52,15 +53,15 @@ def run(site,export,upstream=None):
                     page.wait_for_function("document.getElementById('concordance-export').textContent.includes('8 words with candidates')")
                     if upstream:
                         page.locator('#concordance-export input').set_input_files(upstream)
-                        page.wait_for_function("document.getElementById('concordance-export').textContent.includes('8 original publisher word rows')")
+                        page.wait_for_function("n=>document.getElementById('concordance-export').textContent.includes(n+' original publisher word rows')",arg=upstream_count)
                         assert '0 adopted contextual assignments' in page.locator('#concordance-export').text_content()
                     ctx.set_offline(False)
                 assert not errors,errors
-                results.append({'width':width,'keyboard_or_touch':True,'exact_source_projection':True,'stable_word_lookup':True,'corrupt_pack_rejected':True,'greek_export_coexists':True,'original_source_export_coexists':bool(upstream),'offline_reload_and_local_export':width==1280,'page_errors':errors})
+                results.append({'width':width,'keyboard_or_touch':True,'exact_source_projection':True,'stable_word_lookup':True,'corrupt_pack_rejected':True,'greek_export_coexists':True,'original_source_export_coexists':bool(upstream),'original_source_word_rows':upstream_count,'offline_reload_and_local_export':width==1280,'page_errors':errors})
                 ctx.close()
             browser.close()
     finally:server.shutdown()
-    return {'genesis_manifest':json.loads((site/'packs/GEN.manifest.json').read_text()),'checks':results,'scope':'Full preserved Genesis pack plus derived and optional original Mat1.1 exports; not 39-book/physical-device/parallel-sidecar/full maintained-release regression','paid_ci_runs_started':0,'source_reimports':0,'independent_approvals':0}
+    return {'genesis_manifest':json.loads((site/'packs/GEN.manifest.json').read_text()),'checks':results,'scope':'Full preserved Genesis pack plus derived and optional original-source single-verse exports; not 39-book/physical-device/parallel-sidecar/full maintained-release regression','paid_ci_runs_started':0,'source_reimports':0,'independent_approvals':0}
 
 
 if __name__=='__main__':

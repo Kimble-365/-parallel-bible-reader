@@ -78,12 +78,14 @@
  function observe(){observer.observe($('verses'),{childList:true,subtree:true})}
  function queue(){if(scheduled)return;scheduled=true;queueMicrotask(()=>{scheduled=false;refresh()})}
  function menu(){const content=$('study-content');if(!content||$('menu-davarqadosh'))return;
+  if(window.DavarQadoshConcordance&&!$('menu-dq-concordance')){const b=create('button','Open verse concordance export');b.id='menu-dq-concordance';b.type='button';b.onclick=()=>{const pane=reset('Verse concordance');DavarQadoshConcordance.mount(pane)};content.append(b)}
   const cells=[...$('verses').querySelectorAll('.translation[data-edition="hbo-wlc"]')];if(!cells.length)return;
   const b=create('button','DavarQadosh — Hebrew word study');b.id='menu-davarqadosh';b.type='button';b.onclick=()=>{const hash=new URL(ReaderStateUrl()).hash.slice(1).split('.'),cell=cells.find(c=>context(c)?.verse===hash[2])||cells[0];open(context(cell))};const p=create('p');p.append(b);content.append(p);
  }
  async function install(){
   if(!$('verses')||!$('menu-study'))return;
   const style=create('style');style.textContent='.dq-inline-word{display:inline;font:inherit;line-height:inherit;padding:0;border:0;border-radius:0;background:transparent;color:inherit;user-select:text;vertical-align:baseline}.dq-inline-word:hover{background:var(--button,#e0ead5)}.dq-inline-word:focus-visible{outline:2px solid var(--accent,#75501a)}.dq-verse-action{font:14px/1.5 system-ui;margin-top:.5em}.dq-source-words button{font:24px/1.8 serif;margin:.15em}.dq-occurrence-id{overflow-wrap:anywhere;font:12px/1.6 monospace}';document.head.append(style);
+  if(!window.DavarQadoshConcordance){const s=create('script');s.src=new URL('concordance-viewer.js',home);document.head.append(s)}
   observer=new MutationObserver(queue);observe();$('menu-study').addEventListener('click',menu);await refresh();
  }
  window.DavarQadoshIntegration={open,refresh,get state(){return {...state}},get sourceBook(){return loaded?.book}};

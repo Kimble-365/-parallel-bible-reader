@@ -41,3 +41,11 @@ python tests/davarqadosh/integration.py --site /tmp/dq-site
 The UI saves only the selected book and its comparison sidecar when requested. Its caches are separate from existing reader stores. The book-pack cache has a 64 MiB budget; a book payload has a 128 MiB limit and a packed input a 32 MiB limit. One open book is retained in memory; browser objects require additional memory beyond the SQLite payload. Physical mobile device memory testing remains outstanding.
 
 See [format specification](../docs/research/davarqadosh-format.md), [compatibility and discovery audit](../docs/research/davarqadosh-audit.md), [notices](NOTICE.md), and generated `coverage.json`. Source annotation coverage does not mean completed lexical research.
+
+## Optional verse concordance exports
+
+The standalone reader and maintained reader Study menu can open a local `davarqadosh-verse-concordance/1` JSON file (maximum 8 MiB). The file stays in the browser. The viewer preserves source word IDs, exact forms, language and morphology, segment identities, dStrong dictionary entries, inventory records, contextual proposals and attribution. It recalculates displayed coverage from the records instead of trusting supplied totals. Whole-word proposals do not fill segment senses. Stored reviewed labels include supplied reviewer/reference fields and are not represented as newly verified scholarly approval. Rejected proposals remain visible. Missing contextual links remain unresolved.
+
+This optional view is separate from the legacy Hebrew pack display: no Greek occurrence is guessed from an older display, and no existing pack or corpus is rebuilt. Dictionary HTML is shown as inert source text. Invalid identities, languages, references or segment scope reject the import and retain the prior valid view. A supplied hash does not establish authorship.
+
+Use the export produced by TheWay `DavarQadosh/tools/export_concordance.py`; the Mat 1:1 pilot and its source payloads are retained in the private recovery artifacts. Source data is not embedded into this reader change. Run `node tests/davarqadosh/concordance_viewer.cjs` for integrity and scope tests. Optional browser verification requires Playwright and an existing Chromium installation.

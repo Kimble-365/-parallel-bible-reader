@@ -1,8 +1,12 @@
 {
-  "status": "active",
-  "owner": "concordance-export-reader",
-  "expected_head": "cb6f452b7559735e004d42cef1fe2cda2fe12053",
-  "started_at": "2026-12-21T00:51:32.080Z",
-  "milestone": "Optional lossless concordance export viewer",
-  "policy": "Skip CI; no corpus rebuild; preserve legacy reader; no reviewed promotion"
+  "status": "idle",
+  "last_owner": "concordance-export-reader",
+  "expected_head": "97f767d5d3004b71208b0093776edc34b54c5787",
+  "released_at": "2026-12-21T00:57:16.013Z",
+  "completed_milestone": "Optional concordance export viewer",
+  "source_checkpoint": "5257bb7a1c0b23f7cc4dc7d24bf123890e248f25",
+  "validation": "Node identity/scope checks and Chromium Study-dialog harness passed; no new approvals",
+  "backup": "Eight files restored byte-exact locally; private Library upload confirmed; native remote ZIP restoration/retention unverified",
+  "next": "Full reader regression using existing packs; supported remote binary recovery transport; continue licensed source coverage",
+  "paid_ci_runs_started": 0
 }

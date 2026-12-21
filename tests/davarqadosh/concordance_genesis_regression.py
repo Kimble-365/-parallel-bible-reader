@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 import argparse,json,hashlib
 
 
-def run(site,export):
+def run(site,export,upstream=None):
     site=Path(site).resolve();results=[]
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(site),**kwargs)
@@ -31,6 +31,10 @@ def run(site,export):
                 page.locator('#concordance-export input').set_input_files(export)
                 page.wait_for_function("document.getElementById('concordance-export').textContent.includes('8 words with candidates')")
                 assert '0 with stored reviewed labels' in page.locator('#concordance-export').text_content()
+                if upstream:
+                    page.locator('#concordance-export input').set_input_files(upstream)
+                    page.wait_for_function("document.getElementById('concordance-export').textContent.includes('8 original publisher word rows')")
+                    assert '0 adopted contextual assignments' in page.locator('#concordance-export').text_content()
                 first.click();assert 'Gen.1.1:1:0' in page.locator('#study').inner_text()
                 result=page.evaluate('''async()=>{const m=DavarQadosh.book.manifest,r=await fetch('packs/GEN.wlexpack'),b=new Uint8Array(await r.arrayBuffer());b[120]^=1;try{await LexicalPackReader.open(b,m);return 'accepted'}catch(e){return e.message}}''')
                 assert 'checksum' in result.lower()
@@ -46,16 +50,20 @@ def run(site,export):
                     # Local JSON can be reopened offline; no source upload or remote fetch is required.
                     page.locator('#concordance-export input').set_input_files(export)
                     page.wait_for_function("document.getElementById('concordance-export').textContent.includes('8 words with candidates')")
+                    if upstream:
+                        page.locator('#concordance-export input').set_input_files(upstream)
+                        page.wait_for_function("document.getElementById('concordance-export').textContent.includes('8 original publisher word rows')")
+                        assert '0 adopted contextual assignments' in page.locator('#concordance-export').text_content()
                     ctx.set_offline(False)
                 assert not errors,errors
-                results.append({'width':width,'keyboard_or_touch':True,'exact_source_projection':True,'stable_word_lookup':True,'corrupt_pack_rejected':True,'greek_export_coexists':True,'offline_reload_and_local_export':width==1280,'page_errors':errors})
+                results.append({'width':width,'keyboard_or_touch':True,'exact_source_projection':True,'stable_word_lookup':True,'corrupt_pack_rejected':True,'greek_export_coexists':True,'original_source_export_coexists':bool(upstream),'offline_reload_and_local_export':width==1280,'page_errors':errors})
                 ctx.close()
             browser.close()
     finally:server.shutdown()
-    return {'genesis_manifest':json.loads((site/'packs/GEN.manifest.json').read_text()),'checks':results,'scope':'Full preserved Genesis pack plus Mat1.1 export; not 39-book/physical-device/parallel-sidecar/full maintained-release regression','paid_ci_runs_started':0,'source_reimports':0,'independent_approvals':0}
+    return {'genesis_manifest':json.loads((site/'packs/GEN.manifest.json').read_text()),'checks':results,'scope':'Full preserved Genesis pack plus derived and optional original Mat1.1 exports; not 39-book/physical-device/parallel-sidecar/full maintained-release regression','paid_ci_runs_started':0,'source_reimports':0,'independent_approvals':0}
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--site',required=True);p.add_argument('--export',required=True);p.add_argument('--report');a=p.parse_args();result=run(a.site,a.export)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--site',required=True);p.add_argument('--export',required=True);p.add_argument('--report');p.add_argument('--upstream');a=p.parse_args();result=run(a.site,a.export,a.upstream)
     if a.report:Path(a.report).write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))

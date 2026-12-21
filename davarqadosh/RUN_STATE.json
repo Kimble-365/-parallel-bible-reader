@@ -1,0 +1,8 @@
+{
+  "status": "active",
+  "owner": "concordance-export-reader",
+  "expected_head": "cb6f452b7559735e004d42cef1fe2cda2fe12053",
+  "started_at": "2026-12-21T00:51:32.080Z",
+  "milestone": "Optional lossless concordance export viewer",
+  "policy": "Skip CI; no corpus rebuild; preserve legacy reader; no reviewed promotion"
+}
